@@ -1,0 +1,34 @@
+@extends('layouts.app')
+
+@section('title', 'Đơn hàng & lệnh sản xuất · Là Mộc')
+@section('page_class', 'workspace-page')
+
+@section('content')
+    <div id="orders-root" class="workspace-root">
+        <div class="page-head">
+            <div class="page-head-copy">
+                <div class="page-kicker"><span class="code-chip">F05</span><span>Đơn hàng & sản xuất</span></div>
+                <h1>Điều hành đơn hàng</h1>
+                <p>Từ yêu cầu → đơn hàng → lệnh sản xuất: phân bổ sản lượng, bung nhu cầu vật tư và giờ công theo BOM đã duyệt.</p>
+            </div>
+            <div class="page-actions">
+                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'don-hang', 'resource' => 'yeu-cau']) }}">Bảng dữ liệu</a>
+            </div>
+        </div>
+
+        <nav class="tabs ws-tabs" id="orders-tabs">
+            <button type="button" class="tab is-active" data-tab="requests">Yêu cầu</button>
+            <button type="button" class="tab" data-tab="orders">Đơn hàng</button>
+            <button type="button" class="tab" data-tab="work">Lệnh sản xuất</button>
+            <button type="button" class="tab" data-tab="customers">Khách hàng</button>
+        </nav>
+
+        <section class="data-card" id="orders-panel">
+            <div class="ws-loading">Đang tải dữ liệu đơn hàng…</div>
+        </section>
+    </div>
+@endsection
+
+@push('scripts')
+    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+@endpush

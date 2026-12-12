@@ -14,7 +14,15 @@
                 <h1>{{ $resource['label'] }}</h1>
                 <p>{{ $resource['desc'] ?? '' }}</p>
             </div>
-            <div class="page-actions" id="resource-actions"></div>
+            <div class="page-actions">
+                @if(! empty($module['workspace']) && Route::has($module['workspace']['route']))
+                    <a class="btn btn-outline" href="{{ route($module['workspace']['route']) }}">
+                        @include('partials.icon', ['name' => 'layers'])
+                        <span>{{ $module['workspace']['label'] }}</span>
+                    </a>
+                @endif
+                <div id="resource-actions" class="action-cluster"></div>
+            </div>
         </div>
 
         <nav class="tabs" aria-label="Bảng dữ liệu trong phân hệ">

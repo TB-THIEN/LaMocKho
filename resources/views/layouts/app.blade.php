@@ -6,6 +6,8 @@
     $activeModule = $routeModuleKey ? ($modules[$routeModuleKey] ?? null) : null;
     $activeResourceKey = request()->route('resource');
     $activeResource = $activeResourceKey ? \App\Support\Lamoc::resource($activeResourceKey) : null;
+    $workspaceModule = collect($modules)->first(fn ($m) => ! empty($m['workspace']['route']) && request()->routeIs($m['workspace']['route']));
+    $activeModule = $activeModule ?: $workspaceModule;
     $roleLabel = \App\Support\Lamoc::config('roles.'.$user->vai_tro_chinh, $user->vai_tro_chinh);
 @endphp
 <!DOCTYPE html>
@@ -47,9 +49,13 @@
                             @php
                                 $isDashboard = ($module['type'] ?? '') === 'dashboard';
                                 $isReports = ($module['type'] ?? '') === 'reports';
+                                $workspaceRoute = $module['workspace']['route'] ?? null;
                                 $isActive = $isDashboard ? request()->routeIs('dashboard')
-                                    : ($isReports ? request()->routeIs('reports') : $routeModuleKey === $key);
-                                $href = $isDashboard ? route('dashboard') : ($isReports ? route('reports') : route('module', ['module' => $key]));
+                                    : ($isReports ? request()->routeIs('reports')
+                                    : ($workspaceRoute ? request()->routeIs($workspaceRoute) : $routeModuleKey === $key));
+                                $href = $isDashboard ? route('dashboard')
+                                    : ($isReports ? route('reports')
+                                    : ($workspaceRoute ? route($workspaceRoute) : route('module', ['module' => $key])));
                             @endphp
                             <a class="nav-link {{ $isActive ? 'is-active' : '' }}" href="{{ $href }}">
                                 @include('partials.icon', ['name' => $module['icon'] ?? 'layers'])

@@ -17,6 +17,31 @@ return [
         'version' => '1.0',
     ],
 
+    /*
+    | Tham số hoạch định MRP.
+    | Hạn đặt = ngày cần − lead time nhà cung cấp − thời gian duyệt/kiểm nhận.
+    */
+    'mrp' => [
+        'default_lead_days' => 7,
+        'buffer_days' => 2,
+    ],
+
+    /*
+    | Tham số lịch xưởng & công suất.
+    | Giờ mặc định mỗi thợ/ngày, số ngày chờ khô giữa Phụ và Sơn.
+    */
+    'planning' => [
+        'default_hours' => 8,
+        'drying_days' => 1,
+        'work_days' => [1, 2, 3, 4, 5, 6],
+        'group_order' => ['CHINH', 'PHU', 'SON'],
+    ],
+
+    'hr' => [
+        'default_hours' => 8,
+        'max_hours_day' => 16,
+    ],
+
     'roles' => [
         'ADMIN' => 'Quản trị viên',
         'QUAN_LY' => 'Quản lý xưởng',
@@ -34,13 +59,15 @@ return [
         'active' => ['HOAT_DONG' => 'Hoạt động', 'TAM_DUNG' => 'Tạm dừng', 'KHOA' => 'Đã khóa'],
         'record' => ['NHAP' => 'Nháp', 'CHO_DUYET' => 'Chờ duyệt', 'DA_DUYET' => 'Đã duyệt', 'TU_CHOI' => 'Từ chối', 'DONG' => 'Đã đóng'],
         'product_type' => ['SAN_XUAT_MOI' => 'Sản xuất mới', 'PHUC_CHE' => 'Phục chế', 'SHOWROOM' => 'Mẫu showroom'],
-        'version' => ['NHAP' => 'Nháp', 'TAM_TINH' => 'Tạm tính', 'DA_DUYET' => 'Đã duyệt'],
+        'version' => ['NHAP' => 'Nháp', 'CHO_DUYET' => 'Chờ duyệt', 'TAM_TINH' => 'Tạm tính', 'DA_DUYET' => 'Đã duyệt', 'TU_CHOI' => 'Từ chối'],
+        'work_group' => ['CHINH' => 'Chính', 'PHU' => 'Phụ', 'SON' => 'Sơn'],
+        'mrp_status' => ['DE_XUAT' => 'Đề xuất mua', 'TRE_HAN' => 'Trễ hạn đặt', 'DU_HANG' => 'Đủ nguồn', 'DA_TAO_YEU_CAU' => 'Đã tạo yêu cầu', 'LOI_DINH_MUC' => 'Thiếu định mức'],
         'material_type' => ['GO' => 'Gỗ', 'SON' => 'Sơn', 'KEO' => 'Keo', 'PHU_KIEN' => 'Phụ kiện', 'KHAC' => 'Khác'],
         'stock' => ['KHADUNG' => 'Khả dụng', 'HET_KHA_DUNG' => 'Hết khả dụng', 'CHO_KIEM' => 'Chờ kiểm'],
         'movement' => ['NHAP' => 'Nhập', 'XUAT' => 'Xuất', 'TRA' => 'Trả', 'DIEU_CHINH' => 'Điều chỉnh', 'PHE_LIEU' => 'Phế liệu'],
         'hold' => ['DANG_GIU' => 'Đang giữ', 'DA_XUAT' => 'Đã xuất', 'GIAI_PHONG' => 'Đã giải phóng'],
         'purchase_request' => ['NHAP' => 'Nháp', 'CHO_DUYET' => 'Chờ duyệt', 'DA_DUYET' => 'Đã duyệt', 'DA_DAT' => 'Đã đặt', 'DONG' => 'Đã đóng', 'TU_CHOI' => 'Từ chối'],
-        'purchase_line' => ['CHO_DUYET' => 'Chờ duyệt', 'DA_DAT' => 'Đã đặt', 'DA_NHAN' => 'Đã nhận', 'DONG' => 'Đã đóng'],
+        'purchase_line' => ['CHO_DUYET' => 'Chờ duyệt', 'DA_DUYET' => 'Đã duyệt', 'DA_DAT' => 'Đã đặt', 'DA_NHAN' => 'Đã nhận', 'DONG' => 'Đã đóng'],
         'purchase' => ['NHAP' => 'Nháp', 'DA_DAT' => 'Đã đặt', 'MOT_PHAN' => 'Nhận một phần', 'DA_NHAN' => 'Đã nhận', 'DONG' => 'Đã đóng', 'HUY' => 'Đã hủy'],
         'customer_type' => ['CA_NHAN' => 'Cá nhân', 'DOANH_NGHIEP' => 'Doanh nghiệp', 'DAI_LY' => 'Đại lý'],
         'request_type' => ['SAN_XUAT_MOI' => 'Sản xuất mới', 'PHUC_CHE' => 'Phục chế', 'SHOWROOM' => 'Showroom', 'BAO_HANH' => 'Bảo hành', 'BAO_DUONG' => 'Bảo dưỡng', 'HO_TRO' => 'Hỗ trợ nội bộ'],
@@ -51,6 +78,7 @@ return [
         'task' => ['CHUA_LAM' => 'Chưa làm', 'DANG_LAM' => 'Đang làm', 'DA_XONG' => 'Đã xong'],
         'priority' => ['THAP' => 'Thấp', 'BINH_THUONG' => 'Bình thường', 'CAO' => 'Cao', 'GAP' => 'Gấp'],
         'quality' => ['CHO_KIEM' => 'Chờ kiểm', 'DAT' => 'Đạt', 'KHONG_DAT' => 'Không đạt'],
+        'defect' => ['MO' => 'Đang mở', 'DA_XU_LY' => 'Đã xử lý'],
         'delivery' => ['CHO_NGHIEM_THU' => 'Chờ nghiệm thu', 'DA_NHAN' => 'Đã nhận', 'TU_CHOI' => 'Từ chối'],
         'schedule' => ['DU_KIEN' => 'Dự kiến', 'DA_XAC_NHAN' => 'Đã xác nhận', 'HOAN_THANH' => 'Hoàn thành'],
         'day_type' => ['LAM_VIEC' => 'Làm việc', 'NGHI' => 'Nghỉ', 'PHEP' => 'Nghỉ phép'],
@@ -59,6 +87,7 @@ return [
         'labor' => ['TRUC_TIEP' => 'Trực tiếp', 'CHUAN_BI' => 'Chuẩn bị', 'LAM_LAI' => 'Làm lại', 'BAO_HANH' => 'Bảo hành', 'NOI_BO' => 'Nội bộ', 'BAO_DUONG' => 'Bảo dưỡng', 'DAO_TAO' => 'Đào tạo', 'CHO' => 'Chờ', 'CHUA_PHAN_BO' => 'Chưa phân bổ'],
         'incident' => ['LAM_LAI' => 'Làm lại', 'BAO_HANH' => 'Bảo hành', 'THAY_DOI' => 'Thay đổi yêu cầu', 'PHUC_CHE' => 'Phục chế'],
         'share' => ['DE_XUAT' => 'Đề xuất', 'DA_DUYET' => 'Đã duyệt', 'TU_CHOI' => 'Từ chối'],
+        'responsibility' => ['XUONG' => 'Xưởng', 'KHACH' => 'Khách hàng', 'NHAN_VIEN' => 'Nhân viên', 'BAO_HIEM' => 'Bảo hiểm', 'KHAC' => 'Khác'],
         'cost_object' => ['LENH' => 'Lệnh sản xuất', 'DON_HANG' => 'Đơn hàng', 'SAN_PHAM' => 'Sản phẩm', 'XUONG' => 'Toàn xưởng', 'KHAC' => 'Khác'],
         'period_type' => ['THANG' => 'Tháng', 'QUY' => 'Quý', 'NAM' => 'Năm'],
         'period' => ['MO' => 'Đang mở', 'DA_CHOT' => 'Đã chốt'],
@@ -123,6 +152,17 @@ return [
         'yeu_cau_mua_id' => 'Yêu cầu mua', 'yeu_cau_id' => 'Yêu cầu', 'don_hang_id' => 'Đơn hàng',
         'yeu_cau_dong_id' => 'Dòng yêu cầu', 'kiem_tra_id' => 'Phiếu kiểm tra', 'ban_giao_id' => 'Phiếu bàn giao',
         'phat_sinh_id' => 'Phát sinh', 'chi_phi_id' => 'Chi phí', 'nguoi_lien_he' => 'Người liên hệ',
+        'vat_lieu' => 'Vật liệu', 'so_luong_lo' => 'SL/lô sản xuất', 'tieu_chuan_chat_luong' => 'Tiêu chuẩn chất lượng',
+        'dung_sai' => 'Dung sai', 'ban_ve' => 'Bản vẽ', 'ly_do_thay_doi' => 'Lý do thay đổi', 'khoa_snapshot' => 'Khóa snapshot',
+        'so_thu_tu' => 'Thứ tự', 'thoi_gian_cho_phut' => 'Chờ (phút)', 'the_tich_m3' => 'Thể tích (m³)',
+        'so_luong_truoc' => 'SL trước', 'so_luong_sau' => 'SL sau', 'don_mua_dong_id' => 'Dòng đơn mua',
+        'ngay_chot' => 'Ngày chốt', 'nguoi_chot_id' => 'Người chốt', 'nguon' => 'Nguồn', 'ngay_duyet' => 'Ngày duyệt',
+        'muc_do_uu_tien' => 'Mức ưu tiên', 'ly_do_tu_choi' => 'Lý do từ chối', 'don_gia_du_kien' => 'Đơn giá dự kiến',
+        'ngay_dat_de_xuat' => 'Hạn đặt đề xuất', 'mrp_dong_id' => 'Dòng MRP', 'ngay_giao_thuc_te' => 'Ngày giao thực tế',
+        'nhu_cau_chi_tiet' => 'Chi tiết nhu cầu', 'so_luong_can' => 'SL cần', 'so_luong_kha_dung' => 'Khả dụng',
+        'so_luong_dang_mua' => 'Đang mua', 'so_luong_thieu' => 'SL thiếu', 'lead_time_ngay' => 'Lead time (ngày)',
+        'pham_vi' => 'Phạm vi', 'thoi_diem' => 'Thời điểm', 'loai' => 'Loại',
+        'la_he_thong' => 'Vai trò hệ thống', 'trang_thai_duyet' => 'Trạng thái duyệt',
     ],
 
     /*
@@ -144,6 +184,9 @@ return [
         'don_hang_san_pham_id' => ['table' => 'don_hang_san_pham', 'label' => 'id', 'code' => null],
         'yeu_cau_mua_id' => ['table' => 'yeu_cau_mua', 'label' => 'ma', 'code' => null],
         'don_mua_id' => ['table' => 'don_mua', 'label' => 'ma', 'code' => null],
+        'don_mua_dong_id' => ['table' => 'don_mua_dong', 'label' => 'id', 'code' => null],
+        'mrp_dot_id' => ['table' => 'mrp_dot', 'label' => 'ma', 'code' => null],
+        'mrp_dong_id' => ['table' => 'mrp_dong', 'label' => 'id', 'code' => null],
         'lenh_id' => ['table' => 'lenh', 'label' => 'ma', 'code' => null],
         'lenh_nhu_cau_id' => ['table' => 'lenh_nhu_cau', 'label' => 'id', 'code' => null],
         'kiem_tra_id' => ['table' => 'kiem_tra', 'label' => 'ma', 'code' => null],
@@ -198,6 +241,7 @@ return [
             'icon' => 'layers',
             'description' => 'Hồ sơ mẫu, biến thể, phiên bản kỹ thuật, BOM và định mức công.',
             'roles' => ['ADMIN', 'QUAN_LY', 'SALE', 'XUONG'],
+            'workspace' => ['route' => 'pdm', 'label' => 'Không gian kỹ thuật'],
             'resources' => ['san-pham', 'bien-the', 'phien-ban', 'cau-tao', 'quy-cach', 'dinh-muc-nvl', 'dinh-muc-cong', 'nhom-tho'],
         ],
         'kho-vat-tu' => [
@@ -207,6 +251,7 @@ return [
             'icon' => 'box',
             'description' => 'Tồn theo lô và quy cách, giữ vật tư, nhập xuất trả và kiểm kê.',
             'roles' => ['ADMIN', 'QUAN_LY', 'KHO', 'THU_MUA', 'XUONG'],
+            'workspace' => ['route' => 'warehouse', 'label' => 'Điều hành kho'],
             'resources' => ['vat-tu', 'lo-vat-tu', 'giao-dich-kho', 'giu-vat-tu', 'kiem-ke', 'kiem-ke-dong'],
         ],
         'mua-hang' => [
@@ -216,7 +261,8 @@ return [
             'icon' => 'truck',
             'description' => 'Nhu cầu mua, đơn mua, nhà cung cấp và khả năng cung ứng theo quy cách.',
             'roles' => ['ADMIN', 'QUAN_LY', 'THU_MUA', 'KHO'],
-            'resources' => ['nha-cung-cap', 'nha-cung-cap-vat-tu', 'yeu-cau-mua', 'yeu-cau-mua-vat-tu', 'don-mua', 'don-mua-dong'],
+            'workspace' => ['route' => 'mrp', 'label' => 'Hoạch định MRP'],
+            'resources' => ['nha-cung-cap', 'nha-cung-cap-vat-tu', 'yeu-cau-mua', 'yeu-cau-mua-vat-tu', 'don-mua', 'don-mua-dong', 'mrp-dot', 'mrp-dong'],
         ],
         'ke-hoach' => [
             'title' => 'Kế hoạch & công suất',
@@ -225,6 +271,7 @@ return [
             'icon' => 'calendar',
             'description' => 'Lịch làm, lịch sản xuất và nhật ký giờ công theo nhóm thợ.',
             'roles' => ['ADMIN', 'QUAN_LY', 'XUONG'],
+            'workspace' => ['route' => 'planning', 'label' => 'Lịch xưởng & công suất'],
             'resources' => ['lich-san-xuat', 'lich-lam', 'nhat-ky-cong'],
         ],
         'nhan-su' => [
@@ -234,6 +281,7 @@ return [
             'icon' => 'users',
             'description' => 'Hồ sơ thợ, kỹ năng, chấm công và quỹ giờ.',
             'roles' => ['ADMIN', 'QUAN_LY'],
+            'workspace' => ['route' => 'hr', 'label' => 'Đội thợ & chấm công'],
             'resources' => ['nhan-vien', 'nhan-vien-ky-nang', 'cham-cong'],
         ],
         'don-hang' => [
@@ -243,6 +291,7 @@ return [
             'icon' => 'clipboard',
             'description' => 'Yêu cầu, đơn hàng, lệnh xưởng, phân bổ nhu cầu và nhu cầu vật tư – công.',
             'roles' => ['ADMIN', 'QUAN_LY', 'SALE', 'XUONG', 'KE_TOAN'],
+            'workspace' => ['route' => 'orders', 'label' => 'Điều hành đơn hàng'],
             'resources' => ['khach-hang', 'yeu-cau', 'yeu-cau-dong', 'don-hang', 'don-hang-san-pham', 'lich-su-gia', 'lenh', 'lenh-nhu-cau', 'lenh-nvl', 'lenh-cong'],
         ],
         'chat-luong' => [
@@ -252,6 +301,7 @@ return [
             'icon' => 'check',
             'description' => 'Kiểm tra, lỗi, bàn giao, nghiệm thu từng phần và xử lý phát sinh.',
             'roles' => ['ADMIN', 'QUAN_LY', 'XUONG', 'SALE'],
+            'workspace' => ['route' => 'quality', 'label' => 'Kiểm soát chất lượng'],
             'resources' => ['kiem-tra', 'loi-chat-luong', 'ban-giao', 'phan-bo-nghiem-thu', 'phat-sinh', 'phan-bo-trach-nhiem'],
         ],
         'tai-chinh' => [
@@ -261,6 +311,7 @@ return [
             'icon' => 'receipt',
             'description' => 'Chi phí, phân bổ theo lệnh, khóa kỳ và bộ chỉ số quản trị.',
             'roles' => ['ADMIN', 'QUAN_LY', 'KE_TOAN'],
+            'workspace' => ['route' => 'finance', 'label' => 'Điều hành chi phí'],
             'resources' => ['chi-phi', 'phan-bo-chi-phi', 'ky-ke-toan', 'kpi'],
         ],
         'quan-tri' => [
@@ -270,6 +321,7 @@ return [
             'icon' => 'shield',
             'description' => 'Tài khoản, vai trò, quyền, token API và nhật ký thao tác.',
             'roles' => ['ADMIN'],
+            'workspace' => ['route' => 'admin', 'label' => 'Trung tâm quản trị'],
             'resources' => ['tai-khoan', 'vai-tro', 'quyen', 'tai-khoan-vai-tro', 'vai-tro-quyen', 'nhat-ky', 'api-token', 'cau-hinh'],
         ],
     ],
@@ -285,21 +337,23 @@ return [
         ],
         'bien-the' => [
             'table' => 'bien_the', 'label' => 'Biến thể', 'code' => 'F02.2',
-            'desc' => 'Biến thể theo kích thước, màu sắc và độ bóng.',
-            'list' => ['ma', 'san_pham_id', 'ten', 'kich_thuoc', 'mau_sac', 'do_bong'],
-            'search' => ['ma', 'ten', 'kich_thuoc', 'mau_sac'],
+            'desc' => 'Biến thể theo kích thước, vật liệu, màu sắc và độ bóng.',
+            'list' => ['ma', 'san_pham_id', 'ten', 'kich_thuoc', 'vat_lieu', 'mau_sac', 'do_bong'],
+            'search' => ['ma', 'ten', 'kich_thuoc', 'vat_lieu', 'mau_sac'],
         ],
         'phien-ban' => [
             'table' => 'phien_ban', 'label' => 'Phiên bản kỹ thuật', 'code' => 'F02.3',
-            'desc' => 'Phiên bản hồ sơ kỹ thuật và trạng thái duyệt.',
-            'list' => ['ma', 'bien_the_id', 'ten', 'phien_ban_so', 'trang_thai', 'ngay_duyet'],
-            'search' => ['ma', 'ten', 'phien_ban_so'],
+            'desc' => 'Phiên bản hồ sơ kỹ thuật, tiêu chuẩn chất lượng và trạng thái duyệt.',
+            'list' => ['ma', 'bien_the_id', 'ten', 'phien_ban_so', 'so_luong_lo', 'trang_thai', 'khoa_snapshot', 'ngay_duyet'],
+            'search' => ['ma', 'ten', 'phien_ban_so', 'tieu_chuan_chat_luong'],
             'options' => ['trang_thai' => 'version'],
+            'no_create' => true,
+            'read_only_columns' => ['khoa_snapshot', 'ngay_duyet', 'nguoi_duyet_id'],
         ],
         'cau-tao' => [
             'table' => 'cau_tao', 'label' => 'Cấu tạo', 'code' => 'F02.4',
-            'desc' => 'Chi tiết cấu kiện, kích thước và cách liên kết.',
-            'list' => ['phien_ban_id', 'ten_chi_tiet', 'so_luong', 'kich_thuoc', 'quy_cach_id', 'cach_lien_ket'],
+            'desc' => 'Chi tiết cấu kiện, kích thước, dung sai và cách liên kết.',
+            'list' => ['phien_ban_id', 'so_thu_tu', 'ten_chi_tiet', 'so_luong', 'kich_thuoc', 'dung_sai', 'quy_cach_id', 'cach_lien_ket'],
             'search' => ['ten_chi_tiet', 'kich_thuoc', 'cach_lien_ket'],
         ],
         'quy-cach' => [
@@ -312,14 +366,15 @@ return [
         'dinh-muc-nvl' => [
             'table' => 'dinh_muc_nvl', 'label' => 'Định mức NVL', 'code' => 'F02.6',
             'desc' => 'Định mức vật tư theo chiếc/lô và hao hụt dự kiến.',
-            'list' => ['phien_ban_id', 'vat_tu_id', 'quy_cach_id', 'so_luong_moi_chiec', 'so_luong_moi_lo', 'hao_hut_pct', 'don_gia'],
+            'list' => ['phien_ban_id', 'vat_tu_id', 'quy_cach_id', 'don_vi_tinh', 'so_luong_moi_chiec', 'so_luong_moi_lo', 'hao_hut_pct', 'don_gia'],
             'search' => [],
         ],
         'dinh-muc-cong' => [
             'table' => 'dinh_muc_cong', 'label' => 'Định mức công', 'code' => 'F02.7',
-            'desc' => 'Giờ công theo nhóm Chính, Phụ, Sơn và đơn giá giờ.',
-            'list' => ['phien_ban_id', 'nhom_tho', 'cong_doan', 'gio_moi_chiec', 'gio_moi_lo', 'don_gia_gio'],
+            'desc' => 'Giờ công theo nhóm Chính, Phụ, Sơn, thứ tự và thời gian chờ.',
+            'list' => ['phien_ban_id', 'so_thu_tu', 'nhom_tho', 'cong_doan', 'gio_moi_chiec', 'gio_moi_lo', 'thoi_gian_cho_phut', 'don_gia_gio'],
             'search' => ['cong_doan', 'nhom_tho'],
+            'options' => ['nhom_tho' => 'work_group'],
         ],
         'nhom-tho' => [
             'table' => 'nhom_tho', 'label' => 'Nhóm thợ', 'code' => 'F02.8',
@@ -337,17 +392,19 @@ return [
         ],
         'lo-vat-tu' => [
             'table' => 'lo_vat_tu', 'label' => 'Lô vật tư', 'code' => 'F03.2',
-            'desc' => 'Tồn thực tế theo lô, vị trí và đơn giá nhập.',
-            'list' => ['ma_lo', 'vat_tu_id', 'quy_cach_id', 'vi_tri', 'so_luong_con', 'don_gia', 'trang_thai'],
+            'desc' => 'Tồn thực tế theo lô, quy cách dài/rộng/dày, vị trí và đơn giá nhập.',
+            'list' => ['ma_lo', 'vat_tu_id', 'quy_cach_id', 'dai_mm', 'rong_mm', 'day_mm', 'so_luong_con', 'so_tam', 'vi_tri', 'don_gia', 'trang_thai'],
             'search' => ['ma_lo', 'vi_tri', 'ghi_chu'],
             'options' => ['trang_thai' => 'stock'],
+            'read_only' => true,
         ],
         'giao-dich-kho' => [
             'table' => 'giao_dich_kho', 'label' => 'Giao dịch kho', 'code' => 'F03.3',
-            'desc' => 'Lịch sử nhập, xuất, trả, điều chỉnh và phế liệu.',
-            'list' => ['ma_gd', 'lo_vat_tu_id', 'loai', 'so_luong', 'ngay_gd', 'lenh_id'],
+            'desc' => 'Lịch sử nhập, xuất, trả, điều chỉnh và phế liệu kèm tồn trước/sau.',
+            'list' => ['ma_gd', 'lo_vat_tu_id', 'loai', 'so_luong', 'so_luong_truoc', 'so_luong_sau', 'ngay_gd', 'lenh_id', 'don_mua_id'],
             'search' => ['ma_gd', 'ly_do', 'doi_tuong'],
             'options' => ['loai' => 'movement'],
+            'read_only' => true,
         ],
         'giu-vat-tu' => [
             'table' => 'giu_vat_tu', 'label' => 'Giữ vật tư', 'code' => 'F03.4',
@@ -355,19 +412,22 @@ return [
             'list' => ['lenh_id', 'lo_vat_tu_id', 'so_luong_giu', 'so_luong_da_xuat', 'ngay_can', 'trang_thai'],
             'search' => ['ghi_chu'],
             'options' => ['trang_thai' => 'hold'],
+            'read_only' => true,
         ],
         'kiem-ke' => [
             'table' => 'kiem_ke', 'label' => 'Phiếu kiểm kê', 'code' => 'F03.5',
-            'desc' => 'Kỳ kiểm kê, người kiểm và trạng thái xử lý.',
-            'list' => ['ma', 'ky', 'ngay_kiem', 'nguoi_kiem_id', 'trang_thai'],
+            'desc' => 'Kỳ kiểm kê, người kiểm, người chốt và trạng thái xử lý.',
+            'list' => ['ma', 'ky', 'ngay_kiem', 'nguoi_kiem_id', 'trang_thai', 'ngay_chot', 'nguoi_chot_id'],
             'search' => ['ma', 'ky', 'ghi_chu'],
             'options' => ['trang_thai' => 'record'],
+            'read_only' => true,
         ],
         'kiem-ke-dong' => [
             'table' => 'kiem_ke_dong', 'label' => 'Dòng kiểm kê', 'code' => 'F03.6',
             'desc' => 'Đối chiếu số lượng hệ thống và thực tế theo lô.',
-            'list' => ['kiem_ke_id', 'lo_vat_tu_id', 'so_luong_he_thong', 'so_luong_thuc_te', 'chenh_lech'],
+            'list' => ['kiem_ke_id', 'lo_vat_tu_id', 'so_luong_he_thong', 'so_luong_thuc_te', 'chenh_lech', 'ly_do'],
             'search' => ['ly_do'],
+            'read_only' => true,
         ],
 
         'nha-cung-cap' => [
@@ -385,31 +445,47 @@ return [
         ],
         'yeu-cau-mua' => [
             'table' => 'yeu_cau_mua', 'label' => 'Yêu cầu mua', 'code' => 'F04.3',
-            'desc' => 'Nhu cầu mua theo ngày cần và trạng thái duyệt.',
-            'list' => ['ma', 'ngay_yeu_cau', 'ngay_can', 'nguoi_yeu_cau_id', 'trang_thai', 'ly_do'],
+            'desc' => 'Nhu cầu mua theo ngày cần, nguồn MRP và trạng thái duyệt.',
+            'list' => ['ma', 'nguon', 'ngay_yeu_cau', 'ngay_can', 'nguoi_yeu_cau_id', 'muc_do_uu_tien', 'trang_thai', 'ngay_duyet'],
             'search' => ['ma', 'ly_do', 'ghi_chu'],
-            'options' => ['trang_thai' => 'purchase_request'],
+            'options' => ['trang_thai' => 'purchase_request', 'muc_do_uu_tien' => 'priority'],
         ],
         'yeu-cau-mua-vat-tu' => [
             'table' => 'yeu_cau_mua_vat_tu', 'label' => 'Dòng yêu cầu mua', 'code' => 'F04.4',
-            'desc' => 'Số lượng cần, đã đặt và ngày cần theo quy cách.',
-            'list' => ['yeu_cau_mua_id', 'vat_tu_id', 'quy_cach_id', 'so_luong_can', 'so_luong_da_dat', 'trang_thai'],
+            'desc' => 'Số lượng cần, đã đặt, ngày cần, nhà cung cấp gợi ý và hạn đặt.',
+            'list' => ['yeu_cau_mua_id', 'vat_tu_id', 'quy_cach_id', 'nha_cung_cap_id', 'so_luong_can', 'so_luong_da_dat', 'don_gia_du_kien', 'ngay_can', 'ngay_dat_de_xuat', 'trang_thai'],
             'search' => ['ghi_chu'],
             'options' => ['trang_thai' => 'purchase_line'],
         ],
         'don-mua' => [
             'table' => 'don_mua', 'label' => 'Đơn mua', 'code' => 'F04.5',
-            'desc' => 'Đơn mua theo nhà cung cấp, ngày giao và giá trị.',
-            'list' => ['ma', 'nha_cung_cap_id', 'ngay_dat', 'ngay_giao_du_kien', 'tong_tien', 'trang_thai'],
+            'desc' => 'Đơn mua theo nhà cung cấp, ngày giao, duyệt và giá trị.',
+            'list' => ['ma', 'nha_cung_cap_id', 'ngay_dat', 'ngay_giao_du_kien', 'tong_tien', 'trang_thai', 'ngay_duyet'],
             'search' => ['ma', 'ghi_chu'],
             'options' => ['trang_thai' => 'purchase'],
         ],
         'don-mua-dong' => [
             'table' => 'don_mua_dong', 'label' => 'Dòng đơn mua', 'code' => 'F04.6',
-            'desc' => 'Chi tiết quy cách, số lượng đặt/nhận và thành tiền.',
-            'list' => ['don_mua_id', 'vat_tu_id', 'quy_cach_id', 'so_luong_dat', 'so_luong_nhan', 'don_gia', 'trang_thai'],
+            'desc' => 'Chi tiết quy cách, số lượng đặt/nhận, giá và ngày giao thực tế.',
+            'list' => ['don_mua_id', 'vat_tu_id', 'quy_cach_id', 'so_luong_dat', 'so_luong_nhan', 'don_gia', 'thanh_tien', 'ngay_giao_du_kien', 'trang_thai'],
             'search' => [],
             'options' => ['trang_thai' => 'purchase_line'],
+        ],
+        'mrp-dot' => [
+            'table' => 'mrp_dot', 'label' => 'Lần chạy MRP', 'code' => 'F04.7',
+            'desc' => 'Lịch sử tính nhu cầu, thiếu hụt và hạn đặt mua theo từng lần chạy.',
+            'list' => ['ma', 'thoi_diem', 'pham_vi', 'trang_thai', 'ghi_chu'],
+            'search' => ['ma', 'pham_vi', 'ghi_chu'],
+            'read_only' => true,
+            'date_column' => 'thoi_diem',
+        ],
+        'mrp-dong' => [
+            'table' => 'mrp_dong', 'label' => 'Dòng MRP', 'code' => 'F04.8',
+            'desc' => 'Nhu cầu, nguồn khả dụng, thiếu hụt và hạn đặt theo vật tư/quy cách.',
+            'list' => ['mrp_dot_id', 'vat_tu_id', 'quy_cach_id', 'so_luong_can', 'so_luong_kha_dung', 'so_luong_dang_mua', 'so_luong_thieu', 'ngay_can', 'ngay_dat_de_xuat', 'trang_thai'],
+            'search' => ['ghi_chu'],
+            'options' => ['trang_thai' => 'mrp_status'],
+            'read_only' => true,
         ],
 
         'khach-hang' => [
@@ -478,7 +554,7 @@ return [
             'desc' => 'Giờ định mức, giờ thực tế và đơn giá theo nhóm thợ.',
             'list' => ['lenh_id', 'nhom_tho', 'cong_doan', 'gio_dinh_muc', 'gio_thuc_te', 'trang_thai'],
             'search' => ['cong_doan'],
-            'options' => ['trang_thai' => 'task'],
+            'options' => ['trang_thai' => 'task', 'nhom_tho' => 'work_group'],
         ],
 
         'lich-san-xuat' => [
@@ -486,35 +562,35 @@ return [
             'desc' => 'Phân bổ giờ theo lệnh, nhân viên, ngày và nhóm thợ.',
             'list' => ['lenh_id', 'nhan_vien_id', 'ngay', 'nhom_tho', 'gio_bo_tri', 'trang_thai'],
             'search' => ['ghi_chu'],
-            'options' => ['trang_thai' => 'schedule'],
+            'options' => ['trang_thai' => 'schedule', 'nhom_tho' => 'work_group'],
         ],
         'lich-lam' => [
             'table' => 'lich_lam', 'label' => 'Quỹ giờ làm', 'code' => 'F06.2',
             'desc' => 'Giờ khả dụng theo nhân viên, ngày và nhóm.',
             'list' => ['nhan_vien_id', 'ngay', 'nhom_tho', 'gio_kha_dung', 'loai_ngay'],
             'search' => ['ghi_chu'],
-            'options' => ['loai_ngay' => 'day_type'],
+            'options' => ['loai_ngay' => 'day_type', 'nhom_tho' => 'work_group'],
         ],
         'nhat-ky-cong' => [
             'table' => 'nhat_ky_cong', 'label' => 'Nhật ký công', 'code' => 'F06.3',
             'desc' => 'Giờ thực tế theo lệnh, công đoạn và loại công.',
             'list' => ['lenh_id', 'nhan_vien_id', 'ngay', 'nhom_tho', 'loai_cong', 'gio'],
             'search' => ['cong_doan', 'ghi_chu'],
-            'options' => ['loai_cong' => 'labor'],
+            'options' => ['loai_cong' => 'labor', 'nhom_tho' => 'work_group'],
         ],
         'nhan-vien' => [
             'table' => 'nhan_vien', 'label' => 'Nhân viên', 'code' => 'F07.1',
             'desc' => 'Hồ sơ thợ, nhóm chính, đơn giá giờ và trạng thái.',
             'list' => ['ma', 'ten', 'nhom_tho', 'chuc_vu', 'don_gia_gio', 'trang_thai'],
             'search' => ['ma', 'ten', 'chuc_vu', 'dien_thoai'],
-            'options' => ['trang_thai' => 'active'],
+            'options' => ['trang_thai' => 'active', 'nhom_tho' => 'work_group'],
         ],
         'nhan-vien-ky-nang' => [
             'table' => 'nhan_vien_ky_nang', 'label' => 'Kỹ năng thợ', 'code' => 'F07.2',
             'desc' => 'Kỹ năng chéo, mức thành thạo và ngày đánh giá.',
             'list' => ['nhan_vien_id', 'nhom_tho', 'muc_thanh_thao', 'ngay_danh_gia'],
             'search' => ['ghi_chu'],
-            'options' => ['muc_thanh_thao' => 'skill'],
+            'options' => ['muc_thanh_thao' => 'skill', 'nhom_tho' => 'work_group'],
         ],
         'cham-cong' => [
             'table' => 'cham_cong', 'label' => 'Chấm công', 'code' => 'F07.3',
@@ -536,12 +612,12 @@ return [
             'desc' => 'Mô tả lỗi, nguyên nhân, phương án và chi phí.',
             'list' => ['kiem_tra_id', 'ma_loi', 'mo_ta', 'so_luong', 'phuong_an', 'chi_phi', 'trang_thai'],
             'search' => ['ma_loi', 'mo_ta', 'nguyen_nhan'],
-            'options' => ['trang_thai' => 'record'],
+            'options' => ['trang_thai' => 'defect'],
         ],
         'ban-giao' => [
             'table' => 'ban_giao', 'label' => 'Bàn giao', 'code' => 'F08.3',
             'desc' => 'Sản lượng bàn giao, giá nội bộ và trạng thái nghiệm thu.',
-            'list' => ['ma', 'lenh_id', 'so_luong', 'ngay_ban_giao', 'gia_noi_bo', 'trang_thai'],
+            'list' => ['ma', 'lenh_id', 'kiem_tra_id', 'so_luong', 'ngay_ban_giao', 'gia_noi_bo', 'trang_thai'],
             'search' => ['ma', 'ghi_chu'],
             'options' => ['trang_thai' => 'delivery'],
         ],
@@ -563,15 +639,16 @@ return [
             'desc' => 'Tỷ lệ và số tiền theo bên chịu trách nhiệm.',
             'list' => ['phat_sinh_id', 'ben_chiu', 'ty_le', 'so_tien', 'trang_thai'],
             'search' => ['can_cu'],
-            'options' => ['trang_thai' => 'share'],
+            'options' => ['ben_chiu' => 'responsibility', 'trang_thai' => 'share'],
         ],
 
         'chi-phi' => [
             'table' => 'chi_phi', 'label' => 'Chi phí', 'code' => 'F09.1',
             'desc' => 'Khoản chi phí theo đối tượng, kỳ và chứng từ nguồn.',
-            'list' => ['ma', 'loai_chi_phi', 'doi_tuong', 'so_tien', 'ky', 'ngay_ghi_nhan'],
+            'list' => ['ma', 'loai_chi_phi', 'doi_tuong', 'so_tien', 'ky', 'trang_thai', 'ngay_ghi_nhan'],
             'search' => ['ma', 'loai_chi_phi', 'nguon_chung_tu', 'ghi_chu'],
-            'options' => ['doi_tuong' => 'cost_object'],
+            'options' => ['doi_tuong' => 'cost_object', 'trang_thai' => 'record'],
+            'read_only_columns' => ['ngay_duyet', 'nguoi_duyet_id'],
         ],
         'phan-bo-chi-phi' => [
             'table' => 'phan_bo_chi_phi', 'label' => 'Phân bổ chi phí', 'code' => 'F09.2',
@@ -605,9 +682,10 @@ return [
         'vai-tro' => [
             'table' => 'vai_tro', 'label' => 'Vai trò', 'code' => 'F10.2',
             'desc' => 'Vai trò hệ thống và mô tả phạm vi.',
-            'list' => ['ma', 'ten', 'mo_ta', 'trang_thai'],
+            'list' => ['ma', 'ten', 'mo_ta', 'la_he_thong', 'trang_thai'],
             'search' => ['ma', 'ten', 'mo_ta'],
             'options' => ['trang_thai' => 'active'],
+            'read_only_columns' => ['la_he_thong'],
         ],
         'quyen' => [
             'table' => 'quyen', 'label' => 'Quyền', 'code' => 'F10.3',

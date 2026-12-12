@@ -47,4 +47,67 @@ class PageController extends Controller
 
         return view('app.reports', ['reports' => $reports]);
     }
+
+    public function pdm(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'san-pham'), 403, 'Bạn không có quyền truy cập không gian kỹ thuật.');
+
+        return view('app.pdm');
+    }
+
+    public function warehouse(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'kho-vat-tu'), 403, 'Bạn không có quyền truy cập điều hành kho.');
+
+        return view('app.warehouse');
+    }
+
+    public function mrp(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'mua-hang'), 403, 'Bạn không có quyền truy cập hoạch định MRP.');
+
+        return view('app.mrp');
+    }
+
+    public function planning(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'ke-hoach'), 403, 'Bạn không có quyền truy cập lịch xưởng.');
+
+        return view('app.planning');
+    }
+
+    public function hr(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'nhan-su'), 403, 'Bạn không có quyền truy cập nhân sự.');
+
+        return view('app.hr');
+    }
+
+    public function orders(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'don-hang'), 403, 'Bạn không có quyền truy cập đơn hàng.');
+
+        return view('app.orders');
+    }
+
+    public function quality(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'chat-luong'), 403, 'Bạn không có quyền truy cập chất lượng.');
+
+        return view('app.quality');
+    }
+
+    public function finance(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'tai-chinh'), 403, 'Bạn không có quyền truy cập tài chính.');
+
+        return view('app.finance');
+    }
+
+    public function admin(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'quan-tri'), 403, 'Bạn không có quyền truy cập quản trị hệ thống.');
+
+        return view('app.admin');
+    }
 }
