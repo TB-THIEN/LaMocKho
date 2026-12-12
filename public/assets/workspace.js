@@ -170,6 +170,44 @@
         allocation_state: { CHO_XAC_NHAN: 'Chờ xác nhận', DA_XAC_NHAN: 'Đã xác nhận', TU_CHOI: 'Từ chối' },
         rework_state: { CHUA_LAM: 'Chưa làm', DANG_LAM: 'Đang làm', HOAN_THANH: 'Hoàn thành', HUY: 'Đã hủy' },
         rework_result: { DAT: 'Đạt', KHONG_DAT: 'Không đạt' },
+        kpi_scope: {
+            XUONG: 'Toàn xưởng', NHOM: 'Nhóm thợ', CONG_DOAN: 'Công đoạn',
+            LENH: 'Lệnh sản xuất', NHAN_VIEN: 'Cá nhân', DON_HANG: 'Đơn hàng',
+        },
+        kpi_source: {
+            LENH_CONG: 'Định mức & giờ công lệnh', NHAT_KY_CONG: 'Nhật ký giờ công',
+            KIEM_TRA: 'Kiểm tra chất lượng', CHI_PHI: 'Chi phí & phân bổ',
+            BAN_GIAO: 'Bàn giao nội bộ', DON_HANG: 'Đơn hàng', BAO_HANH: 'Bảo hành / làm lại',
+            NHAP_TAY: 'Nhập có xác nhận',
+        },
+        kpi_formula: {
+            NANG_SUAT_GIO: 'Năng suất giờ', TY_LE_DAT: 'Tỷ lệ đạt', TY_LE_LOI: 'Tỷ lệ lỗi',
+            GIO_THUC_TE: 'Tổng giờ thực tế', GIO_DINH_MUC: 'Tổng giờ định mức', CHI_PHI: 'Tổng chi phí',
+            GIA_TRI_BAN_GIAO: 'Giá trị bàn giao', DOANH_THU: 'Doanh thu', TIEN_DO_LENH: 'Tiến độ lệnh',
+            CHI_PHI_BAO_HANH: 'Chi phí bảo hành', NHAP_TAY: 'Nhập tay có xác nhận',
+        },
+        kpi_direction: { CAO_TOT: 'Cao là tốt', CAO_XAU: 'Cao là xấu' },
+        kpi_data_state: {
+            THUC_TE: 'Thực tế', DU_BAO: 'Dự báo', TAM_TINH: 'Tạm tính', THIEU_DU_LIEU: 'Thiếu dữ liệu',
+        },
+        kpi_eval: {
+            TOT: 'Tốt', TRONG_NGUONG: 'Trong ngưỡng',
+            CAN_CAI_THIEN: 'Cần cải thiện', CHUA_DU_DU_LIEU: 'Chưa đủ dữ liệu',
+        },
+        kpi_group: {
+            NHAN_SU: 'Nhân sự & năng suất', CHAT_LUONG: 'Chất lượng',
+            TIEN_DO: 'Tiến độ', TAI_CHINH: 'Tài chính', KHACH_HANG: 'Khách hàng',
+        },
+        improvement_state: {
+            DE_XUAT: 'Đề xuất', DANG_LAM: 'Đang thực hiện', CHO_KET_QUA: 'Chờ kết quả',
+            HOAN_THANH: 'Hoàn thành', HUY: 'Đã hủy',
+        },
+        note_visibility: { NOI_BO: 'Nội bộ', QUAN_LY: 'Quản lý', ADMIN: 'Quản trị' },
+        widget_type: { KPI: 'Chỉ số', CHART: 'Biểu đồ', TABLE: 'Bảng', ALERT: 'Cảnh báo' },
+        widget_size: { NHO: 'Nhỏ', VUA: 'Vừa', RONG: 'Rộng' },
+        alert_state: { MO: 'Đang mở', DA_XEM: 'Đã xem', DA_XU_LY: 'Đã xử lý', BO_QUA: 'Bỏ qua' },
+        alert_level: { THAP: 'Thấp', TRUNG_BINH: 'Trung bình', CAO: 'Cao', NGHIEM_TRONG: 'Nghiêm trọng' },
+        dashboard_role: { ALL: 'Tất cả vai trò', ADMIN: 'Quản trị viên', QUAN_LY: 'Quản lý xưởng', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
     };
 
     function labelOf(set, value) {
@@ -6191,6 +6229,1377 @@
         ${table([{ label: 'Mã' }, { label: 'Hồ sơ' }, { label: 'Lệnh gốc' }, { label: 'Phụ trách' }, { label: 'SL', num: true }, { label: 'Bắt đầu' }, { label: 'Kết thúc' }, { label: 'Chi phí', num: true }, { label: 'Trạng thái' }, { label: 'Kết quả' }, { label: '' }], rows, { empty: 'Chưa có lệnh làm lại phù hợp.' })}`;
     }
 
+    /* ---------------------------------------------------------------------
+       Module 12 · Đánh giá hiệu quả & KPI (Nhóm 18)
+       --------------------------------------------------------------------- */
+    const evState = {
+        tab: 'definitions', lookups: null, stats: null,
+        defFilter: { q: '', pham_vi: '', nguon_du_lieu: '', nhom_chi_so: '', bat_buoc: '', trang_thai: '' },
+        defs: [], canManageDefs: false,
+        snapFilter: { q: '', ky: monthStr(), kpi_definition_id: '', doi_tuong: '', trang_thai_du_lieu: '' },
+        snaps: [], canManageSnaps: false,
+        analysis: null, analysisKy: monthStr(),
+        impFilter: { q: '', trang_thai: '', kpi_definition_id: '' },
+        imps: [], canManageImps: false,
+        noteFilter: { q: '', kpi_definition_id: '', quyen_xem: '' },
+        notes: [],
+    };
+
+    const evKpiOptions = () => Object.fromEntries((evState.lookups?.definitions || []).map((d) => [d.id, `${d.ma} · ${d.ten}`]));
+    const evUserOptions = () => Object.fromEntries((evState.lookups?.users || []).map((u) => [u.id, `${u.ho_ten} (${u.ten_dang_nhap})`]));
+    const evDataStateOptions = () => evState.lookups?.data_states || optionRows('kpi_data_state');
+    const evValueCell = (value, unit) => (value === null || value === undefined || value === '')
+        ? '<span class="cell-muted">Thiếu dữ liệu</span>'
+        : `${formatNumber(value, 2)}${unit ? ` <small class="cell-sub">${esc(unit)}</small>` : ''}`;
+    const evPeriods = () => (evState.lookups?.periods || [monthStr()]);
+
+    function initEvaluation() {
+        $('#evaluation-tabs')?.addEventListener('click', (event) => {
+            const tab = event.target.closest('[data-tab]');
+            if (!tab) return;
+            evState.tab = tab.dataset.tab;
+            $$('#evaluation-tabs [data-tab]').forEach((el) => el.classList.toggle('is-active', el === tab));
+            loadEvaluationPanel();
+        });
+
+        $('#evaluation-panel')?.addEventListener('click', (event) => {
+            const action = event.target.closest('[data-ev]');
+            if (!action) return;
+            const name = action.dataset.ev;
+            const id = Number(action.dataset.id);
+            if (name === 'refresh') loadEvaluationPanel();
+            if (name === 'apply-def-filter') {
+                evState.defFilter = {
+                    q: $('#ev-def-q')?.value.trim() || '',
+                    pham_vi: $('#ev-def-scope')?.value || '',
+                    nguon_du_lieu: $('#ev-def-source')?.value || '',
+                    nhom_chi_so: $('#ev-def-group')?.value || '',
+                    bat_buoc: $('#ev-def-required')?.value || '',
+                    trang_thai: $('#ev-def-status')?.value || '',
+                };
+                loadEvDefinitions();
+            }
+            if (name === 'new-def') openEvDefinitionForm();
+            if (name === 'edit-def') openEvDefinitionForm(id);
+            if (name === 'def-detail') openEvDefinitionDetail(id);
+            if (name === 'delete-def') deleteEvDefinition(id);
+            if (name === 'apply-snap-filter') {
+                evState.snapFilter = {
+                    q: $('#ev-snap-q')?.value.trim() || '',
+                    ky: $('#ev-snap-ky')?.value || '',
+                    kpi_definition_id: $('#ev-snap-kpi')?.value || '',
+                    doi_tuong: $('#ev-snap-scope')?.value || '',
+                    trang_thai_du_lieu: $('#ev-snap-state')?.value || '',
+                };
+                loadEvSnapshots();
+            }
+            if (name === 'calc-kpi') openEvComputeForm();
+            if (name === 'snap-detail') openEvSnapshotDetail(id);
+            if (name === 'lock-snap') lockEvSnapshot(id, true);
+            if (name === 'unlock-snap') lockEvSnapshot(id, false);
+            if (name === 'apply-analysis') {
+                evState.analysisKy = $('#ev-ana-ky')?.value || monthStr();
+                loadEvAnalysis();
+            }
+            if (name === 'add-improvement') openEvImprovementForm();
+            if (name === 'apply-imp-filter') {
+                evState.impFilter = {
+                    q: $('#ev-imp-q')?.value.trim() || '',
+                    trang_thai: $('#ev-imp-status')?.value || '',
+                    kpi_definition_id: $('#ev-imp-kpi')?.value || '',
+                };
+                loadEvImprovements();
+            }
+            if (name === 'edit-imp') openEvImprovementUpdate(evState.imps.find((r) => Number(r.id) === id));
+            if (name === 'delete-imp') deleteEvImprovement(id);
+            if (name === 'add-note') openEvNoteForm();
+            if (name === 'apply-note-filter') {
+                evState.noteFilter = {
+                    q: $('#ev-note-q')?.value.trim() || '',
+                    kpi_definition_id: $('#ev-note-kpi')?.value || '',
+                    quyen_xem: $('#ev-note-vis')?.value || '',
+                };
+                loadEvNotes();
+            }
+            if (name === 'delete-note') deleteEvNote(id);
+        });
+
+        loadEvaluationLookups().finally(() => loadEvaluationPanel());
+    }
+
+    async function loadEvaluationLookups() {
+        try {
+            evState.lookups = (await api('/danh-gia/lookups')).data || null;
+        } catch (error) {
+            evState.lookups = null;
+        }
+    }
+
+    function loadEvaluationPanel() {
+        if (evState.tab === 'snapshots') return loadEvSnapshots();
+        if (evState.tab === 'analysis') return loadEvAnalysis();
+        if (evState.tab === 'improvements') return loadEvImprovements();
+        if (evState.tab === 'notes') return loadEvNotes();
+        return loadEvDefinitions();
+    }
+
+    async function loadEvStats() {
+        try {
+            evState.stats = (await api('/danh-gia/stats?ky=' + encodeURIComponent(evState.snapFilter.ky || monthStr()))).data;
+        } catch (error) { /* optional */ }
+    }
+
+    function evStatsStrip() {
+        const s = evState.stats || {};
+        return `<div class="ws-stat-strip">
+            ${statTile('Định nghĩa KPI', String(s.dinh_nghia ?? 0), `${s.bat_buoc ?? 0} bắt buộc · ${s.nhay_cam ?? 0} nhạy cảm`)}
+            ${statTile('Kỳ chỉ số', String(s.ky_chi_so ?? 0), `Kỳ ${s.ky || evState.snapFilter.ky || monthStr()}`)}
+            ${statTile('Thực tế / tạm tính', `${s.thuc_te ?? 0} / ${s.tam_tinh ?? 0}`, `${s.du_bao ?? 0} dự báo · ${s.thieu_du_lieu ?? 0} thiếu dữ liệu`)}
+            ${statTile('Cần cải thiện', String(s.can_cai_thien ?? 0), `${s.hanh_dong_mo ?? 0} hành động đang mở`)}
+        </div>`;
+    }
+
+    function evKpiFilterOptions(selected = '') {
+        return Object.entries(evKpiOptions()).map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+    }
+
+    function evSelect(set, selected = '', empty = 'Tất cả') {
+        return `<option value="">${esc(empty)}</option>` + Object.entries(optionRows(set)).map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+    }
+
+    async function loadEvDefinitions() {
+        const panel = $('#evaluation-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải định nghĩa KPI…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(evState.defFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = await api('/danh-gia/definitions?' + query.toString());
+            evState.defs = data.data?.rows || [];
+            evState.canManageDefs = !!data.data?.can_manage;
+            await loadEvStats();
+            renderEvDefinitions();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderEvDefinitions() {
+        const panel = $('#evaluation-panel');
+        if (!panel) return;
+        const f = evState.defFilter;
+        const rows = evState.defs.map((r) => `<tr>
+            <td><b>${esc(r.ma)}</b><small class="cell-sub">${esc(r.ten)}</small></td>
+            <td>${badge(r.pham_vi, 'kpi_scope')}</td>
+            <td><span class="cell-sub">${esc(labelOf('kpi_formula', r.cong_thuc))}</span></td>
+            <td>${esc(r.don_vi || '—')}</td>
+            <td><span class="cell-sub">${esc(labelOf('kpi_source', r.nguon_du_lieu))}</span></td>
+            <td>${badge(r.huong, 'kpi_direction')}</td>
+            <td class="num">${r.nguong_canh_bao === null ? '—' : formatNumber(r.nguong_canh_bao, 2)}</td>
+            <td>${Number(r.bat_buoc) ? '<span class="badge tone-amber">Bắt buộc</span>' : '<span class="cell-muted">—</span>'}</td>
+            <td>${badge(r.trang_thai, 'active')}</td>
+            <td class="num">${r.ky_moi_nhat ? `<span class="cell-sub">${esc(r.ky_moi_nhat)}</span><br>${formatNumber(r.so_ky)} kỳ` : '<span class="cell-muted">Chưa có kỳ</span>'}</td>
+            <td class="num">
+                <button class="icon-btn" type="button" data-ev="def-detail" data-id="${r.id}" title="Chi tiết">${icon('eye')}</button>
+                ${evState.canManageDefs ? `<button class="icon-btn" type="button" data-ev="edit-def" data-id="${r.id}" title="Sửa">${icon('edit')}</button>` : ''}
+                ${evState.canManageDefs ? `<button class="icon-btn" type="button" data-ev="delete-def" data-id="${r.id}" title="Xóa/ngừng">${icon('trash')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="ev-def-q" type="search" placeholder="Tìm mã, tên, công thức…" value="${esc(f.q)}">
+                <select id="ev-def-scope">${evSelect('kpi_scope', f.pham_vi, 'Mọi phạm vi')}</select>
+                <select id="ev-def-source">${evSelect('kpi_source', f.nguon_du_lieu, 'Mọi nguồn')}</select>
+                <select id="ev-def-group">${evSelect('kpi_group', f.nhom_chi_so, 'Mọi nhóm')}</select>
+                <select id="ev-def-required"><option value="">Bắt buộc?</option><option value="1" ${f.bat_buoc === '1' ? 'selected' : ''}>Bắt buộc</option><option value="0" ${f.bat_buoc === '0' ? 'selected' : ''}>Không bắt buộc</option></select>
+                <select id="ev-def-status">${evSelect('active', f.trang_thai, 'Mọi trạng thái')}</select>
+                <button class="btn btn-sm btn-primary" type="button" data-ev="apply-def-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${evState.canManageDefs ? `<button class="btn btn-sm btn-outline" type="button" data-ev="new-def">${icon('plus')} Thêm chỉ số</button>` : ''}
+            </div>
+        </div>
+        ${evStatsStrip()}
+        <p class="ws-kpi-note">Không xếp hạng, không kết luận sai phạm, không tính thưởng/phạt. Mỗi chỉ số cá nhân phải có dữ liệu thực tế riêng.</p>
+        ${table([{ label: 'Chỉ số' }, { label: 'Phạm vi' }, { label: 'Công thức' }, { label: 'Đơn vị' }, { label: 'Nguồn' }, { label: 'Hướng' }, { label: 'Ngưỡng', num: true }, { label: 'Bắt buộc' }, { label: 'Trạng thái' }, { label: 'Kỳ dữ liệu', num: true }, { label: '' }], rows, { empty: 'Chưa có định nghĩa KPI phù hợp.' })}`;
+    }
+
+    function openEvDefinitionForm(id = null) {
+        const row = id ? evState.defs.find((r) => Number(r.id) === Number(id)) : null;
+        formModal({
+            title: row ? 'Cập nhật định nghĩa KPI' : 'Thêm định nghĩa KPI',
+            eyebrow: 'Module 12 · Nhóm 18',
+            wide: true,
+            intro: 'Chỉ số bắt buộc chỉ do Giám đốc/quản trị viên đặt. Ngưỡng cảnh báo dùng để đánh giá, không phải mức thưởng/phạt.',
+            fields: [
+                { name: 'ma', label: 'Mã chỉ số', required: true, value: row?.ma || '' },
+                { name: 'ten', label: 'Tên chỉ số', required: true, value: row?.ten || '' },
+                { name: 'cong_thuc', label: 'Công thức', type: 'select', options: optionRows('kpi_formula'), value: row?.cong_thuc || 'NANG_SUAT_GIO', required: true },
+                { name: 'pham_vi', label: 'Phạm vi', type: 'select', options: optionRows('kpi_scope'), value: row?.pham_vi || 'XUONG', required: true },
+                { name: 'don_vi', label: 'Đơn vị', value: row?.don_vi || '' },
+                { name: 'nguon_du_lieu', label: 'Nguồn dữ liệu', type: 'select', options: optionRows('kpi_source'), value: row?.nguon_du_lieu || 'LENH_CONG', required: true },
+                { name: 'huong', label: 'Hướng đánh giá', type: 'select', options: optionRows('kpi_direction'), value: row?.huong || 'CAO_TOT' },
+                { name: 'nguong_canh_bao', label: 'Ngưỡng cảnh báo', type: 'number', value: row?.nguong_canh_bao ?? '' },
+                { name: 'nhom_chi_so', label: 'Nhóm chỉ số', type: 'select', options: optionRows('kpi_group'), value: row?.nhom_chi_so || '' },
+                { name: 'quy_tac_mau_so', label: 'Quy tắc mẫu số 0', full: true, value: row?.quy_tac_mau_so || 'Mẫu số bằng 0 thì ghi Thiếu dữ liệu, không chia cho 0.' },
+                { name: 'trang_thai', label: 'Trạng thái', type: 'select', options: optionRows('active'), value: row?.trang_thai || 'HOAT_DONG' },
+                { name: 'bat_buoc', label: 'KPI bắt buộc (chỉ quản trị viên)', type: 'checkbox', value: row?.bat_buoc || 0 },
+                { name: 'nhay_cam', label: 'Dữ liệu nhạy cảm', type: 'checkbox', value: row?.nhay_cam || 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row?.ghi_chu || '' },
+            ],
+            submitText: 'Lưu định nghĩa',
+            onSubmit: async (payload) => {
+                const data = await api(row ? `/danh-gia/definitions/${row.id}` : '/danh-gia/definitions', {
+                    method: row ? 'PUT' : 'POST',
+                    body: payload,
+                });
+                toast(data.message || 'Đã lưu định nghĩa KPI.');
+                await loadEvaluationLookups();
+                await loadEvDefinitions();
+            },
+        });
+    }
+
+    async function openEvDefinitionDetail(id) {
+        try {
+            const data = (await api('/danh-gia/definitions/' + id)).data;
+            const d = data.definition;
+            const snapshots = (data.snapshots || []).map((r) => `<tr>
+                <td>${esc(r.ky)}</td><td>${esc(r.doi_tuong_ten || '—')}</td>
+                <td class="num">${evValueCell(r.gia_tri, d.don_vi)}</td>
+                <td>${badge(r.trang_thai_du_lieu, 'kpi_data_state')}</td>
+                <td>${badge(r.danh_gia, 'kpi_eval')}</td>
+                <td class="num">v${formatNumber(r.phien_ban)}</td>
+            </tr>`).join('');
+            const improvements = (data.improvements || []).map((r) => `<tr><td>${esc(r.ma)}</td><td>${esc(r.van_de)}</td><td>${badge(r.trang_thai, 'improvement_state')}</td><td>${formatDate(r.han_xu_ly)}</td></tr>`).join('');
+            const notes = (data.notes || []).map((r) => `<tr><td>${esc(r.nhan_xet)}</td><td>${esc(r.nguoi_danh_gia_ten || '—')}</td><td>${badge(r.quyen_xem, 'note_visibility')}</td></tr>`).join('');
+            const wrap = openModal({
+                title: `${d.ma} · ${d.ten}`,
+                eyebrow: 'Định nghĩa KPI',
+                wide: true,
+                body: `<div class="ws-facts">
+                    <div><dt>Phạm vi</dt><dd>${esc(labelOf('kpi_scope', d.pham_vi))}</dd></div>
+                    <div><dt>Công thức</dt><dd>${esc(labelOf('kpi_formula', d.cong_thuc))}</dd></div>
+                    <div><dt>Đơn vị</dt><dd>${esc(d.don_vi || '—')}</dd></div>
+                    <div><dt>Nguồn dữ liệu</dt><dd>${esc(labelOf('kpi_source', d.nguon_du_lieu))}</dd></div>
+                    <div><dt>Hướng đánh giá</dt><dd>${esc(labelOf('kpi_direction', d.huong))}</dd></div>
+                    <div><dt>Ngưỡng cảnh báo</dt><dd>${d.nguong_canh_bao === null ? '—' : formatNumber(d.nguong_canh_bao, 2)}</dd></div>
+                    <div><dt>Nhóm chỉ số</dt><dd>${esc(labelOf('kpi_group', d.nhom_chi_so))}</dd></div>
+                    <div><dt>Bắt buộc</dt><dd>${Number(d.bat_buoc) ? 'Có' : 'Không'}</dd></div>
+                    <div><dt>Nhạy cảm</dt><dd>${Number(d.nhay_cam) ? 'Có' : 'Không'}</dd></div>
+                </div>
+                <p class="ws-kpi-note">${esc(d.quy_tac_mau_so || 'Mẫu số bằng 0 ghi Thiếu dữ liệu.')}</p>
+                <h4 class="ws-subtitle">Kỳ chỉ số gần nhất</h4>
+                ${table([{ label: 'Kỳ' }, { label: 'Đối tượng' }, { label: 'Giá trị', num: true }, { label: 'Dữ liệu' }, { label: 'Đánh giá' }, { label: 'Bản', num: true }], snapshots, { empty: 'Chưa có kỳ chỉ số.' })}
+                <h4 class="ws-subtitle">Hành động cải tiến</h4>
+                ${table([{ label: 'Mã' }, { label: 'Vấn đề' }, { label: 'Trạng thái' }, { label: 'Hạn' }], improvements, { empty: 'Chưa có hành động.' })}
+                <h4 class="ws-subtitle">Nhận xét có căn cứ</h4>
+                ${table([{ label: 'Nhận xét' }, { label: 'Người đánh giá' }, { label: 'Quyền xem' }], notes, { empty: 'Chưa có nhận xét.' })}`,
+                footer: `<button class="btn btn-ghost" type="button" data-close>Đóng</button>`,
+            });
+            if (!wrap) return;
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function deleteEvDefinition(id) {
+        const row = evState.defs.find((r) => Number(r.id) === Number(id));
+        const ok = await confirmAction({
+            title: 'Xóa / ngừng định nghĩa KPI',
+            text: `Định nghĩa ${row?.ma || id} sẽ bị xóa nếu chưa có kỳ dữ liệu; nếu đã có dữ liệu, hệ thống chỉ ngừng hoạt động để bảo toàn lịch sử.`,
+            okText: 'Xác nhận',
+            danger: true,
+        });
+        if (!ok) return;
+        try {
+            const data = await api('/danh-gia/definitions/' + id, { method: 'DELETE' });
+            toast(data.message || 'Đã xử lý định nghĩa KPI.');
+            await loadEvDefinitions();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadEvSnapshots() {
+        const panel = $('#evaluation-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải kỳ chỉ số…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(evState.snapFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = await api('/danh-gia/snapshots?' + query.toString());
+            evState.snaps = data.data?.rows || [];
+            evState.canManageSnaps = !!data.data?.can_manage;
+            await loadEvStats();
+            renderEvSnapshots();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderEvSnapshots() {
+        const panel = $('#evaluation-panel');
+        if (!panel) return;
+        const f = evState.snapFilter;
+        const rows = evState.snaps.map((r) => `<tr>
+            <td><b>${esc(r.kpi_ma)}</b><small class="cell-sub">${esc(r.kpi_ten)}</small></td>
+            <td>${esc(r.ky)}</td>
+            <td>${badge(r.doi_tuong, 'kpi_scope')}<small class="cell-sub">${esc(r.doi_tuong_ten || '—')}</small></td>
+            <td class="num">${evValueCell(r.gia_tri, r.don_vi)}</td>
+            <td class="num">${r.mau_so === null ? '—' : formatNumber(r.mau_so, 2)}</td>
+            <td>${badge(r.trang_thai_du_lieu, 'kpi_data_state')}</td>
+            <td>${badge(r.danh_gia, 'kpi_eval')}</td>
+            <td>${formatDate(r.ngay_du_lieu)}</td>
+            <td>${Number(r.khoa) ? '<span class="badge tone-red">Đã khóa</span>' : `<span class="cell-muted">v${formatNumber(r.phien_ban)}</span>`}</td>
+            <td class="num">
+                <button class="icon-btn" type="button" data-ev="snap-detail" data-id="${r.id}" title="Chi tiết">${icon('eye')}</button>
+                ${evState.canManageSnaps && !Number(r.khoa) && r.trang_thai_du_lieu !== 'THIEU_DU_LIEU' ? `<button class="icon-btn" type="button" data-ev="lock-snap" data-id="${r.id}" title="Khóa kỳ">${icon('check')}</button>` : ''}
+                ${evState.canManageSnaps && Number(r.khoa) ? `<button class="icon-btn" type="button" data-ev="unlock-snap" data-id="${r.id}" title="Mở khóa">${icon('clock')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="ev-snap-q" type="search" placeholder="Tìm chỉ số, đối tượng…" value="${esc(f.q)}">
+                <input id="ev-snap-ky" type="month" value="${esc(f.ky)}">
+                <select id="ev-snap-kpi"><option value="">Mọi chỉ số</option>${evKpiFilterOptions(f.kpi_definition_id)}</select>
+                <select id="ev-snap-scope">${evSelect('kpi_scope', f.doi_tuong, 'Mọi đối tượng')}</select>
+                <select id="ev-snap-state">${evSelect('kpi_data_state', f.trang_thai_du_lieu, 'Mọi trạng thái dữ liệu')}</select>
+                <button class="btn btn-sm btn-primary" type="button" data-ev="apply-snap-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${evState.canManageSnaps ? `<button class="btn btn-sm btn-outline" type="button" data-ev="calc-kpi">${icon('plus')} Tính kỳ chỉ số</button>` : ''}
+            </div>
+        </div>
+        ${evStatsStrip()}
+        <p class="ws-kpi-note">Giá trị trống luôn hiển thị "Thiếu dữ liệu", không thay bằng 0. Kỳ đã khóa không thể tính lại nếu chưa mở khóa.</p>
+        ${table([{ label: 'Chỉ số' }, { label: 'Kỳ' }, { label: 'Đối tượng' }, { label: 'Giá trị', num: true }, { label: 'Mẫu số', num: true }, { label: 'Dữ liệu' }, { label: 'Đánh giá' }, { label: 'Ngày dữ liệu' }, { label: 'Khóa' }, { label: '' }], rows, { empty: 'Chưa có kỳ chỉ số phù hợp.' })}`;
+    }
+
+    function openEvComputeForm() {
+        formModal({
+            title: 'Tính kỳ chỉ số',
+            eyebrow: 'Tính từ dữ liệu nguồn',
+            wide: true,
+            intro: 'Bỏ trống đối tượng cụ thể để hệ thống tính cho mọi đối tượng phát sinh dữ liệu trong kỳ. Với Lệnh/Nhân viên/Đơn hàng cần nhập ID đối tượng; với Nhóm/Công đoạn nhập đúng tên. Dữ liệu thiếu được ghi "Thiếu dữ liệu", không chia cho 0.',
+            submitText: 'Tính kỳ chỉ số',
+            fields: [
+                { name: 'kpi_definition_id', label: 'Chỉ số', type: 'select', options: evKpiOptions(), required: true },
+                { name: 'ky', label: 'Kỳ', type: 'month', value: evState.snapFilter.ky || monthStr(), required: true },
+                { name: 'trang_thai_du_lieu', label: 'Trạng thái dữ liệu', type: 'select', options: { THUC_TE: 'Thực tế', TAM_TINH: 'Tạm tính' }, value: 'THUC_TE', required: true },
+                { name: 'doi_tuong_id', label: 'ID đối tượng cụ thể', type: 'number', help: 'Dùng cho Lệnh/Nhân viên/Đơn hàng; bỏ trống để tính tất cả.' },
+                { name: 'doi_tuong_ten', label: 'Tên nhóm / công đoạn', help: 'Nhập đúng tên nhóm thợ hoặc công đoạn; bỏ trống để tính tất cả.' },
+                { name: 'gia_tri', label: 'Giá trị nhập tay', type: 'number', help: 'Chỉ dùng cho công thức Nhập tay có xác nhận.' },
+                { name: 'mau_so', label: 'Mẫu số', type: 'number' },
+                { name: 'ngay_du_lieu', label: 'Ngày dữ liệu', type: 'date', value: todayStr() },
+                { name: 'xac_nhan', label: 'Xác nhận giá trị nhập tay', type: 'checkbox' },
+            ],
+            onSubmit: async (payload) => {
+                const data = await api('/danh-gia/snapshots/compute', { method: 'POST', body: payload });
+                toast(data.message || 'Đã tính kỳ chỉ số.');
+                if (payload.ky) evState.snapFilter.ky = payload.ky;
+                await loadEvSnapshots();
+            },
+        });
+    }
+
+    async function openEvSnapshotDetail(id) {
+        try {
+            const data = (await api('/danh-gia/snapshots/' + id)).data;
+            const s = data.snapshot;
+            const source = data.source_rows || { columns: [], rows: [] };
+            const sourceRows = (source.rows || []).map((row) => `<tr>${source.columns.map((column, index) => `<td>${esc(Object.values(row)[index] ?? '—')}</td>`).join('')}</tr>`).join('');
+            const improvements = (data.improvements || []).map((r) => `<tr><td>${esc(r.ma)}</td><td>${esc(r.van_de)}</td><td>${badge(r.trang_thai, 'improvement_state')}</td><td>${formatDate(r.han_xu_ly)}</td></tr>`).join('');
+            const notes = (data.notes || []).map((r) => `<tr><td>${esc(r.nhan_xet)}</td><td>${esc(r.nguoi_danh_gia_ten || '—')}</td><td>${badge(r.quyen_xem, 'note_visibility')}</td></tr>`).join('');
+            const wrap = openModal({
+                title: `${s.kpi_ma} · ${s.ky}`,
+                eyebrow: 'Chi tiết kỳ chỉ số',
+                wide: true,
+                body: `<div class="ws-facts">
+                    <div><dt>Đối tượng</dt><dd>${esc(labelOf('kpi_scope', s.doi_tuong))} · ${esc(s.doi_tuong_ten || '—')}</dd></div>
+                    <div><dt>Giá trị</dt><dd>${evValueCell(s.gia_tri, s.don_vi)}</dd></div>
+                    <div><dt>Mẫu số</dt><dd>${s.mau_so === null ? '—' : formatNumber(s.mau_so, 2)}</dd></div>
+                    <div><dt>Trạng thái dữ liệu</dt><dd>${badge(s.trang_thai_du_lieu, 'kpi_data_state')}</dd></div>
+                    <div><dt>Đánh giá</dt><dd>${badge(s.danh_gia, 'kpi_eval')}</dd></div>
+                    <div><dt>Ngày dữ liệu</dt><dd>${formatDate(s.ngay_du_lieu)}</dd></div>
+                    <div><dt>Phiên bản</dt><dd>v${formatNumber(s.phien_ban)}</dd></div>
+                    <div><dt>Khóa</dt><dd>${Number(s.khoa) ? 'Đã khóa' : 'Chưa khóa'}</dd></div>
+                    <div><dt>Ghi chú</dt><dd>${esc(s.ghi_chu || '—')}</dd></div>
+                </div>
+                <p class="ws-kpi-note">${s.trang_thai_du_lieu === 'THIEU_DU_LIEU' ? 'Kỳ này thiếu dữ liệu nguồn; không hiển thị 0 thay thế.' : 'Giá trị được tính từ dữ liệu nguồn bên dưới và có thể khóa để bảo toàn.'}</p>
+                <h4 class="ws-subtitle">Dữ liệu nguồn</h4>
+                ${source.columns.length ? table(source.columns.map((label) => ({ label })), sourceRows, { empty: 'Không có dòng nguồn.' }) : '<p class="ws-kpi-note">Chưa có bảng nguồn chi tiết cho công thức này.</p>'}
+                <h4 class="ws-subtitle">Hành động cải tiến</h4>
+                ${table([{ label: 'Mã' }, { label: 'Vấn đề' }, { label: 'Trạng thái' }, { label: 'Hạn' }], improvements, { empty: 'Chưa có hành động.' })}
+                <h4 class="ws-subtitle">Nhận xét</h4>
+                ${table([{ label: 'Nhận xét' }, { label: 'Người đánh giá' }, { label: 'Quyền xem' }], notes, { empty: 'Chưa có nhận xét.' })}`,
+                footer: `<button class="btn btn-ghost" type="button" data-close>Đóng</button>${data.can_manage && !Number(s.khoa) && s.trang_thai_du_lieu !== 'THIEU_DU_LIEU' ? `<button class="btn btn-primary" type="button" data-lock>Khóa kỳ</button>` : ''}${data.can_unlock && Number(s.khoa) ? `<button class="btn btn-outline" type="button" data-unlock>Mở khóa</button>` : ''}`,
+            });
+            if (!wrap) return;
+            $('[data-lock]', wrap)?.addEventListener('click', async () => {
+                closeModal(false);
+                await lockEvSnapshot(id, true);
+            });
+            $('[data-unlock]', wrap)?.addEventListener('click', async () => {
+                closeModal(false);
+                await lockEvSnapshot(id, false);
+            });
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function lockEvSnapshot(id, lock) {
+        const ok = await confirmAction({
+            title: lock ? 'Khóa kỳ chỉ số' : 'Mở khóa kỳ chỉ số',
+            text: lock ? 'Kỳ đã khóa sẽ không thể tính lại cho tới khi quản trị viên mở khóa.' : 'Mở khóa để có thể tính lại kỳ này.',
+            okText: lock ? 'Khóa kỳ' : 'Mở khóa',
+            danger: lock,
+        });
+        if (!ok) return;
+        try {
+            const data = await api(`/danh-gia/snapshots/${id}/${lock ? 'lock' : 'unlock'}`, { method: 'POST' });
+            toast(data.message || 'Đã cập nhật khóa kỳ.');
+            await loadEvSnapshots();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadEvAnalysis() {
+        const panel = $('#evaluation-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang phân tích KPI…</div>';
+        try {
+            evState.analysis = (await api('/danh-gia/analysis?ky=' + encodeURIComponent(evState.analysisKy))).data;
+            renderEvAnalysis();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderEvAnalysis() {
+        const panel = $('#evaluation-panel');
+        if (!panel) return;
+        const a = evState.analysis || { summary: [], rows: [] };
+        const summaryRows = (a.summary || []).map((r) => `<tr>
+            <td><b>${esc(r.kpi_ma)}</b><small class="cell-sub">${esc(r.kpi_ten)}</small></td>
+            <td class="num">${formatNumber(r.so_ky)}</td>
+            <td class="num">${formatNumber(r.tot)}</td>
+            <td class="num">${formatNumber(r.trong_nguong)}</td>
+            <td class="num">${formatNumber(r.can_cai_thien)}</td>
+            <td class="num">${formatNumber(r.chua_du_du_lieu)}</td>
+            <td class="num">${formatNumber(r.so_hanh_dong)} / ${formatNumber(r.so_nhan_xet)}</td>
+        </tr>`).join('');
+        const detailRows = (a.rows || []).map((r) => `<tr>
+            <td><b>${esc(r.kpi_ma)}</b><small class="cell-sub">${esc(r.kpi_ten)}</small></td>
+            <td>${badge(r.doi_tuong, 'kpi_scope')}<small class="cell-sub">${esc(r.doi_tuong_ten || '—')}</small></td>
+            <td class="num">${evValueCell(r.gia_tri, r.don_vi)}</td>
+            <td class="num">${r.nguong_canh_bao === null ? '—' : formatNumber(r.nguong_canh_bao, 2)}</td>
+            <td class="num">${r.chenh_lech === null ? '—' : formatNumber(r.chenh_lech, 2)}</td>
+            <td>${badge(r.trang_thai_du_lieu, 'kpi_data_state')}</td>
+            <td>${badge(r.danh_gia, 'kpi_eval')}</td>
+            <td class="num">${formatNumber(r.so_hanh_dong)} / ${formatNumber(r.so_nhan_xet)}</td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <label class="inline-field">Kỳ <input id="ev-ana-ky" type="month" value="${esc(evState.analysisKy)}"></label>
+                <button class="btn btn-sm btn-primary" type="button" data-ev="apply-analysis">Phân tích</button>
+            </div>
+            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button></div>
+        </div>
+        ${evStatsStrip()}
+        <div class="ws-callout is-info">${esc(a.ghi_chu || 'Kết quả dùng để phân tích nguyên nhân và cải tiến; hệ thống không tự xếp hạng, không kết luận sai phạm và không tính thưởng/phạt.')}</div>
+        <div class="ws-analysis-grid">
+            <section>
+                <h4 class="ws-subtitle">Tổng hợp theo chỉ số</h4>
+                ${table([{ label: 'Chỉ số' }, { label: 'Số kỳ', num: true }, { label: 'Tốt', num: true }, { label: 'Trong ngưỡng', num: true }, { label: 'Cần cải thiện', num: true }, { label: 'Chưa đủ dữ liệu', num: true }, { label: 'HĐ / nhận xét', num: true }], summaryRows, { empty: 'Chưa có dữ liệu phân tích trong kỳ.' })}
+            </section>
+            <section>
+                <h4 class="ws-subtitle">Chi tiết theo đối tượng</h4>
+                ${table([{ label: 'Chỉ số' }, { label: 'Đối tượng' }, { label: 'Giá trị', num: true }, { label: 'Ngưỡng', num: true }, { label: 'Chênh lệch', num: true }, { label: 'Dữ liệu' }, { label: 'Đánh giá' }, { label: 'HĐ / nhận xét', num: true }], detailRows, { empty: 'Chưa có kỳ chỉ số trong kỳ này.' })}
+            </section>
+        </div>`;
+    }
+
+    async function loadEvImprovements() {
+        const panel = $('#evaluation-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải hành động cải tiến…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(evState.impFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = await api('/danh-gia/improvements?' + query.toString());
+            evState.imps = data.data?.rows || [];
+            evState.canManageImps = !!data.data?.can_manage;
+            await loadEvStats();
+            renderEvImprovements();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderEvImprovements() {
+        const panel = $('#evaluation-panel');
+        if (!panel) return;
+        const f = evState.impFilter;
+        const rows = evState.imps.map((r) => `<tr>
+            <td><b>${esc(r.ma)}</b><small class="cell-sub">${esc(r.van_de)}</small></td>
+            <td><span class="cell-sub">${esc(r.kpi_ma || '—')}</span></td>
+            <td>${esc(r.nguoi_phu_trach_ten || '—')}</td>
+            <td>${formatDate(r.han_xu_ly)}</td>
+            <td>${badge(r.trang_thai, 'improvement_state')}</td>
+            <td class="num"><span class="cell-sub">${esc(r.ket_qua_truoc || '—')}</span>${r.ket_qua_sau ? `<br>${esc(r.ket_qua_sau)}` : ''}</td>
+            <td class="num">
+                ${evState.canManageImps ? `<button class="icon-btn" type="button" data-ev="edit-imp" data-id="${r.id}" title="Cập nhật">${icon('edit')}</button>` : ''}
+                ${evState.canManageImps && r.trang_thai === 'DE_XUAT' ? `<button class="icon-btn" type="button" data-ev="delete-imp" data-id="${r.id}" title="Xóa">${icon('trash')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="ev-imp-q" type="search" placeholder="Tìm mã, vấn đề, nguyên nhân…" value="${esc(f.q)}">
+                <select id="ev-imp-status">${evSelect('improvement_state', f.trang_thai, 'Mọi trạng thái')}</select>
+                <select id="ev-imp-kpi"><option value="">Mọi chỉ số</option>${evKpiFilterOptions(f.kpi_definition_id)}</select>
+                <button class="btn btn-sm btn-primary" type="button" data-ev="apply-imp-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${evState.canManageImps ? `<button class="btn btn-sm btn-outline" type="button" data-ev="add-improvement">${icon('plus')} Tạo hành động</button>` : ''}
+            </div>
+        </div>
+        ${evStatsStrip()}
+        <p class="ws-kpi-note">Hành động cải tiến ghi nhận vấn đề, nguyên nhân, phương án và kết quả trước/sau. Không có trường thưởng/phạt hay xếp hạng.</p>
+        ${table([{ label: 'Hành động' }, { label: 'Chỉ số' }, { label: 'Phụ trách' }, { label: 'Hạn xử lý' }, { label: 'Trạng thái' }, { label: 'Kết quả trước / sau', num: true }, { label: '' }], rows, { empty: 'Chưa có hành động cải tiến phù hợp.' })}`;
+    }
+
+    function openEvImprovementForm() {
+        formModal({
+            title: 'Tạo hành động cải tiến',
+            eyebrow: 'Module 12 · Nhóm 18',
+            wide: true,
+            intro: 'Cần nêu rõ vấn đề và phương án. Kết quả trước được lấy từ kỳ chỉ số nếu có gắn kèm.',
+            fields: [
+                { name: 'kpi_definition_id', label: 'Chỉ số', type: 'select', options: evKpiOptions(), required: true },
+                { name: 'nguoi_phu_trach_id', label: 'Người phụ trách', type: 'select', options: evUserOptions() },
+                { name: 'han_xu_ly', label: 'Hạn xử lý', type: 'date' },
+                { name: 'van_de', label: 'Vấn đề', type: 'textarea', full: true, required: true },
+                { name: 'nguyen_nhan', label: 'Nguyên nhân', type: 'textarea', full: true },
+                { name: 'phuong_an', label: 'Phương án', type: 'textarea', full: true, required: true },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            submitText: 'Tạo hành động',
+            onSubmit: async (payload) => {
+                const data = await api('/danh-gia/improvements', { method: 'POST', body: payload });
+                toast(data.message || 'Đã tạo hành động cải tiến.');
+                await loadEvImprovements();
+            },
+        });
+    }
+
+    function openEvImprovementUpdate(row) {
+        if (!row) return;
+        const stateOptions = {
+            DE_XUAT: 'Đề xuất', DANG_LAM: 'Đang thực hiện', CHO_KET_QUA: 'Chờ kết quả',
+            HOAN_THANH: 'Hoàn thành', HUY: 'Đã hủy',
+        };
+        formModal({
+            title: `Cập nhật ${row.ma}`,
+            eyebrow: 'Hành động cải tiến',
+            wide: true,
+            fields: [
+                { name: 'trang_thai', label: 'Trạng thái', type: 'select', options: stateOptions, value: row.trang_thai, required: true },
+                { name: 'ngay_hoan_thanh', label: 'Ngày hoàn thành', type: 'date', value: row.ngay_hoan_thanh || '' },
+                { name: 'ket_qua_sau', label: 'Kết quả sau cải tiến', type: 'textarea', full: true, value: row.ket_qua_sau || '', help: 'Bắt buộc khi chuyển sang Hoàn thành.' },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row.ghi_chu || '' },
+            ],
+            submitText: 'Cập nhật',
+            onSubmit: async (payload) => {
+                const data = await api('/danh-gia/improvements/' + row.id, { method: 'PUT', body: payload });
+                toast(data.message || 'Đã cập nhật hành động.');
+                await loadEvImprovements();
+            },
+        });
+    }
+
+    async function deleteEvImprovement(id) {
+        const ok = await confirmAction({ title: 'Xóa hành động', text: 'Chỉ hành động còn ở trạng thái Đề xuất mới được xóa.', okText: 'Xóa', danger: true });
+        if (!ok) return;
+        try {
+            const data = await api('/danh-gia/improvements/' + id, { method: 'DELETE' });
+            toast(data.message || 'Đã xóa hành động.');
+            await loadEvImprovements();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadEvNotes() {
+        const panel = $('#evaluation-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải nhận xét…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(evState.noteFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = await api('/danh-gia/notes?' + query.toString());
+            evState.notes = data.data?.rows || [];
+            await loadEvStats();
+            renderEvNotes();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderEvNotes() {
+        const panel = $('#evaluation-panel');
+        if (!panel) return;
+        const f = evState.noteFilter;
+        const rows = evState.notes.map((r) => `<tr>
+            <td><b>${esc(r.kpi_ma || '—')}</b><small class="cell-sub">${esc(r.kpi_ten || '')}</small></td>
+            <td>${esc(r.nhan_xet)}<small class="cell-sub">Căn cứ: ${esc(r.can_cu || '—')}</small></td>
+            <td>${esc(r.nguoi_danh_gia_ten || '—')}</td>
+            <td>${formatDateTime(r.thoi_diem)}</td>
+            <td>${badge(r.quyen_xem, 'note_visibility')}</td>
+            <td class="num"><button class="icon-btn" type="button" data-ev="delete-note" data-id="${r.id}" title="Xóa">${icon('trash')}</button></td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="ev-note-q" type="search" placeholder="Tìm nhận xét, căn cứ…" value="${esc(f.q)}">
+                <select id="ev-note-kpi"><option value="">Mọi chỉ số</option>${evKpiFilterOptions(f.kpi_definition_id)}</select>
+                <select id="ev-note-vis">${evSelect('note_visibility', f.quyen_xem, 'Mọi quyền xem')}</select>
+                <button class="btn btn-sm btn-primary" type="button" data-ev="apply-note-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                <button class="btn btn-sm btn-outline" type="button" data-ev="add-note">${icon('plus')} Ghi nhận xét</button>
+            </div>
+        </div>
+        ${evStatsStrip()}
+        <p class="ws-kpi-note">Nhận xét phải có căn cứ, không kết luận suông. Nội dung nhạy cảm chỉ hiển thị theo quyền xem.</p>
+        ${table([{ label: 'Chỉ số' }, { label: 'Nhận xét / căn cứ' }, { label: 'Người đánh giá' }, { label: 'Thời điểm' }, { label: 'Quyền xem' }, { label: '' }], rows, { empty: 'Chưa có nhận xét phù hợp.' })}`;
+    }
+
+    function openEvNoteForm() {
+        formModal({
+            title: 'Ghi nhận xét đánh giá',
+            eyebrow: 'Module 12 · Nhóm 18',
+            wide: true,
+            intro: 'Nhận xét phải kèm căn cứ dữ liệu. Hệ thống không có trường tiền thưởng, xếp hạng hoặc quỹ thưởng.',
+            fields: [
+                { name: 'kpi_definition_id', label: 'Chỉ số', type: 'select', options: evKpiOptions(), required: true },
+                { name: 'quyen_xem', label: 'Quyền xem', type: 'select', options: optionRows('note_visibility'), value: 'NOI_BO' },
+                { name: 'nhan_xet', label: 'Nhận xét', type: 'textarea', full: true, required: true },
+                { name: 'can_cu', label: 'Căn cứ', type: 'textarea', full: true, required: true },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            submitText: 'Ghi nhận xét',
+            onSubmit: async (payload) => {
+                const data = await api('/danh-gia/notes', { method: 'POST', body: payload });
+                toast(data.message || 'Đã ghi nhận xét.');
+                await loadEvNotes();
+            },
+        });
+    }
+
+    async function deleteEvNote(id) {
+        const ok = await confirmAction({ title: 'Xóa nhận xét', text: 'Nhận xét sẽ bị ẩn khỏi danh sách nhưng vẫn được lưu vết trong nhật ký hệ thống.', okText: 'Xóa', danger: true });
+        if (!ok) return;
+        try {
+            const data = await api('/danh-gia/notes/' + id, { method: 'DELETE' });
+            toast(data.message || 'Đã xóa nhận xét.');
+            await loadEvNotes();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    /* ---------------------------------------------------------------------
+       Module 13 · Báo cáo & hỗ trợ quyết định (Nhóm 19)
+       --------------------------------------------------------------------- */
+    const anState = {
+        tab: 'dashboard', lookups: null, stats: null,
+        dash: null, dashTemplate: '', dashKy: monthStr(),
+        alerts: [], alertFilter: { q: '', trang_thai: 'MO', muc_do: '', ky: '' },
+        forecast: null,
+        templates: [], canManageTemplates: false,
+        widgets: [], canManageWidgets: false, canAddWidget: false,
+        widgetFilter: { q: '', dashboard_template_id: '', loai: '', bat_buoc: '', trang_thai: '' },
+        reports: [], reportKey: '', reportDetail: null, reportFrom: '', reportTo: '',
+    };
+
+    const anTemplateOptions = () => Object.fromEntries((anState.lookups?.templates || []).map((t) => [t.id, `${t.ma} · ${t.ten}`]));
+    const anKpiOptions = () => Object.fromEntries((anState.lookups?.definitions || []).map((d) => [d.id, `${d.ma} · ${d.ten}`]));
+    const anModuleOptions = () => Object.fromEntries((anState.lookups?.modules || []).map((m) => [m.key, m.title]));
+
+    function initAnalytics() {
+        $('#analytics-tabs')?.addEventListener('click', (event) => {
+            const tab = event.target.closest('[data-tab]');
+            if (!tab) return;
+            anState.tab = tab.dataset.tab;
+            $$('#analytics-tabs [data-tab]').forEach((el) => el.classList.toggle('is-active', el === tab));
+            loadAnalyticsPanel();
+        });
+
+        $('#analytics-panel')?.addEventListener('click', (event) => {
+            const action = event.target.closest('[data-an]');
+            if (!action) return;
+            const name = action.dataset.an;
+            const id = Number(action.dataset.id);
+            if (name === 'refresh') loadAnalyticsPanel();
+            if (name === 'dashboard-load') {
+                anState.dashTemplate = $('#an-template')?.value || '';
+                anState.dashKy = $('#an-ky')?.value || monthStr();
+                loadAnDashboard();
+            }
+            if (name === 'dashboard-config') openAnConfigForm();
+            if (name === 'drilldown') openAnDrilldown(Number(action.dataset.snapshot));
+            if (name === 'export') downloadAnCsv(Number(action.dataset.snapshot));
+            if (name === 'apply-alert-filter') {
+                anState.alertFilter = {
+                    q: $('#an-alert-q')?.value.trim() || '',
+                    trang_thai: $('#an-alert-status')?.value || '',
+                    muc_do: $('#an-alert-level')?.value || '',
+                    ky: $('#an-alert-ky')?.value || '',
+                };
+                loadAnAlerts();
+            }
+            if (name === 'compute-alerts') computeAnAlerts();
+            if (name === 'ack-alert') ackAnAlert(id);
+            if (name === 'resolve-alert') resolveAnAlert(id);
+            if (name === 'dismiss-alert') dismissAnAlert(id);
+            if (name === 'template-new') openAnTemplateForm();
+            if (name === 'template-edit') openAnTemplateForm(id);
+            if (name === 'template-delete') deleteAnTemplate(id);
+            if (name === 'apply-widget-filter') {
+                anState.widgetFilter = {
+                    q: $('#an-widget-q')?.value.trim() || '',
+                    dashboard_template_id: $('#an-widget-template')?.value || '',
+                    loai: $('#an-widget-type')?.value || '',
+                    bat_buoc: $('#an-widget-required')?.value || '',
+                    trang_thai: $('#an-widget-status')?.value || '',
+                };
+                loadAnWidgets();
+            }
+            if (name === 'widget-new') openAnWidgetForm();
+            if (name === 'widget-edit') openAnWidgetForm(id);
+            if (name === 'widget-delete') deleteAnWidget(id);
+            if (name === 'report-view') loadAnReport();
+        });
+
+        loadAnalyticsLookups().finally(() => loadAnalyticsPanel());
+    }
+
+    async function loadAnalyticsLookups() {
+        try {
+            anState.lookups = (await api('/phan-tich/lookups')).data || null;
+        } catch (error) {
+            anState.lookups = null;
+        }
+    }
+
+    function loadAnalyticsPanel() {
+        if (anState.tab === 'alerts') return loadAnAlerts();
+        if (anState.tab === 'forecast') return loadAnForecast();
+        if (anState.tab === 'templates') return loadAnTemplates();
+        if (anState.tab === 'widgets') return loadAnWidgets();
+        if (anState.tab === 'reports') return loadAnReports();
+        return loadAnDashboard();
+    }
+
+    async function loadAnStats() {
+        try {
+            anState.stats = (await api('/phan-tich/stats')).data;
+        } catch (error) { /* optional */ }
+    }
+
+    function anStatsStrip() {
+        const s = anState.stats || {};
+        return `<div class="ws-stat-strip">
+            ${statTile('Mẫu dashboard', String(s.mau_dashboard ?? 0), `${s.widget ?? 0} widget · ${s.cau_hinh ?? 0} cấu hình`)}
+            ${statTile('Cảnh báo mở', String(s.canh_bao_mo ?? 0), `${s.canh_bao_nghiem_trong ?? 0} nghiêm trọng`)}
+            ${statTile('Thực tế / dự báo', `${s.thuc_te ?? 0} / ${s.du_bao ?? 0}`, `${s.tam_tinh ?? 0} tạm tính · ${s.thieu_du_lieu ?? 0} thiếu dữ liệu`)}
+            ${statTile('Ngày làm mới', s.ngay_lam_moi ? formatDate(s.ngay_lam_moi) : '—', 'Dữ liệu KPI gần nhất')}
+        </div>`;
+    }
+
+    function anSelect(set, selected = '', empty = 'Tất cả') {
+        return `<option value="">${esc(empty)}</option>` + Object.entries(optionRows(set)).map(([v, l]) => `<option value="${v}" ${String(v) === String(selected) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+    }
+
+    async function loadAnDashboard() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải bảng điều khiển…</div>';
+        try {
+            const query = new URLSearchParams();
+            if (anState.dashTemplate) query.set('dashboard_template_id', anState.dashTemplate);
+            if (anState.dashKy) query.set('ky', anState.dashKy);
+            anState.dash = (await api('/phan-tich/dashboard?' + query.toString())).data;
+            if (anState.dash?.template?.id) anState.dashTemplate = anState.dash.template.id;
+            await loadAnStats();
+            renderAnDashboard();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function anWidgetCard(w) {
+        const size = ['VUA', 'RONG'].includes(w.kich_thuoc) ? ` is-${String(w.kich_thuoc).toLowerCase()}` : '';
+        const missing = w.gia_tri === null || w.gia_tri === undefined;
+        const value = missing
+            ? '<span class="ws-widget-value is-missing">Thiếu dữ liệu</span>'
+            : `<span class="ws-widget-value">${formatNumber(w.gia_tri, 2)}${w.don_vi ? ` <small>${esc(w.don_vi)}</small>` : ''}</span>`;
+        const series = (w.series || []).length
+            ? `<table class="ws-mini-table"><thead><tr><th>Kỳ</th><th class="num">Giá trị</th><th>Dữ liệu</th></tr></thead><tbody>${w.series.map((s) => `<tr><td>${esc(s.ky)}</td><td class="num">${s.gia_tri === null ? '—' : formatNumber(s.gia_tri, 2)}</td><td>${badge(s.trang_thai_du_lieu, 'kpi_data_state')}</td></tr>`).join('')}</tbody></table>`
+            : '';
+        return `<article class="ws-widget-card${size}">
+            <div class="ws-widget-head">
+                <div><span class="eyebrow">${esc(w.kpi_ma || labelOf('widget_type', w.loai))}</span><h3>${esc(w.ten)}</h3></div>
+                ${w.bat_buoc ? '<span class="badge tone-amber">Bắt buộc</span>' : ''}
+            </div>
+            ${value}
+            <div class="ws-widget-meta">
+                ${badge(w.trang_thai_du_lieu, 'kpi_data_state')}
+                ${w.ngay_lam_moi ? `<span>Làm mới ${formatDate(w.ngay_lam_moi)}</span>` : ''}
+                ${w.canh_bao ? '<span class="badge tone-red">Vượt ngưỡng</span>' : ''}
+            </div>
+            ${w.thong_diep ? `<p class="ws-widget-note">${esc(w.thong_diep)}</p>` : ''}
+            ${series}
+            <div class="ws-widget-foot">
+                ${w.can_drilldown && w.drilldown_snapshot_id ? `<button class="btn btn-xs btn-outline" type="button" data-an="drilldown" data-snapshot="${w.drilldown_snapshot_id}">${icon('eye')} Chi tiết nguồn</button>` : ''}
+                ${w.can_drilldown && w.drilldown_snapshot_id ? `<button class="btn btn-xs btn-ghost" type="button" data-an="export" data-snapshot="${w.drilldown_snapshot_id}">${icon('download')} CSV</button>` : ''}
+            </div>
+        </article>`;
+    }
+
+    function renderAnDashboard() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const d = anState.dash || {};
+        const templateOptions = `<option value="">Theo vai trò / mặc định</option>` + Object.entries(anTemplateOptions()).map(([v, l]) => `<option value="${v}" ${String(v) === String(anState.dashTemplate) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+        const toolbar = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="an-template">${templateOptions}</select>
+                <input id="an-ky" type="month" value="${esc(anState.dashKy)}">
+                <button class="btn btn-sm btn-primary" type="button" data-an="dashboard-load">Xem dashboard</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${d.can_configure ? `<button class="btn btn-sm btn-outline" type="button" data-an="dashboard-config">Tùy chỉnh</button>` : ''}
+            </div>
+        </div>`;
+
+        if (!d.template) {
+            panel.innerHTML = toolbar + anStatsStrip() + `<div class="ws-callout">${esc(d.thong_diep || 'Chưa có mẫu dashboard cho vai trò này.')}</div>
+                <div class="panel-empty">Giám đốc/quản trị viên cần tạo mẫu dashboard, widget và KPI bắt buộc trước khi sử dụng.</div>`;
+            return;
+        }
+
+        const widgets = (d.widgets || []).map(anWidgetCard).join('');
+        const alerts = (d.alerts || []).map((a) => `<tr><td><b>${esc(a.tieu_de)}</b><small class="cell-sub">${esc(a.thong_diep || '')}</small></td><td>${badge(a.muc_do, 'alert_level')}</td><td>${badge(a.trang_thai, 'alert_state')}</td><td>${formatDateTime(a.ngay_tao)}</td></tr>`).join('');
+        panel.innerHTML = toolbar + anStatsStrip() + `
+            <div class="ws-callout is-info">Mẫu: <b>${esc(d.template.ten)}</b> · Kỳ ${esc(d.ky)} · Ngày làm mới ${d.ngay_lam_moi ? formatDate(d.ngay_lam_moi) : '—'}. KPI bắt buộc không thể ẩn. Giá trị thiếu hiển thị "Thiếu dữ liệu", không phải 0.</div>
+            ${widgets ? `<div class="ws-widget-grid">${widgets}</div>` : '<div class="panel-empty">Mẫu dashboard chưa có widget phù hợp quyền của bạn.</div>'}
+            <h4 class="ws-subtitle" style="padding:0 14px">Cảnh báo đang mở</h4>
+            <div style="padding:0 14px 14px">${table([{ label: 'Cảnh báo' }, { label: 'Mức độ' }, { label: 'Trạng thái' }, { label: 'Ngày tạo' }], alerts, { empty: 'Không có cảnh báo đang mở.' })}</div>`;
+    }
+
+    function openAnConfigForm() {
+        const d = anState.dash;
+        if (!d?.template) return toast('Chưa có mẫu dashboard để tùy chỉnh.', 'error');
+        const hidden = new Set((d.config?.an_widget || []).map(String));
+        const items = (d.widgets || []).map((w) => {
+            if (!w.id) {
+                return `<label class="field check-field"><input type="checkbox" checked disabled> <span>${esc(w.ten)} <span class="badge tone-amber">Bắt buộc</span></span></label>`;
+            }
+            const key = String(w.id);
+            const required = !!w.bat_buoc;
+            const checked = required || !hidden.has(key);
+            return `<label class="field check-field"><input type="checkbox" data-widget="${esc(key)}" ${checked ? 'checked' : ''} ${required ? 'disabled' : ''}> <span>${esc(w.ten)} ${required ? '<span class="badge tone-amber">Bắt buộc</span>' : ''}</span></label>`;
+        }).join('');
+        const wrap = openModal({
+            title: 'Tùy chỉnh dashboard cá nhân',
+            eyebrow: 'Module 13 · Nhóm 19',
+            wide: true,
+            body: `<p class="ws-form-intro">Bố cục và widget ẩn được lưu theo tài khoản. KPI/widget bắt buộc do Giám đốc quy định luôn hiển thị, không thể ẩn.</p><div class="form-grid">${items || '<p class="ws-kpi-note">Chưa có widget.</p>'}</div>`,
+            footer: `<button class="btn btn-ghost" type="button" data-close>Hủy</button><button class="btn btn-primary" type="button" data-save>Tùy chỉnh</button>`,
+        });
+        if (!wrap) return;
+        $('[data-save]', wrap).addEventListener('click', async () => {
+            const visible = [];
+            const hide = [];
+            $$('[data-widget]', wrap).forEach((cb) => {
+                const key = cb.dataset.widget;
+                if (cb.disabled || cb.checked) visible.push(key);
+                else hide.push(key);
+            });
+            try {
+                const data = await api('/phan-tich/dashboard/config', {
+                    method: 'POST',
+                    body: {
+                        dashboard_template_id: d.template.id,
+                        bo_cuc: visible,
+                        an_widget: hide,
+                        bo_loc: d.config?.bo_loc || {},
+                    },
+                });
+                closeModal(false);
+                toast(data.message || 'Đã lưu tùy chỉnh dashboard.');
+                await loadAnDashboard();
+            } catch (error) {
+                toast(error.message, 'error');
+            }
+        });
+    }
+
+    async function openAnDrilldown(snapshotId) {
+        try {
+            const data = (await api('/phan-tich/drilldown/' + snapshotId)).data;
+            const columns = data.columns || [];
+            const rows = (data.rows || []).map((row) => `<tr>${columns.map((column, index) => {
+                const value = Object.values(row)[index];
+                if (value === null || value === undefined || value === '') return '<td>—</td>';
+                return `<td>${esc(value)}</td>`;
+            }).join('')}</tr>`).join('');
+            const wrap = openModal({
+                title: `${data.snapshot.kpi_ma} · ${data.snapshot.ky}`,
+                eyebrow: 'Drill-down dữ liệu nguồn',
+                wide: true,
+                body: `<div class="ws-facts">
+                    <div><dt>Nguồn</dt><dd>${esc(data.nguon)}</dd></div>
+                    <div><dt>Phạm vi</dt><dd>${esc(labelOf('kpi_scope', data.pham_vi))}</dd></div>
+                    <div><dt>Trạng thái dữ liệu</dt><dd>${badge(data.trang_thai_du_lieu, 'kpi_data_state')}</dd></div>
+                    <div><dt>Ngày làm mới</dt><dd>${formatDate(data.ngay_lam_moi)}</dd></div>
+                    <div><dt>Số dòng</dt><dd>${formatNumber(data.total)}</dd></div>
+                    <div><dt>Quyền xuất</dt><dd>${data.can_export ? 'Được phép' : 'Không'}</dd></div>
+                </div>
+                ${columns.length ? table(columns.map((label) => ({ label })), rows, { empty: 'Không có dòng nguồn.' }) : '<p class="ws-kpi-note">Chưa có bảng nguồn chi tiết.</p>'}`,
+                footer: `<button class="btn btn-ghost" type="button" data-close>Đóng</button><button class="btn btn-outline" type="button" data-export>${icon('download')} Xuất CSV</button>`,
+            });
+            if (!wrap) return;
+            $('[data-export]', wrap)?.addEventListener('click', () => downloadAnCsv(snapshotId));
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function downloadAnCsv(snapshotId) {
+        try {
+            const headers = { Accept: 'text/csv' };
+            if (TOKEN) headers.Authorization = `Bearer ${TOKEN}`;
+            const response = await fetch(`${API_BASE}/phan-tich/export/${snapshotId}`, { headers });
+            if (!response.ok) throw new Error('Không thể xuất dữ liệu hoặc bạn không có quyền.');
+            const blob = await response.blob();
+            const url = URL.createObjectURL(blob);
+            const anchor = document.createElement('a');
+            anchor.href = url;
+            anchor.download = `chi-tiet-kpi-${snapshotId}.csv`;
+            document.body.appendChild(anchor);
+            anchor.click();
+            anchor.remove();
+            URL.revokeObjectURL(url);
+            toast('Đã xuất dữ liệu CSV.');
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadAnAlerts() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải cảnh báo…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(anState.alertFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = (await api('/phan-tich/alerts?' + query.toString())).data;
+            anState.alerts = data?.rows || [];
+            anState.canResolveAlerts = !!data?.can_resolve;
+            await loadAnStats();
+            renderAnAlerts();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderAnAlerts() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const f = anState.alertFilter;
+        const rows = anState.alerts.map((a) => `<tr>
+            <td><b>${esc(a.ma)}</b><small class="cell-sub">${esc(a.tieu_de)}<br>${esc(a.thong_diep || '')}</small></td>
+            <td><span class="cell-sub">${esc(a.kpi_ma || '—')}</span></td>
+            <td>${badge(a.muc_do, 'alert_level')}</td>
+            <td>${badge(a.trang_thai, 'alert_state')}</td>
+            <td>${formatDateTime(a.ngay_tao)}</td>
+            <td class="num">
+                ${a.trang_thai === 'MO' ? `<button class="icon-btn" type="button" data-an="ack-alert" data-id="${a.id}" title="Đã xem">${icon('eye')}</button>` : ''}
+                ${anState.canResolveAlerts && ['MO', 'DA_XEM'].includes(a.trang_thai) ? `<button class="icon-btn" type="button" data-an="resolve-alert" data-id="${a.id}" title="Xử lý">${icon('check')}</button>` : ''}
+                ${anState.canResolveAlerts && ['MO', 'DA_XEM'].includes(a.trang_thai) ? `<button class="icon-btn" type="button" data-an="dismiss-alert" data-id="${a.id}" title="Bỏ qua">${icon('close')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="an-alert-q" type="search" placeholder="Tìm mã, tiêu đề, thông điệp…" value="${esc(f.q)}">
+                <select id="an-alert-status">${anSelect('alert_state', f.trang_thai, 'Mọi trạng thái')}</select>
+                <select id="an-alert-level">${anSelect('alert_level', f.muc_do, 'Mọi mức độ')}</select>
+                <input id="an-alert-ky" type="month" value="${esc(f.ky)}">
+                <button class="btn btn-sm btn-primary" type="button" data-an="apply-alert-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${anState.canResolveAlerts ? `<button class="btn btn-sm btn-outline" type="button" data-an="compute-alerts">${icon('alert')} Tính cảnh báo</button>` : ''}
+            </div>
+        </div>
+        ${anStatsStrip()}
+        <p class="ws-kpi-note">Cảnh báo chỉ tạo từ kỳ chỉ số thực tế/tạm tính có giá trị và ngưỡng. Không dùng dữ liệu thiếu để suy diễn.</p>
+        ${table([{ label: 'Cảnh báo' }, { label: 'Chỉ số' }, { label: 'Mức độ' }, { label: 'Trạng thái' }, { label: 'Ngày tạo' }, { label: '' }], rows, { empty: 'Không có cảnh báo phù hợp.' })}`;
+    }
+
+    async function computeAnAlerts() {
+        const ok = await confirmAction({ title: 'Tính cảnh báo', text: 'Hệ thống so sánh giá trị KPI kỳ hiện tại với ngưỡng và tạo/cập nhật cảnh báo đang mở.', okText: 'Tính' });
+        if (!ok) return;
+        try {
+            const data = await api('/phan-tich/alerts/compute', { method: 'POST' });
+            toast(data.message || 'Đã tính cảnh báo.');
+            await loadAnAlerts();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function ackAnAlert(id) {
+        try {
+            const data = await api(`/phan-tich/alerts/${id}/ack`, { method: 'POST' });
+            toast(data.message || 'Đã đánh dấu đã xem.');
+            await loadAnAlerts();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function resolveAnAlert(id) {
+        formModal({
+            title: 'Xử lý cảnh báo',
+            eyebrow: 'Bắt buộc ghi chú',
+            fields: [{ name: 'ghi_chu', label: 'Ghi chú xử lý', type: 'textarea', full: true, required: true }],
+            submitText: 'Xác nhận xử lý',
+            onSubmit: async (payload) => {
+                const data = await api(`/phan-tich/alerts/${id}/resolve`, { method: 'POST', body: payload });
+                toast(data.message || 'Đã ghi nhận xử lý.');
+                await loadAnAlerts();
+            },
+        });
+    }
+
+    async function dismissAnAlert(id) {
+        formModal({
+            title: 'Bỏ qua cảnh báo',
+            eyebrow: 'Bắt buộc ghi chú',
+            fields: [{ name: 'ghi_chu', label: 'Lý do bỏ qua', type: 'textarea', full: true, required: true }],
+            submitText: 'Bỏ qua',
+            onSubmit: async (payload) => {
+                const data = await api(`/phan-tich/alerts/${id}/dismiss`, { method: 'POST', body: payload });
+                toast(data.message || 'Đã bỏ qua cảnh báo.');
+                await loadAnAlerts();
+            },
+        });
+    }
+
+    async function loadAnForecast() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tính dự báo…</div>';
+        try {
+            anState.forecast = (await api('/phan-tich/forecast')).data;
+            await loadAnStats();
+            renderAnForecast();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderAnForecast() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const f = anState.forecast || { co_so_du_lieu: [] };
+        const rows = (f.co_so_du_lieu || []).map((m) => `<tr>
+            <td>${esc(m.ky)}</td>
+            <td class="num">${m.gia_tri === null ? '<span class="cell-muted">Thiếu dữ liệu</span>' : formatMoney(m.gia_tri)}</td>
+            <td class="num">${formatNumber(m.so_don)}</td>
+            <td>${badge(m.trang_thai_du_lieu, 'kpi_data_state')}</td>
+            <td>${formatDate(m.ngay_du_lieu)}</td>
+        </tr>`).join('');
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group"><span class="eyebrow">Phương pháp: ${esc(f.phuong_phap || '—')}</span></div>
+            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button></div>
+        </div>
+        ${anStatsStrip()}
+        <div class="ws-facts" style="margin:14px">
+            <div><dt>Giá trị dự báo</dt><dd>${f.du_bao === null ? 'Chưa đủ dữ liệu' : formatMoney(f.du_bao)}</dd></div>
+            <div><dt>Trạng thái dữ liệu</dt><dd>${badge(f.trang_thai_du_lieu, 'kpi_data_state')}</dd></div>
+            <div><dt>Độ tin cậy</dt><dd>${f.do_tin_cay === null ? '—' : `${formatNumber(f.do_tin_cay)}%`}</dd></div>
+            <div><dt>Ngày làm mới</dt><dd>${formatDate(f.ngay_lam_moi)}</dd></div>
+            <div><dt>Thiếu dữ liệu</dt><dd>${f.du_lieu_thieu ? 'Có' : 'Không'}</dd></div>
+        </div>
+        <div class="ws-callout ${f.du_lieu_thieu ? '' : 'is-info'}">${esc(f.thong_diep || '')}</div>
+        <h4 class="ws-subtitle" style="padding:0 14px">Cơ sở dữ liệu 6 tháng</h4>
+        <div style="padding:0 14px 14px">${table([{ label: 'Kỳ' }, { label: 'Doanh thu', num: true }, { label: 'Số đơn', num: true }, { label: 'Dữ liệu' }, { label: 'Ngày dữ liệu' }], rows, { empty: 'Chưa có dữ liệu đơn hàng.' })}</div>`;
+    }
+
+    async function loadAnTemplates() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải mẫu dashboard…</div>';
+        try {
+            const data = (await api('/phan-tich/templates')).data;
+            anState.templates = data?.rows || [];
+            anState.canManageTemplates = !!data?.can_manage;
+            await loadAnStats();
+            renderAnTemplates();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderAnTemplates() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const rows = anState.templates.map((t) => `<tr>
+            <td><b>${esc(t.ma)}</b><small class="cell-sub">${esc(t.ten)}</small></td>
+            <td>${badge(t.vai_tro === 'ALL' ? 'ALL' : t.vai_tro, 'dashboard_role')}</td>
+            <td>${Number(t.la_mac_dinh) ? '<span class="badge tone-green">Mặc định</span>' : '<span class="cell-muted">—</span>'}</td>
+            <td class="num">${formatNumber(t.so_widget)}<small class="cell-sub">${formatNumber(t.so_bat_buoc)} bắt buộc</small></td>
+            <td class="num">${formatNumber(t.so_cau_hinh)}</td>
+            <td>${badge(t.trang_thai, 'active')}</td>
+            <td class="num">
+                ${anState.canManageTemplates ? `<button class="icon-btn" type="button" data-an="template-edit" data-id="${t.id}" title="Sửa">${icon('edit')}</button><button class="icon-btn" type="button" data-an="template-delete" data-id="${t.id}" title="Xóa/ngừng">${icon('trash')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group"><span class="eyebrow">Mẫu dashboard theo vai trò, KPI bắt buộc luôn hiển thị</span></div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${anState.canManageTemplates ? `<button class="btn btn-sm btn-outline" type="button" data-an="template-new">${icon('plus')} Thêm mẫu</button>` : ''}
+            </div>
+        </div>
+        ${anStatsStrip()}
+        ${table([{ label: 'Mẫu dashboard' }, { label: 'Vai trò' }, { label: 'Mặc định' }, { label: 'Widget', num: true }, { label: 'Cấu hình', num: true }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có mẫu dashboard.' })}`;
+    }
+
+    function openAnTemplateForm(id = null) {
+        const row = id ? anState.templates.find((r) => Number(r.id) === Number(id)) : null;
+        formModal({
+            title: row ? 'Cập nhật mẫu dashboard' : 'Thêm mẫu dashboard',
+            eyebrow: 'Module 13 · Nhóm 19',
+            wide: true,
+            intro: 'Chỉ Giám đốc/quản trị viên được thiết lập mẫu. Mỗi vai trò có thể có một mẫu mặc định.',
+            fields: [
+                { name: 'ma', label: 'Mã mẫu', required: true, value: row?.ma || '' },
+                { name: 'ten', label: 'Tên mẫu', required: true, value: row?.ten || '' },
+                { name: 'vai_tro', label: 'Vai trò', type: 'select', options: optionRows('dashboard_role'), value: row?.vai_tro || 'ALL' },
+                { name: 'trang_thai', label: 'Trạng thái', type: 'select', options: optionRows('active'), value: row?.trang_thai || 'HOAT_DONG' },
+                { name: 'mo_ta', label: 'Mô tả', type: 'textarea', full: true, value: row?.mo_ta || '' },
+                { name: 'la_mac_dinh', label: 'Mẫu mặc định cho vai trò', type: 'checkbox', value: row?.la_mac_dinh || 0 },
+            ],
+            submitText: 'Lưu mẫu',
+            onSubmit: async (payload) => {
+                const data = await api(row ? `/phan-tich/templates/${row.id}` : '/phan-tich/templates', {
+                    method: row ? 'PUT' : 'POST',
+                    body: payload,
+                });
+                toast(data.message || 'Đã lưu mẫu dashboard.');
+                await loadAnalyticsLookups();
+                await loadAnTemplates();
+            },
+        });
+    }
+
+    async function deleteAnTemplate(id) {
+        const ok = await confirmAction({ title: 'Xóa mẫu dashboard', text: 'Mẫu đang được dùng sẽ chuyển sang tạm dừng thay vì xóa.', okText: 'Xác nhận', danger: true });
+        if (!ok) return;
+        try {
+            const data = await api('/phan-tich/templates/' + id, { method: 'DELETE' });
+            toast(data.message || 'Đã xử lý mẫu dashboard.');
+            await loadAnalyticsLookups();
+            await loadAnTemplates();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadAnWidgets() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải widget…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(anState.widgetFilter).forEach(([key, value]) => { if (value !== '') query.set(key, value); });
+            const data = (await api('/phan-tich/widgets?' + query.toString())).data;
+            anState.widgets = data?.rows || [];
+            anState.canManageWidgets = !!data?.can_manage;
+            anState.canAddWidget = !!data?.can_add_widget;
+            await loadAnStats();
+            renderAnWidgets();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderAnWidgets() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const f = anState.widgetFilter;
+        const rows = anState.widgets.map((w) => `<tr>
+            <td><b>${esc(w.ma)}</b><small class="cell-sub">${esc(w.ten)}</small></td>
+            <td><span class="cell-sub">${esc(w.template_ten || 'Dùng chung')}</span></td>
+            <td>${badge(w.loai, 'widget_type')}</td>
+            <td><span class="cell-sub">${esc(w.kpi_ma || '—')}</span></td>
+            <td>${badge(w.kich_thuoc, 'widget_size')}</td>
+            <td>${Number(w.bat_buoc) ? '<span class="badge tone-amber">Bắt buộc</span>' : '<span class="cell-muted">—</span>'}</td>
+            <td>${Number(w.nhay_cam) ? '<span class="badge tone-red">Nhạy cảm</span>' : '<span class="cell-muted">—</span>'}</td>
+            <td>${esc(w.bang_drilldown || '—')}</td>
+            <td>${badge(w.trang_thai, 'active')}</td>
+            <td class="num">
+                ${anState.canManageWidgets ? `<button class="icon-btn" type="button" data-an="widget-edit" data-id="${w.id}" title="Sửa">${icon('edit')}</button>` : ''}
+                ${anState.canManageWidgets ? `<button class="icon-btn" type="button" data-an="widget-delete" data-id="${w.id}" title="Xóa">${icon('trash')}</button>` : ''}
+            </td>
+        </tr>`).join('');
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <input class="ws-search" id="an-widget-q" type="search" placeholder="Tìm mã, tên widget…" value="${esc(f.q)}">
+                <select id="an-widget-template"><option value="">Mọi mẫu</option>${Object.entries(anTemplateOptions()).map(([v, l]) => `<option value="${v}" ${String(v) === String(f.dashboard_template_id) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+                <select id="an-widget-type">${anSelect('widget_type', f.loai, 'Mọi loại')}</select>
+                <select id="an-widget-required"><option value="">Bắt buộc?</option><option value="1" ${f.bat_buoc === '1' ? 'selected' : ''}>Bắt buộc</option><option value="0" ${f.bat_buoc === '0' ? 'selected' : ''}>Không</option></select>
+                <select id="an-widget-status">${anSelect('active', f.trang_thai, 'Mọi trạng thái')}</select>
+                <button class="btn btn-sm btn-primary" type="button" data-an="apply-widget-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">
+                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${anState.canAddWidget ? `<button class="btn btn-sm btn-outline" type="button" data-an="widget-new">${icon('plus')} Thêm widget</button>` : ''}
+            </div>
+        </div>
+        ${anStatsStrip()}
+        <p class="ws-kpi-note">Widget bắt buộc không được xóa hoặc ẩn. Drill-down/excel kiểm quyền module, vai trò và phạm vi ở backend.</p>
+        ${table([{ label: 'Widget' }, { label: 'Mẫu' }, { label: 'Loại' }, { label: 'KPI' }, { label: 'Kích thước' }, { label: 'Bắt buộc' }, { label: 'Nhạy cảm' }, { label: 'Drill-down' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có widget phù hợp.' })}`;
+    }
+
+    function openAnWidgetForm(id = null) {
+        const row = id ? anState.widgets.find((r) => Number(r.id) === Number(id)) : null;
+        formModal({
+            title: row ? 'Cập nhật widget' : 'Thêm widget dashboard',
+            eyebrow: 'Module 13 · Nhóm 19',
+            wide: true,
+            intro: 'Widget bắt buộc chỉ do Giám đốc/quản trị viên đặt. Bảng drill-down phải là bảng nguồn được hệ thống hỗ trợ.',
+            fields: [
+                { name: 'dashboard_template_id', label: 'Mẫu dashboard', type: 'select', options: anTemplateOptions(), value: row?.dashboard_template_id || '' },
+                { name: 'ma', label: 'Mã widget', required: true, value: row?.ma || '' },
+                { name: 'ten', label: 'Tên widget', required: true, value: row?.ten || '' },
+                { name: 'loai', label: 'Loại', type: 'select', options: optionRows('widget_type'), value: row?.loai || 'KPI' },
+                { name: 'kpi_definition_id', label: 'Chỉ số KPI', type: 'select', options: anKpiOptions(), value: row?.kpi_definition_id || '' },
+                { name: 'kich_thuoc', label: 'Kích thước', type: 'select', options: optionRows('widget_size'), value: row?.kich_thuoc || 'NHO' },
+                { name: 'thu_tu', label: 'Thứ tự', type: 'number', value: row?.thu_tu ?? 0 },
+                { name: 'bang_drilldown', label: 'Bảng drill-down', type: 'select', options: { lenh: 'Lệnh sản xuất', nhat_ky_cong: 'Nhật ký giờ công', kiem_tra: 'Kiểm tra', chi_phi: 'Chi phí', ban_giao: 'Bàn giao', don_hang: 'Đơn hàng', ho_so_phat_sinh: 'Hồ sơ phát sinh', lenh_nhu_cau: 'Nhu cầu lệnh' }, value: row?.bang_drilldown || '' },
+                { name: 'quyen_drilldown', label: 'Phân hệ kiểm quyền', type: 'select', options: anModuleOptions(), value: row?.quyen_drilldown || '' },
+                { name: 'vai_tro_drilldown', label: 'Vai trò drill-down', help: 'Danh sách mã vai trò cách nhau dấu phẩy, ví dụ ADMIN,QUAN_LY.' , value: row?.vai_tro_drilldown || '' },
+                { name: 'bo_loc', label: 'Bộ lọc mặc định', value: row?.bo_loc || '' },
+                { name: 'trang_thai', label: 'Trạng thái', type: 'select', options: optionRows('active'), value: row?.trang_thai || 'HOAT_DONG' },
+                { name: 'bat_buoc', label: 'Widget bắt buộc (chỉ quản trị viên)', type: 'checkbox', value: row?.bat_buoc || 0 },
+                { name: 'nhay_cam', label: 'Dữ liệu nhạy cảm', type: 'checkbox', value: row?.nhay_cam || 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row?.ghi_chu || '' },
+            ],
+            submitText: 'Lưu widget',
+            onSubmit: async (payload) => {
+                const data = await api(row ? `/phan-tich/widgets/${row.id}` : '/phan-tich/widgets', {
+                    method: row ? 'PUT' : 'POST',
+                    body: payload,
+                });
+                toast(data.message || 'Đã lưu widget.');
+                await loadAnWidgets();
+            },
+        });
+    }
+
+    async function deleteAnWidget(id) {
+        const ok = await confirmAction({ title: 'Xóa widget', text: 'Widget bắt buộc không được xóa. Widget đã xóa sẽ ẩn tham chiếu drill-down.', okText: 'Xóa', danger: true });
+        if (!ok) return;
+        try {
+            const data = await api('/phan-tich/widgets/' + id, { method: 'DELETE' });
+            toast(data.message || 'Đã xóa widget.');
+            await loadAnWidgets();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function loadAnReports() {
+        const panel = $('#analytics-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải báo cáo vận hành…</div>';
+        try {
+            if (!anState.reports.length) {
+                const data = await api('/reports');
+                anState.reports = data.reports || [];
+            }
+            if (!anState.reportKey && anState.reports.length) anState.reportKey = anState.reports[0].key;
+            await loadAnReport(true);
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    async function loadAnReport(initial = false) {
+        const panel = $('#analytics-panel');
+        const select = $('#an-report-key');
+        if (select) anState.reportKey = select.value;
+        const from = $('#an-report-from');
+        if (from) anState.reportFrom = from.value;
+        const to = $('#an-report-to');
+        if (to) anState.reportTo = to.value;
+        if (!anState.reportKey) { if (panel) panel.innerHTML = '<div class="panel-empty">Chưa có báo cáo vận hành.</div>'; return; }
+        if (panel && initial) panel.innerHTML = '<div class="ws-loading">Đang tải báo cáo…</div>';
+        try {
+            const query = new URLSearchParams();
+            if (anState.reportFrom) query.set('date_from', anState.reportFrom);
+            if (anState.reportTo) query.set('date_to', anState.reportTo);
+            anState.reportDetail = await api(`/reports/${anState.reportKey}?${query.toString()}`);
+            renderAnReport();
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function renderAnReport() {
+        const panel = $('#analytics-panel');
+        if (!panel) return;
+        const r = anState.reportDetail || { columns: [], rows: [] };
+        const options = anState.reports.map((item) => `<option value="${item.key}" ${item.key === anState.reportKey ? 'selected' : ''}>${esc(item.title)}</option>`).join('');
+        const head = (r.columns || []).map((c) => `<th class="${['money', 'number', 'percent'].includes(c.type) ? 'num' : ''}">${esc(c.label)}</th>`).join('');
+        const body = (r.rows || []).map((row) => `<tr>${(r.columns || []).map((c) => {
+            const value = row[c.name];
+            let text = value === null || value === undefined || value === '' ? '—' : esc(value);
+            if (c.type === 'money') text = formatMoney(value);
+            else if (c.type === 'percent') text = value === null || value === undefined || value === '' ? '—' : `${formatNumber(value, 1)}%`;
+            else if (c.type === 'number') text = formatNumber(value);
+            return `<td class="${['money', 'number', 'percent'].includes(c.type) ? 'num' : ''}">${text}</td>`;
+        }).join('')}</tr>`).join('');
+        const totals = (r.columns || []).map((c) => {
+            if (!['money', 'number'].includes(c.type)) return '<td></td>';
+            const value = r.totals?.[c.name] ?? 0;
+            return `<td class="num"><b>${c.type === 'money' ? formatMoney(value) : formatNumber(value)}</b></td>`;
+        }).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="an-report-key">${options}</select>
+                <label class="inline-field">Từ <input id="an-report-from" type="date" value="${esc(anState.reportFrom)}"></label>
+                <label class="inline-field">Đến <input id="an-report-to" type="date" value="${esc(anState.reportTo)}"></label>
+                <button class="btn btn-sm btn-primary" type="button" data-an="report-view">Xem báo cáo</button>
+            </div>
+            <div class="ws-toolbar-actions"><span class="eyebrow">Tạo lúc ${formatDateTime(r.generated_at)}</span></div>
+        </div>
+        <div class="panel-head" style="padding:14px 14px 0"><div><span class="eyebrow">Báo cáo vận hành</span><h3 style="margin:3px 0">${esc(r.title || '—')}</h3><p class="cell-sub">${esc(r.desc || '')}</p></div></div>
+        <div style="padding:0 14px 14px">
+            <div class="ws-table-wrap"><table class="ws-table"><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${(r.columns || []).length || 1}" class="ws-empty-cell">Không có dữ liệu phù hợp.</td></tr>`}</tbody><tfoot><tr>${totals}</tr></tfoot></table></div>
+        </div>
+        <p class="ws-kpi-note">Báo cáo vận hành lấy dữ liệu trực tiếp; dòng trống biểu thị chưa phát sinh, không phải số 0 đã xác nhận.</p>`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         if ($('#pdm-root')) initPdm();
         if ($('#warehouse-root')) initWarehouse();
@@ -6202,6 +7611,8 @@
         if ($('#finance-root')) initFinance();
         if ($('#pricing-root')) initPricing();
         if ($('#warranty-root')) initWarranty();
+        if ($('#evaluation-root')) initEvaluation();
+        if ($('#analytics-root')) initAnalytics();
         if ($('#admin-root')) initAdmin();
     });
 })();

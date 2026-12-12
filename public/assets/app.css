@@ -1651,3 +1651,30 @@ img, svg { display: block; }
     .ws-toolbar .inline-field { flex: 1 1 100%; }
     .ws-toolbar .inline-field input, .ws-toolbar .inline-field select { flex: 1 1 auto; width: 100%; }
 }
+
+/* ==========================================================================
+   Module 12-13 workspaces (Đánh giá hiệu quả & Báo cáo quyết định)
+   ========================================================================== */
+.ws-widget-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px; }
+.ws-widget-card { border: 1px solid var(--line); border-radius: 12px; background: #fff; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ws-widget-card.is-vua { grid-column: span 2; }
+.ws-widget-card.is-rong { grid-column: span 3; }
+.ws-widget-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ws-widget-head h3 { margin: 2px 0 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ink); }
+.ws-widget-value { font-family: var(--font-display); font-size: 26px; font-weight: 600; letter-spacing: -.02em; color: var(--green-950, #0f3d2c); }
+.ws-widget-value.is-missing { font-size: 14px; font-weight: 600; color: var(--muted); font-family: inherit; }
+.ws-widget-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 11px; color: var(--muted); }
+.ws-widget-note { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.45; }
+.ws-widget-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; }
+.ws-analysis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 14px; }
+.ws-analysis-grid > section { min-width: 0; }
+.ws-mini-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.ws-mini-table th, .ws-mini-table td { padding: 4px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.ws-mini-table th { font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.ws-mini-table td.num, .ws-mini-table th.num { text-align: right; }
+.ws-kpi-note { margin: 0; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--surface-soft); font-size: 11px; color: var(--muted); }
+.ws-chip-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ws-callout { margin: 12px 14px; padding: 12px 14px; border-radius: 10px; border: 1px solid #e7d9b0; background: #fdf7e7; font-size: 11.5px; color: #6b5320; line-height: 1.5; }
+.ws-callout.is-info { border-color: #bcd8e8; background: #eef6fb; color: #23546f; }
+@media (max-width: 1100px) { .ws-widget-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ws-widget-card.is-rong { grid-column: span 2; } .ws-analysis-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .ws-widget-grid { grid-template-columns: 1fr; } .ws-widget-card.is-vua, .ws-widget-card.is-rong { grid-column: span 1; } }

@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AdminController;
+use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\EvaluationController;
 use App\Http\Controllers\Api\FinanceController;
 use App\Http\Controllers\Api\HrController;
 use App\Http\Controllers\Api\MrpController;
@@ -268,6 +270,58 @@ Route::middleware('api.token')->group(function () {
         Route::put('/reworks/{id}', [WarrantyController::class, 'updateRework'])->whereNumber('id');
         Route::post('/cases/{id}/finish', [WarrantyController::class, 'finish'])->whereNumber('id');
         Route::post('/cases/{id}/close', [WarrantyController::class, 'close'])->whereNumber('id');
+    });
+
+    /*
+    | Module 12 · Đánh giá hiệu quả & KPI (Nhóm 18)
+    */
+    Route::prefix('danh-gia')->group(function () {
+        Route::get('/stats', [EvaluationController::class, 'stats']);
+        Route::get('/lookups', [EvaluationController::class, 'lookups']);
+        Route::get('/definitions', [EvaluationController::class, 'definitions']);
+        Route::get('/definitions/{id}', [EvaluationController::class, 'definitionDetail'])->whereNumber('id');
+        Route::post('/definitions', [EvaluationController::class, 'storeDefinition']);
+        Route::put('/definitions/{id}', [EvaluationController::class, 'updateDefinition'])->whereNumber('id');
+        Route::delete('/definitions/{id}', [EvaluationController::class, 'deleteDefinition'])->whereNumber('id');
+        Route::get('/snapshots', [EvaluationController::class, 'snapshots']);
+        Route::post('/snapshots/compute', [EvaluationController::class, 'compute']);
+        Route::get('/snapshots/{id}', [EvaluationController::class, 'snapshotDetail'])->whereNumber('id');
+        Route::post('/snapshots/{id}/lock', [EvaluationController::class, 'lock'])->whereNumber('id');
+        Route::post('/snapshots/{id}/unlock', [EvaluationController::class, 'unlock'])->whereNumber('id');
+        Route::get('/improvements', [EvaluationController::class, 'improvements']);
+        Route::post('/improvements', [EvaluationController::class, 'storeImprovement']);
+        Route::put('/improvements/{id}', [EvaluationController::class, 'updateImprovement'])->whereNumber('id');
+        Route::delete('/improvements/{id}', [EvaluationController::class, 'deleteImprovement'])->whereNumber('id');
+        Route::get('/notes', [EvaluationController::class, 'notes']);
+        Route::post('/notes', [EvaluationController::class, 'storeNote']);
+        Route::delete('/notes/{id}', [EvaluationController::class, 'deleteNote'])->whereNumber('id');
+        Route::get('/analysis', [EvaluationController::class, 'analysis']);
+    });
+
+    /*
+    | Module 13 · Báo cáo & hỗ trợ quyết định (Nhóm 19)
+    */
+    Route::prefix('phan-tich')->group(function () {
+        Route::get('/stats', [AnalyticsController::class, 'stats']);
+        Route::get('/lookups', [AnalyticsController::class, 'lookups']);
+        Route::get('/templates', [AnalyticsController::class, 'templates']);
+        Route::post('/templates', [AnalyticsController::class, 'storeTemplate']);
+        Route::put('/templates/{id}', [AnalyticsController::class, 'updateTemplate'])->whereNumber('id');
+        Route::delete('/templates/{id}', [AnalyticsController::class, 'deleteTemplate'])->whereNumber('id');
+        Route::get('/widgets', [AnalyticsController::class, 'widgets']);
+        Route::post('/widgets', [AnalyticsController::class, 'storeWidget']);
+        Route::put('/widgets/{id}', [AnalyticsController::class, 'updateWidget'])->whereNumber('id');
+        Route::delete('/widgets/{id}', [AnalyticsController::class, 'deleteWidget'])->whereNumber('id');
+        Route::get('/dashboard', [AnalyticsController::class, 'dashboard']);
+        Route::post('/dashboard/config', [AnalyticsController::class, 'saveConfig']);
+        Route::get('/alerts', [AnalyticsController::class, 'alerts']);
+        Route::post('/alerts/compute', [AnalyticsController::class, 'computeAlerts']);
+        Route::post('/alerts/{id}/ack', [AnalyticsController::class, 'ackAlert'])->whereNumber('id');
+        Route::post('/alerts/{id}/resolve', [AnalyticsController::class, 'resolveAlert'])->whereNumber('id');
+        Route::post('/alerts/{id}/dismiss', [AnalyticsController::class, 'dismissAlert'])->whereNumber('id');
+        Route::get('/drilldown/{id}', [AnalyticsController::class, 'drilldown'])->whereNumber('id');
+        Route::get('/export/{id}', [AnalyticsController::class, 'export'])->whereNumber('id');
+        Route::get('/forecast', [AnalyticsController::class, 'forecast']);
     });
 
     Route::get('/resources/{resource}/meta', [ResourceController::class, 'meta']);

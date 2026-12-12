@@ -93,6 +93,12 @@
         @case('wrench')
             <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.8-2.8 2-2.4Z"/>
             @break
+        @case('target')
+            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>
+            @break
+        @case('insight')
+            <path d="M4 19V9M9 19V5M14 19v-6M19 19v-9"/><path d="m4 13 5-4 5 3 5-6"/>
+            @break
         @default
             <circle cx="12" cy="12" r="9"/>
     @endswitch

@@ -35,6 +35,8 @@ Route::middleware(['auth', 'web.api-token'])->group(function () {
     Route::get('/tai-chinh', [PageController::class, 'finance'])->name('finance');
     Route::get('/dinh-gia', [PageController::class, 'pricing'])->name('pricing');
     Route::get('/bao-hanh', [PageController::class, 'warranty'])->name('warranty');
+    Route::get('/danh-gia', [PageController::class, 'evaluation'])->name('evaluation');
+    Route::get('/phan-tich', [PageController::class, 'analytics'])->name('analytics');
     Route::get('/quan-tri', [PageController::class, 'admin'])->name('admin');
     Route::get('/modules/{module}/{resource?}', [PageController::class, 'module'])->name('module');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
