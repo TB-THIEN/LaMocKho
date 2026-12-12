@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Services\OrderService;
 use App\Services\ResourceService;
 use App\Services\ResourceValidator;
 use App\Services\SchemaMeta;
@@ -18,6 +19,7 @@ class ResourceController extends Controller
         protected ResourceService $service,
         protected SchemaMeta $schema,
         protected ResourceValidator $validator,
+        protected OrderService $orders,
     ) {}
 
     protected function resourceOrFail(string $key): array
@@ -36,6 +38,21 @@ class ResourceController extends Controller
     protected function readOnly(array $resource): bool
     {
         return (bool) ($resource['read_only'] ?? false);
+    }
+
+    /**
+     * Hồ sơ kỹ thuật đã duyệt là bất biến (R07.1).
+     * Chặn mọi thao tác ghi vào phiên bản đã khóa snapshot và các dòng con của nó.
+     */
+    protected function guardPdmWrite(string $table, ?int $versionId): void
+    {
+        if (! in_array($table, ['phien_ban', 'cau_tao', 'dinh_muc_nvl', 'dinh_muc_cong'], true) || ! $versionId) {
+            return;
+        }
+        $version = DB::table('phien_ban')->where('id', $versionId)->first();
+        if ($version && ($version->trang_thai === 'DA_DUYET' || (int) $version->khoa_snapshot === 1)) {
+            abort(422, 'Phiên bản đã duyệt là bất biến. Hãy tạo phiên bản mới để thay đổi định mức.');
+        }
     }
 
     public function meta(string $key): JsonResponse
@@ -101,8 +118,14 @@ class ResourceController extends Controller
         $this->authorizeResource($resource);
         abort_if($this->readOnly($resource) || ! empty($resource['no_create']), 403, 'Dữ liệu này không cho phép thêm mới.');
 
+        $this->guardPdmWrite($resource['table'], $request->filled('phien_ban_id') ? (int) $request->input('phien_ban_id') : null);
+
         $data = $this->validator->validate($resource, $request->all(), null, true);
         $row = $this->service->create($resource, $data, auth()->user());
+
+        if ($resource['table'] === 'don_hang_san_pham') {
+            $this->orders->recalcOrder((int) ($row['don_hang_id'] ?? 0));
+        }
 
         return response()->json(['message' => 'Đã thêm bản ghi mới.', 'data' => $row], 201);
     }
@@ -116,6 +139,15 @@ class ResourceController extends Controller
         $existing = $this->service->find($resource, $id, true);
         abort_if(! $existing, 404, 'Không tìm thấy bản ghi.');
 
+        if ($resource['table'] === 'phien_ban') {
+            $this->guardPdmWrite('phien_ban', $id);
+        } elseif (in_array($resource['table'], ['cau_tao', 'dinh_muc_nvl', 'dinh_muc_cong'], true)) {
+            $this->guardPdmWrite($resource['table'], (int) ($existing['phien_ban_id'] ?? 0));
+            if ($request->filled('phien_ban_id') && (int) $request->input('phien_ban_id') !== (int) $existing['phien_ban_id']) {
+                $this->guardPdmWrite($resource['table'], (int) $request->input('phien_ban_id'));
+            }
+        }
+
         $user = auth()->user();
         if ($resource['table'] === 'tai_khoan' && $id === (int) $user->id) {
             $requestedStatus = $request->input('trang_thai', $existing['trang_thai']);
@@ -126,6 +158,13 @@ class ResourceController extends Controller
 
         $data = $this->validator->validate($resource, $request->all(), $id, false);
         $row = $this->service->update($resource, $id, $data, $user);
+
+        if ($resource['table'] === 'don_hang_san_pham') {
+            $this->orders->recalcOrder((int) ($existing['don_hang_id'] ?? 0));
+            if ((int) ($row['don_hang_id'] ?? 0) !== (int) ($existing['don_hang_id'] ?? 0)) {
+                $this->orders->recalcOrder((int) ($row['don_hang_id'] ?? 0));
+            }
+        }
 
         if ($resource['table'] === 'tai_khoan') {
             $passwordChanged = ! empty($data['mat_khau']);
@@ -152,8 +191,18 @@ class ResourceController extends Controller
         $existing = $this->service->find($resource, $id, true);
         abort_if(! $existing, 404, 'Không tìm thấy bản ghi.');
 
+        if ($resource['table'] === 'phien_ban') {
+            $this->guardPdmWrite('phien_ban', $id);
+        } elseif (in_array($resource['table'], ['cau_tao', 'dinh_muc_nvl', 'dinh_muc_cong'], true)) {
+            $this->guardPdmWrite($resource['table'], (int) ($existing['phien_ban_id'] ?? 0));
+        }
+
         $ok = $this->service->delete($resource, $id, $user);
         abort_if(! $ok, 500, 'Không thể xóa bản ghi.');
+
+        if ($resource['table'] === 'don_hang_san_pham') {
+            $this->orders->recalcOrder((int) ($existing['don_hang_id'] ?? 0));
+        }
 
         if ($resource['table'] === 'tai_khoan') {
             $tokens->revokeAllForUser($id);

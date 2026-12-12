@@ -1,9 +1,18 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\FinanceController;
+use App\Http\Controllers\Api\HrController;
+use App\Http\Controllers\Api\MrpController;
+use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\PdmController;
+use App\Http\Controllers\Api\PlanningController;
+use App\Http\Controllers\Api\QualityController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\ResourceController;
+use App\Http\Controllers\Api\WarehouseController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
@@ -15,6 +24,201 @@ Route::middleware('api.token')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/reports', [ReportController::class, 'index']);
     Route::get('/reports/{report}', [ReportController::class, 'show']);
+
+    /*
+    | Module 1 · Hồ sơ kỹ thuật (PDM)
+    */
+    Route::prefix('pdm')->group(function () {
+        Route::get('/stats', [PdmController::class, 'stats']);
+        Route::get('/versions', [PdmController::class, 'versions']);
+        Route::post('/versions', [PdmController::class, 'store']);
+        Route::get('/versions/{id}', [PdmController::class, 'show'])->whereNumber('id');
+        Route::put('/versions/{id}', [PdmController::class, 'update'])->whereNumber('id');
+        Route::post('/versions/{id}/clone', [PdmController::class, 'clone'])->whereNumber('id');
+        Route::post('/versions/{id}/submit', [PdmController::class, 'submit'])->whereNumber('id');
+        Route::post('/versions/{id}/approve', [PdmController::class, 'approve'])->whereNumber('id');
+        Route::post('/versions/{id}/reject', [PdmController::class, 'reject'])->whereNumber('id');
+        Route::get('/versions/{id}/compare/{other}', [PdmController::class, 'compare'])->whereNumber('id')->whereNumber('other');
+    });
+
+    /*
+    | Module 2 · Điều hành kho theo lô
+    */
+    Route::prefix('kho')->group(function () {
+        Route::get('/summary', [WarehouseController::class, 'summary']);
+        Route::get('/lots', [WarehouseController::class, 'lots']);
+        Route::get('/holds', [WarehouseController::class, 'holds']);
+        Route::get('/transactions', [WarehouseController::class, 'transactions']);
+        Route::get('/lookups', [WarehouseController::class, 'lookups']);
+        Route::post('/receive', [WarehouseController::class, 'receive']);
+        Route::post('/issue', [WarehouseController::class, 'issue']);
+        Route::post('/return', [WarehouseController::class, 'returnStock']);
+        Route::post('/adjust', [WarehouseController::class, 'adjust']);
+        Route::post('/hold', [WarehouseController::class, 'hold']);
+        Route::post('/holds/{id}/release', [WarehouseController::class, 'release'])->whereNumber('id');
+        Route::get('/stocktakes', [WarehouseController::class, 'stocktakes']);
+        Route::get('/stocktakes/{id}', [WarehouseController::class, 'stocktake'])->whereNumber('id');
+        Route::post('/stocktakes', [WarehouseController::class, 'createStocktake']);
+        Route::post('/stocktakes/{id}/post', [WarehouseController::class, 'postStocktake'])->whereNumber('id');
+    });
+
+    /*
+    | Module 3 · MRP & mua hàng
+    */
+    Route::prefix('mrp')->group(function () {
+        Route::get('/runs', [MrpController::class, 'runs']);
+        Route::post('/run', [MrpController::class, 'run']);
+        Route::get('/runs/{id}', [MrpController::class, 'show'])->whereNumber('id');
+        Route::get('/versions', [MrpController::class, 'versions']);
+        Route::get('/requests', [MrpController::class, 'requests']);
+        Route::get('/requests/{id}', [MrpController::class, 'requestDetail'])->whereNumber('id');
+        Route::post('/requests', [MrpController::class, 'createRequest']);
+        Route::post('/requests/{id}/approve', [MrpController::class, 'approveRequest'])->whereNumber('id');
+        Route::post('/requests/{id}/reject', [MrpController::class, 'rejectRequest'])->whereNumber('id');
+        Route::post('/requests/{id}/orders', [MrpController::class, 'createOrders'])->whereNumber('id');
+        Route::get('/orders', [MrpController::class, 'orders']);
+        Route::get('/orders/{id}', [MrpController::class, 'orderDetail'])->whereNumber('id');
+        Route::post('/orders/{id}/approve', [MrpController::class, 'approveOrder'])->whereNumber('id');
+        Route::post('/orders/lines/{lineId}/receive', [MrpController::class, 'receiveOrderLine'])->whereNumber('lineId');
+    });
+
+    /*
+    | Module 4 · Lịch xưởng & công suất
+    */
+    Route::prefix('ke-hoach')->group(function () {
+        Route::get('/stats', [PlanningController::class, 'stats']);
+        Route::get('/board', [PlanningController::class, 'board']);
+        Route::get('/schedule', [PlanningController::class, 'schedule']);
+        Route::post('/schedule', [PlanningController::class, 'storeSchedule']);
+        Route::put('/schedule/{id}', [PlanningController::class, 'updateSchedule'])->whereNumber('id');
+        Route::delete('/schedule/{id}', [PlanningController::class, 'deleteSchedule'])->whereNumber('id');
+        Route::post('/capacity/bulk', [PlanningController::class, 'bulkCapacity']);
+        Route::get('/worklogs', [PlanningController::class, 'worklogs']);
+        Route::post('/worklogs', [PlanningController::class, 'storeWorklog']);
+        Route::put('/worklogs/{id}', [PlanningController::class, 'updateWorklog'])->whereNumber('id');
+        Route::delete('/worklogs/{id}', [PlanningController::class, 'deleteWorklog'])->whereNumber('id');
+        Route::get('/lookups', [PlanningController::class, 'lookups']);
+        Route::post('/lenh/{id}/plan', [PlanningController::class, 'planLenh'])->whereNumber('id');
+    });
+
+    /*
+    | Module 5 · Nhân sự & chấm công
+    */
+    Route::prefix('nhan-su')->group(function () {
+        Route::get('/stats', [HrController::class, 'stats']);
+        Route::get('/employees', [HrController::class, 'employees']);
+        Route::get('/employees/{id}', [HrController::class, 'employeeDetail'])->whereNumber('id');
+        Route::get('/attendance', [HrController::class, 'attendanceMonth']);
+        Route::get('/attendance/day', [HrController::class, 'attendanceDay']);
+        Route::post('/attendance', [HrController::class, 'saveAttendance']);
+        Route::post('/attendance/generate', [HrController::class, 'generateAttendance']);
+        Route::get('/payroll', [HrController::class, 'payroll']);
+    });
+
+    /*
+    | Module 6 · Đơn hàng & lệnh sản xuất
+    */
+    Route::prefix('don-hang')->group(function () {
+        Route::get('/stats', [OrderController::class, 'stats']);
+        Route::get('/lookups', [OrderController::class, 'lookups']);
+        Route::get('/requests', [OrderController::class, 'requests']);
+        Route::get('/requests/{id}', [OrderController::class, 'requestDetail'])->whereNumber('id');
+        Route::post('/requests/{id}/confirm', [OrderController::class, 'confirmRequest'])->whereNumber('id');
+        Route::post('/requests/{id}/convert', [OrderController::class, 'convertRequest'])->whereNumber('id');
+        Route::get('/orders', [OrderController::class, 'orders']);
+        Route::get('/orders/{id}', [OrderController::class, 'orderDetail'])->whereNumber('id');
+        Route::post('/orders/{id}/status', [OrderController::class, 'setOrderStatus'])->whereNumber('id');
+        Route::post('/orders/{id}/convert', [OrderController::class, 'convertOrder'])->whereNumber('id');
+        Route::get('/work-orders', [OrderController::class, 'workOrders']);
+        Route::get('/work-orders/{id}', [OrderController::class, 'workOrderDetail'])->whereNumber('id');
+        Route::post('/work-orders/{id}/requirements', [OrderController::class, 'generateRequirements'])->whereNumber('id');
+        Route::post('/work-orders/{id}/status', [OrderController::class, 'setWorkStatus'])->whereNumber('id');
+        Route::post('/allocations/update', [OrderController::class, 'updateAllocation']);
+        Route::post('/prices', [OrderController::class, 'proposePrice']);
+        Route::post('/prices/{id}/approve', [OrderController::class, 'approvePrice'])->whereNumber('id');
+    });
+
+    /*
+    | Module 7 · Chất lượng & nghiệm thu
+    */
+    Route::prefix('chat-luong')->group(function () {
+        Route::get('/stats', [QualityController::class, 'stats']);
+        Route::get('/lookups', [QualityController::class, 'lookups']);
+        Route::get('/inspections', [QualityController::class, 'inspections']);
+        Route::get('/inspections/{id}', [QualityController::class, 'inspectionDetail'])->whereNumber('id');
+        Route::post('/inspections', [QualityController::class, 'storeInspection']);
+        Route::put('/inspections/{id}', [QualityController::class, 'updateInspection'])->whereNumber('id');
+        Route::post('/inspections/{id}/defects', [QualityController::class, 'addDefect'])->whereNumber('id');
+        Route::delete('/defects/{id}', [QualityController::class, 'deleteDefect'])->whereNumber('id');
+        Route::get('/deliveries', [QualityController::class, 'deliveries']);
+        Route::get('/deliveries/{id}', [QualityController::class, 'deliveryDetail'])->whereNumber('id');
+        Route::post('/deliveries', [QualityController::class, 'storeDelivery']);
+        Route::post('/deliveries/{id}/accept', [QualityController::class, 'acceptDelivery'])->whereNumber('id');
+        Route::get('/incidents', [QualityController::class, 'incidents']);
+        Route::get('/incidents/{id}', [QualityController::class, 'incidentDetail'])->whereNumber('id');
+        Route::post('/incidents', [QualityController::class, 'storeIncident']);
+        Route::put('/incidents/{id}', [QualityController::class, 'updateIncident'])->whereNumber('id');
+        Route::post('/incidents/{id}/responsibilities', [QualityController::class, 'addResponsibility'])->whereNumber('id');
+        Route::delete('/responsibilities/{id}', [QualityController::class, 'deleteResponsibility'])->whereNumber('id');
+        Route::post('/incidents/{id}/close', [QualityController::class, 'closeIncident'])->whereNumber('id');
+    });
+
+    /*
+    | Module 8 · Tài chính & chi phí
+    */
+    Route::prefix('tai-chinh')->group(function () {
+        Route::get('/stats', [FinanceController::class, 'stats']);
+        Route::get('/lookups', [FinanceController::class, 'lookups']);
+        Route::get('/costs', [FinanceController::class, 'costs']);
+        Route::get('/costs/{id}', [FinanceController::class, 'costDetail'])->whereNumber('id');
+        Route::post('/costs', [FinanceController::class, 'storeCost']);
+        Route::put('/costs/{id}', [FinanceController::class, 'updateCost'])->whereNumber('id');
+        Route::delete('/costs/{id}', [FinanceController::class, 'deleteCost'])->whereNumber('id');
+        Route::post('/costs/{id}/submit', [FinanceController::class, 'submitCost'])->whereNumber('id');
+        Route::post('/costs/{id}/approve', [FinanceController::class, 'approveCost'])->whereNumber('id');
+        Route::post('/costs/{id}/reject', [FinanceController::class, 'rejectCost'])->whereNumber('id');
+        Route::post('/costs/{id}/allocations', [FinanceController::class, 'allocateCost'])->whereNumber('id');
+        Route::get('/periods', [FinanceController::class, 'periods']);
+        Route::post('/periods/{id}/close', [FinanceController::class, 'closePeriod'])->whereNumber('id');
+        Route::post('/periods/{id}/reopen', [FinanceController::class, 'reopenPeriod'])->whereNumber('id');
+        Route::get('/kpi', [FinanceController::class, 'kpi']);
+    });
+
+    /*
+    | Module 9 · Quản trị hệ thống
+    */
+    Route::prefix('quan-tri')->group(function () {
+        Route::get('/stats', [AdminController::class, 'stats']);
+        Route::get('/accounts', [AdminController::class, 'accounts']);
+        Route::get('/accounts/{id}', [AdminController::class, 'accountDetail'])->whereNumber('id');
+        Route::post('/accounts', [AdminController::class, 'storeAccount']);
+        Route::put('/accounts/{id}', [AdminController::class, 'updateAccount'])->whereNumber('id');
+        Route::delete('/accounts/{id}', [AdminController::class, 'deleteAccount'])->whereNumber('id');
+        Route::post('/accounts/{id}/reset-password', [AdminController::class, 'resetPassword'])->whereNumber('id');
+        Route::post('/accounts/{id}/toggle', [AdminController::class, 'toggleAccount'])->whereNumber('id');
+        Route::post('/accounts/{id}/roles', [AdminController::class, 'assignRole'])->whereNumber('id');
+        Route::delete('/assignments/{id}', [AdminController::class, 'removeRole'])->whereNumber('id');
+        Route::post('/accounts/{id}/tokens/revoke', [AdminController::class, 'revokeUserTokens'])->whereNumber('id');
+        Route::get('/roles', [AdminController::class, 'roles']);
+        Route::get('/roles/{id}', [AdminController::class, 'roleDetail'])->whereNumber('id');
+        Route::post('/roles', [AdminController::class, 'storeRole']);
+        Route::put('/roles/{id}', [AdminController::class, 'updateRole'])->whereNumber('id');
+        Route::delete('/roles/{id}', [AdminController::class, 'deleteRole'])->whereNumber('id');
+        Route::post('/roles/{id}/permissions', [AdminController::class, 'syncPermissions'])->whereNumber('id');
+        Route::get('/permissions', [AdminController::class, 'permissions']);
+        Route::post('/permissions', [AdminController::class, 'storePermission']);
+        Route::put('/permissions/{id}', [AdminController::class, 'updatePermission'])->whereNumber('id');
+        Route::delete('/permissions/{id}', [AdminController::class, 'deletePermission'])->whereNumber('id');
+        Route::get('/tokens', [AdminController::class, 'tokens']);
+        Route::post('/tokens', [AdminController::class, 'issueToken']);
+        Route::post('/tokens/{id}/revoke', [AdminController::class, 'revokeToken'])->whereNumber('id');
+        Route::get('/logs', [AdminController::class, 'logs']);
+        Route::get('/logs/filters', [AdminController::class, 'logFilters']);
+        Route::get('/configs', [AdminController::class, 'configs']);
+        Route::post('/configs', [AdminController::class, 'storeConfig']);
+        Route::put('/configs/{id}', [AdminController::class, 'updateConfig'])->whereNumber('id');
+        Route::delete('/configs/{id}', [AdminController::class, 'deleteConfig'])->whereNumber('id');
+    });
 
     Route::get('/resources/{resource}/meta', [ResourceController::class, 'meta']);
     Route::get('/resources/{resource}/options/{field}', [ResourceController::class, 'options']);

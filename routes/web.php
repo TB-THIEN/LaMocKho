@@ -25,6 +25,15 @@ Route::middleware('guest')->group(function () {
 Route::middleware(['auth', 'web.api-token'])->group(function () {
     Route::get('/dashboard', [PageController::class, 'dashboard'])->name('dashboard');
     Route::get('/bao-cao', [PageController::class, 'reports'])->name('reports');
+    Route::get('/ky-thuat', [PageController::class, 'pdm'])->name('pdm');
+    Route::get('/kho', [PageController::class, 'warehouse'])->name('warehouse');
+    Route::get('/hoach-dinh', [PageController::class, 'mrp'])->name('mrp');
+    Route::get('/ke-hoach', [PageController::class, 'planning'])->name('planning');
+    Route::get('/nhan-su', [PageController::class, 'hr'])->name('hr');
+    Route::get('/don-hang', [PageController::class, 'orders'])->name('orders');
+    Route::get('/chat-luong', [PageController::class, 'quality'])->name('quality');
+    Route::get('/tai-chinh', [PageController::class, 'finance'])->name('finance');
+    Route::get('/quan-tri', [PageController::class, 'admin'])->name('admin');
     Route::get('/modules/{module}/{resource?}', [PageController::class, 'module'])->name('module');
     Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });
