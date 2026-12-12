@@ -146,6 +146,30 @@
         period: { MO: 'Đang mở', DA_CHOT: 'Đã chốt' },
         cost_object: { LENH: 'Lệnh sản xuất', DON_HANG: 'Đơn hàng', SAN_PHAM: 'Sản phẩm', XUONG: 'Toàn xưởng', KHAC: 'Khác' },
         role_assign: { ADMIN: 'Quản trị viên', QUAN_LY: 'Quản lý xưởng', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
+        quote_state: {
+            NHAP: 'Nháp', TINH_DU_TOAN: 'Đã tính dự toán', XUONG_DE_XUAT: 'Xưởng đề xuất',
+            THUONG_LUONG: 'Đang thương lượng', THONG_NHAT: 'Đã thống nhất', CHO_DUYET: 'Chờ duyệt',
+            DA_DUYET: 'Đã duyệt', TRA_SUA: 'Trả sửa', TU_CHOI: 'Từ chối',
+        },
+        cost_line_type: { NVL: 'Nguyên vật liệu', NHAN_CONG: 'Nhân công', VAN_CHUYEN: 'Vận chuyển', MAY_MOC: 'Máy móc', QUAN_LY: 'Chi phí quản lý', KHAC: 'Khác' },
+        offer_side: { HE_THONG: 'Hệ thống', XUONG: 'Xưởng', VP: 'Văn phòng' },
+        approval_decision: { DUYET: 'Duyệt', TRA_SUA: 'Trả sửa', TU_CHOI: 'Từ chối' },
+        case_type: { BAO_HANH: 'Bảo hành', LAM_LAI: 'Làm lại', THAY_DOI: 'Thay đổi yêu cầu', PHUC_CHE: 'Phục chế có thu phí' },
+        case_state: {
+            MOI: 'Mới tiếp nhận', DANG_DANH_GIA: 'Đang đánh giá', CHO_DUYET: 'Chờ duyệt',
+            DA_DUYET: 'Đã duyệt', DANG_THUC_HIEN: 'Đang thực hiện', CHO_NGHIEM_THU: 'Chờ nghiệm thu',
+            HOAN_THANH: 'Hoàn thành', DONG: 'Đã đóng', TU_CHOI: 'Từ chối',
+        },
+        cause_group: {
+            NGUYEN_LIEU: 'Nguyên liệu', TAY_NGHE: 'Tay nghề', MAY_MOC: 'Máy móc', THIET_KE: 'Thiết kế',
+            VAN_CHUYEN: 'Vận chuyển', KHACH_HANG: 'Khách hàng', NHA_CUNG_CAP: 'Nhà cung cấp', CHUA_XAC_DINH: 'Chưa xác định',
+        },
+        severity: { THAP: 'Thấp', TRUNG_BINH: 'Trung bình', CAO: 'Cao', NGHIEM_TRONG: 'Nghiêm trọng' },
+        cause_state: { CHUA_XAC_DINH: 'Chưa xác định', DA_XAC_DINH: 'Đã xác định', DA_BAC_BO: 'Đã bác bỏ' },
+        case_party: { XUONG: 'Xưởng', VP: 'Văn phòng', KHACH_HANG: 'Khách hàng', NHA_CUNG_CAP: 'Nhà cung cấp', BAO_HIEM: 'Bảo hiểm' },
+        allocation_state: { CHO_XAC_NHAN: 'Chờ xác nhận', DA_XAC_NHAN: 'Đã xác nhận', TU_CHOI: 'Từ chối' },
+        rework_state: { CHUA_LAM: 'Chưa làm', DANG_LAM: 'Đang làm', HOAN_THANH: 'Hoàn thành', HUY: 'Đã hủy' },
+        rework_result: { DAT: 'Đạt', KHONG_DAT: 'Không đạt' },
     };
 
     function labelOf(set, value) {
@@ -159,9 +183,9 @@
 
     function badgeTone(value) {
         const raw = String(value || '').toUpperCase();
-        if (['DA_DUYET', 'HOAT_DONG', 'HOAN_THANH', 'DA_NHAN', 'KHADUNG', 'DU_HANG', 'DA_XONG', 'CHOT', 'DA_GIAO', 'DAT', 'DA_CHOT', 'DA_XU_LY', 'DONG'].includes(raw)) return 'green';
-        if (['NHAP', 'CHO_DUYET', 'CHO', 'DANG_MUA', 'DANG_GIU', 'DE_XUAT', 'MOT_PHAN', 'DA_DAT', 'DA_TAO_YEU_CAU', 'TAM_TINH', 'CHO_VAT_TU', 'SAN_SANG', 'CHO_NGHIEM_THU', 'DU_THONG_TIN', 'CHO_BO_SUNG', 'DANG_LAM', 'DU_KIEN', 'DANG_SAN_XUAT', 'CHO_GIAO', 'THUONG_LUONG', 'TRUNG_BINH', 'MO', 'CHO_KIEM', 'TAM_DUNG'].includes(raw)) return 'amber';
-        if (['TRE_HAN', 'LOI_DINH_MUC', 'CANH_BAO', 'KHONG_DAT', 'KHOA'].includes(raw)) return 'red';
+        if (['DA_DUYET', 'HOAT_DONG', 'HOAN_THANH', 'DA_NHAN', 'KHADUNG', 'DU_HANG', 'DA_XONG', 'CHOT', 'DA_GIAO', 'DAT', 'DA_CHOT', 'DA_XU_LY', 'DONG', 'THONG_NHAT', 'DA_XAC_DINH', 'DA_XAC_NHAN'].includes(raw)) return 'green';
+        if (['NHAP', 'CHO_DUYET', 'CHO', 'DANG_MUA', 'DANG_GIU', 'DE_XUAT', 'MOT_PHAN', 'DA_DAT', 'DA_TAO_YEU_CAU', 'TAM_TINH', 'CHO_VAT_TU', 'SAN_SANG', 'CHO_NGHIEM_THU', 'DU_THONG_TIN', 'CHO_BO_SUNG', 'DANG_LAM', 'DU_KIEN', 'DANG_SAN_XUAT', 'CHO_GIAO', 'THUONG_LUONG', 'TRUNG_BINH', 'MO', 'CHO_KIEM', 'TAM_DUNG', 'TINH_DU_TOAN', 'XUONG_DE_XUAT', 'TRA_SUA', 'MOI', 'DANG_DANH_GIA', 'DANG_THUC_HIEN', 'CHUA_LAM', 'CHO_XAC_NHAN', 'CHUA_XAC_DINH', 'THAP', 'CAO'].includes(raw)) return 'amber';
+        if (['TRE_HAN', 'LOI_DINH_MUC', 'CANH_BAO', 'KHONG_DAT', 'KHOA', 'NGHIEM_TRONG'].includes(raw)) return 'red';
         if (['TU_CHOI', 'HUY', 'HET_KHA_DUNG', 'DA_XUAT', 'VANG_KHONG_PHEP'].includes(raw)) return 'red';
         if (['VANG_CO_PHEP', 'PHEP', 'NGHI'].includes(raw)) return 'gray';
         return 'gray';
@@ -372,7 +396,7 @@
             button.textContent = 'Đang lưu…';
             try {
                 await onSubmit(collectForm(form, fields));
-                closeModal(true);
+                if (modalState && modalState.wrap === wrap) closeModal(true);
             } catch (error) {
                 showFormError(form, error);
                 button.disabled = false;
@@ -5192,6 +5216,981 @@
         } catch (error) { toast(error.message, 'error'); }
     }
 
+    /* ---------------------------------------------------------------------
+       Module 10 · Định giá & báo giá nội bộ
+       --------------------------------------------------------------------- */
+    const prState = {
+        tab: 'quotes', lookups: null, stats: null, quotes: [],
+        filter: { q: '', trang_thai: '', khach_hang_id: '', date_from: '', date_to: '' },
+    };
+
+    const prCustomerOptions = () => Object.fromEntries((prState.lookups?.customers || []).map((c) => [c.id, `${c.ma} · ${c.ten}`]));
+    const prProductOptions = () => Object.fromEntries((prState.lookups?.products || []).map((p) => [p.id, `${p.ma} · ${p.ten}`]));
+    const prVersionOptions = () => Object.fromEntries((prState.lookups?.versions || []).map((v) => [v.id, `${v.ma} · ${v.san_pham_ten || v.ten} (${labelOf('version', v.trang_thai)})`]));
+    const prUserOptions = () => Object.fromEntries((prState.lookups?.users || []).map((u) => [u.id, `${u.ho_ten} · ${u.ten_dang_nhap}`]));
+
+    function initPricing() {
+        $('#pricing-tabs')?.addEventListener('click', (event) => {
+            const tab = event.target.closest('[data-tab]');
+            if (!tab) return;
+            prState.tab = tab.dataset.tab;
+            $$('#pricing-tabs [data-tab]').forEach((el) => el.classList.toggle('is-active', el === tab));
+            loadPricingPanel();
+        });
+
+        $('#pricing-panel')?.addEventListener('click', (event) => {
+            const action = event.target.closest('[data-pr]');
+            if (!action) return;
+            const name = action.dataset.pr;
+            const id = Number(action.dataset.id);
+            if (name === 'refresh') loadPricingPanel();
+            if (name === 'add-quote') openQuoteForm();
+            if (name === 'edit-quote') openQuoteForm(id);
+            if (name === 'quote-detail') openQuoteDetail(id);
+            if (name === 'delete-quote') deleteQuote(id);
+            if (name === 'apply-filter') {
+                prState.filter = {
+                    q: $('#pr-q')?.value.trim() || '',
+                    trang_thai: $('#pr-status')?.value || '',
+                    khach_hang_id: $('#pr-customer')?.value || '',
+                    date_from: $('#pr-from')?.value || '',
+                    date_to: $('#pr-to')?.value || '',
+                };
+                loadPricingQuotes();
+            }
+        });
+
+        loadPricingLookups().finally(() => loadPricingPanel());
+    }
+
+    async function loadPricingLookups() {
+        try {
+            const data = await api('/dinh-gia/lookups');
+            prState.lookups = data.data || { customers: [], products: [], versions: [], users: [], quotes: [] };
+        } catch (error) {
+            prState.lookups = { customers: [], products: [], versions: [], users: [], quotes: [] };
+        }
+    }
+
+    function loadPricingPanel() {
+        return loadPricingQuotes();
+    }
+
+    function pricingStatsStrip() {
+        const s = prState.stats || {};
+        return `<div class="ws-stat-strip">
+            ${statTile('Báo giá', String(s.tong ?? 0), `${s.trong_thang ?? 0} hồ sơ trong tháng`)}
+            ${statTile('Chờ duyệt', String(s.cho_duyet ?? 0), formatMoney(s.gia_tri_cho_duyet))}
+            ${statTile('Giá trị đã duyệt', formatMoney(s.gia_tri_da_duyet), `${s.da_duyet ?? 0} báo giá`)}
+            ${statTile('Biên lợi nhuận TB', `${formatNumber(s.bien_loi_nhuan_tb, 1)}%`, `${s.sap_den_han ?? 0} hồ sơ sắp đến hạn`)}
+        </div>`;
+    }
+
+    async function loadPricingQuotes() {
+        const panel = $('#pricing-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải báo giá…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(prState.filter).forEach(([key, value]) => { if (value) query.set(key, value); });
+            if (prState.tab === 'pending') query.set('pending', '1');
+            const data = await api('/dinh-gia/quotes?' + query.toString());
+            prState.quotes = data.data?.rows || [];
+            try { prState.stats = (await api('/dinh-gia/stats')).data; } catch (error) { /* optional */ }
+            renderPricing();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderPricing() {
+        const panel = $('#pricing-panel');
+        const f = prState.filter;
+        const rows = prState.quotes.map((r) => {
+            const editable = ['NHAP', 'TINH_DU_TOAN', 'TRA_SUA'].includes(r.trang_thai);
+            return `<tr>
+                <td><b>${esc(r.ma)}</b><small class="cell-sub">${esc(r.pham_vi || '')}</small></td>
+                <td>${esc(r.khach_hang_ten || '—')}<small class="cell-sub">${esc(r.san_pham_ten || r.san_pham_ma || '')}</small></td>
+                <td>${r.phien_ban_so ? 'v' + esc(r.phien_ban_so) : '—'}<small class="cell-sub">${esc(r.phien_ban_ma || '')}</small></td>
+                <td class="num">${formatNumber(r.so_luong, 2)}</td>
+                <td class="num">${formatMoney(r.gia_von_du_kien)}</td>
+                <td class="num">${formatMoney(r.gia_thong_nhat)}</td>
+                <td class="num">${formatMoney(r.gia_chot)}</td>
+                <td class="num">${formatNumber(r.bien_loi_nhuan_pct, 1)}%</td>
+                <td>${badge(r.trang_thai, 'quote_state')}</td>
+                <td>${formatDate(r.ngay_can)}</td>
+                <td class="num">
+                    <button class="icon-btn" type="button" data-pr="quote-detail" data-id="${r.id}" title="Chi tiết">${icon('eye')}</button>
+                    ${editable ? `<button class="icon-btn" type="button" data-pr="edit-quote" data-id="${r.id}" title="Sửa">${icon('edit')}</button>` : ''}
+                    ${r.trang_thai === 'CHO_DUYET' ? `<button class="icon-btn" type="button" data-pr="quote-detail" data-id="${r.id}" title="Duyệt">${icon('check')}</button>` : ''}
+                    ${r.trang_thai === 'DA_DUYET' ? `<button class="icon-btn" type="button" data-pr="quote-detail" data-id="${r.id}" title="Tạo phiên bản mới">${icon('arrows')}</button>` : ''}
+                    ${['NHAP', 'TU_CHOI'].includes(r.trang_thai) ? `<button class="icon-btn danger" type="button" data-pr="delete-quote" data-id="${r.id}" title="Xóa">${icon('trash')}</button>` : ''}
+                </td>
+            </tr>`;
+        }).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="pr-status"><option value="">Mọi trạng thái</option>${Object.entries(optionRows('quote_state')).map(([v, l]) => `<option value="${v}" ${v === f.trang_thai ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <select id="pr-customer"><option value="">Mọi khách hàng</option>${Object.entries(prCustomerOptions()).map(([v, l]) => `<option value="${v}" ${String(v) === String(f.khach_hang_id) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+                <label class="inline-field">Từ <input type="date" id="pr-from" value="${esc(f.date_from)}"></label>
+                <label class="inline-field">Đến <input type="date" id="pr-to" value="${esc(f.date_to)}"></label>
+                <input class="ws-search" id="pr-q" type="search" placeholder="Tìm mã, khách hàng, phạm vi…" value="${esc(f.q)}">
+                <button class="btn btn-sm btn-primary" type="button" data-pr="apply-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-pr="add-quote">${icon('plus')} Tạo báo giá</button></div>
+        </div>
+        ${prState.tab === 'pending' ? '<p class="ws-note">Chỉ hiển thị hồ sơ đang chờ duyệt hoặc bị trả sửa.</p>' : ''}
+        ${pricingStatsStrip()}
+        ${table([{ label: 'Mã' }, { label: 'Khách hàng' }, { label: 'Phiên bản' }, { label: 'SL', num: true }, { label: 'Giá vốn', num: true }, { label: 'Giá thống nhất', num: true }, { label: 'Giá chốt', num: true }, { label: 'Biên LN', num: true }, { label: 'Trạng thái' }, { label: 'Ngày cần' }, { label: '' }], rows, { empty: 'Chưa có báo giá phù hợp.' })}`;
+    }
+
+    function openQuoteForm(id = null) {
+        const row = id ? prState.quotes.find((r) => Number(r.id) === Number(id)) : null;
+        formModal({
+            title: row ? `Sửa báo giá ${row.ma}` : 'Tạo báo giá nội bộ',
+            eyebrow: 'Định giá · Báo giá',
+            submitText: row ? 'Lưu thay đổi' : 'Tạo báo giá',
+            intro: 'Giá hiệu lực phải gắn sản phẩm/phạm vi, số lượng, phiên bản kỹ thuật và đơn vị tiền. Sau khi duyệt, mọi thay đổi phải tạo phiên bản mới.',
+            wide: true,
+            fields: [
+                { name: 'khach_hang_id', label: 'Khách hàng', type: 'select', value: row?.khach_hang_id || '', options: { '': 'Không gắn khách', ...prCustomerOptions() } },
+                { name: 'san_pham_id', label: 'Sản phẩm', type: 'select', value: row?.san_pham_id || '', options: { '': 'Chọn sau theo phiên bản', ...prProductOptions() } },
+                { name: 'phien_ban_id', label: 'Phiên bản kỹ thuật', type: 'select', value: row?.phien_ban_id || '', options: { '': 'Chưa gắn phiên bản', ...prVersionOptions() } },
+                { name: 'so_luong', label: 'Số lượng', type: 'number', required: true, step: '0.001', value: row?.so_luong || '' },
+                { name: 'don_vi_tien', label: 'Đơn vị tiền', type: 'select', required: true, value: row?.don_vi_tien || 'VND', options: { VND: 'VND', USD: 'USD' } },
+                { name: 'ngay_can', label: 'Ngày cần', type: 'date', value: row?.ngay_can || '' },
+                { name: 'pham_vi', label: 'Phạm vi công việc', type: 'text', full: true, value: row?.pham_vi || '', placeholder: 'VD: 01 bộ tủ áo 4 cánh, gỗ sồi, sơn mờ…' },
+                { name: 'nguoi_phu_trach_id', label: 'Người phụ trách', type: 'select', value: row?.nguoi_phu_trach_id || '', options: { '': 'Tự gán theo tài khoản', ...prUserOptions() } },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row?.ghi_chu || '' },
+            ],
+            onSubmit: async (payload) => {
+                const res = row
+                    ? await api(`/dinh-gia/quotes/${row.id}`, { method: 'PUT', body: payload })
+                    : await api('/dinh-gia/quotes', { method: 'POST', body: payload });
+                toast(res.message || 'Đã lưu báo giá.');
+                loadPricingQuotes();
+            },
+        });
+    }
+
+    async function openQuoteDetail(id) {
+        try {
+            const data = (await api(`/dinh-gia/quotes/${id}`)).data;
+            const q = data.quote;
+            const lineRows = data.lines.map((l) => `<tr>
+                <td>${esc(labelOf('cost_line_type', l.loai_chi_phi))}</td>
+                <td>${esc(l.mo_ta || '—')}<small class="cell-sub">${esc(l.nguon_du_lieu || '')}</small></td>
+                <td class="num">${formatNumber(l.dinh_muc, 3)}</td>
+                <td class="num">${formatNumber(l.so_luong, 3)}</td>
+                <td class="num">${formatMoney(l.don_gia)}</td>
+                <td class="num">${formatMoney(l.thanh_tien)}</td>
+                <td>${Number(l.la_tam_tinh) ? '<span class="badge tone-amber">Tạm tính</span>' : '<span class="badge tone-green">Chính thức</span>'}</td>
+                <td class="num">${data.editable ? `<button class="icon-btn danger" type="button" data-del-line="${l.id}" title="Xóa">${icon('trash')}</button>` : ''}</td>
+            </tr>`).join('');
+            const offerRows = data.offers.map((o) => `<tr>
+                <td class="num">${formatNumber(o.vong)}</td>
+                <td>${badge(o.ben_de_xuat, 'offer_side')}</td>
+                <td class="num">${formatMoney(o.gia)}</td>
+                <td>${esc(o.dieu_kien || '—')}</td>
+                <td>${esc(o.ly_do || '—')}</td>
+                <td>${esc(o.nguoi_de_xuat_ten || '—')}</td>
+                <td>${formatDateTime(o.thoi_diem)}</td>
+            </tr>`).join('');
+            const approvalRows = data.approvals.map((a) => `<tr>
+                <td>${badge(a.quyet_dinh, 'approval_decision')}</td>
+                <td class="num">${formatMoney(a.gia_duyet)}</td>
+                <td>${esc(a.nguoi_duyet_ten || '—')}</td>
+                <td>${formatDateTime(a.thoi_diem)}</td>
+                <td class="cell-muted">${esc(a.y_kien || '')}</td>
+            </tr>`).join('');
+
+            const footer = ['<button class="btn btn-ghost" type="button" data-close>Đóng</button>'];
+            if (data.editable) {
+                footer.push(`<button class="btn btn-outline" type="button" data-pr-action="edit">${icon('edit')} Sửa</button>`);
+                footer.push(`<button class="btn btn-outline" type="button" data-pr-action="line">${icon('plus')} Thêm dòng</button>`);
+                if (data.lines.length) footer.push(`<button class="btn btn-outline" type="button" data-pr-action="calculate">${icon('arrows')} Tính dự toán</button>`);
+            }
+            if (['TINH_DU_TOAN', 'XUONG_DE_XUAT', 'THUONG_LUONG', 'TRA_SUA'].includes(q.trang_thai)) {
+                footer.push(`<button class="btn btn-outline" type="button" data-pr-action="offer">${icon('tag')} Đề xuất giá</button>`);
+                if (data.co_xuong && data.co_vp) footer.push(`<button class="btn btn-primary" type="button" data-pr-action="agree">${icon('check')} Thống nhất giá</button>`);
+            }
+            if (data.can_submit) footer.push(`<button class="btn btn-primary" type="button" data-pr-action="submit">${icon('clipboard')} Trình duyệt</button>`);
+            if (data.can_approve) {
+                footer.push(`<button class="btn btn-outline" type="button" data-pr-action="return">${icon('clock')} Trả sửa</button>`);
+                footer.push(`<button class="btn btn-outline" type="button" data-pr-action="reject">${icon('close')} Từ chối</button>`);
+                footer.push(`<button class="btn btn-primary" type="button" data-pr-action="approve">${icon('check')} Duyệt giá</button>`);
+            }
+            if (q.trang_thai === 'DA_DUYET') footer.push(`<button class="btn btn-primary" type="button" data-pr-action="revise">${icon('arrows')} Tạo phiên bản mới</button>`);
+            if (!['DA_DUYET', 'TU_CHOI'].includes(q.trang_thai) && !data.can_approve) footer.push(`<button class="btn btn-ghost" type="button" data-pr-action="reject">${icon('close')} Từ chối</button>`);
+
+            openModal({
+                title: `Báo giá ${q.ma}`,
+                eyebrow: `Định giá nội bộ · Phiên bản ${q.phien_ban_so || 1}`,
+                wide: true,
+                body: `<div class="ws-stat-strip">
+                        ${statTile('Giá vốn dự kiến', formatMoney(data.tong_chi_phi), `${data.lines.length} dòng dự toán`)}
+                        ${statTile('Giá thống nhất', formatMoney(q.gia_thong_nhat), `Biên ${formatNumber(data.bien_loi_nhuan, 1)}%`)}
+                        ${statTile('Giá chốt', formatMoney(q.gia_chot), q.gia_chot ? 'Đã khóa snapshot' : 'Chưa duyệt')}
+                        ${statTile('Chênh lệch', formatMoney(data.chenh_lech), data.gia_xuong || data.gia_vp ? `Xưởng ${formatMoney(data.gia_xuong)} · VP ${formatMoney(data.gia_vp)}` : 'Chưa có đề xuất')}
+                    </div>
+                    <dl class="ws-facts">
+                        <div><dt>Khách hàng</dt><dd>${esc(q.khach_hang_ten || '—')}</dd></div>
+                        <div><dt>Sản phẩm</dt><dd>${esc(q.san_pham_ten || q.pham_vi || '—')}</dd></div>
+                        <div><dt>Phiên bản kỹ thuật</dt><dd>${esc(q.phien_ban_ma || '—')} ${q.phien_ban_trang_thai ? badge(q.phien_ban_trang_thai, 'version') : ''}</dd></div>
+                        <div><dt>Số lượng / đơn vị tiền</dt><dd>${formatNumber(q.so_luong, 3)} · ${esc(q.don_vi_tien || 'VND')}</dd></div>
+                        <div><dt>Phạm vi</dt><dd>${esc(q.pham_vi || '—')}</dd></div>
+                        <div><dt>Ngày cần / phụ trách</dt><dd>${formatDate(q.ngay_can)} · ${esc(q.nguoi_phu_trach_ten || '—')}</dd></div>
+                        <div><dt>Trạng thái</dt><dd>${badge(q.trang_thai, 'quote_state')}</dd></div>
+                        <div><dt>Snapshot</dt><dd>${q.khoa_snapshot ? (data.snapshot_valid ? '<span class="badge tone-green">Hợp lệ</span>' : '<span class="badge tone-red">Sai lệch</span>') : '—'}</dd></div>
+                        <div><dt>Lý do trả sửa / từ chối</dt><dd>${esc(q.ly_do_tra_sua || q.ly_do_tu_choi || '—')}</dd></div>
+                    </dl>
+                    <h4 class="ws-subtitle">Dòng dự toán</h4>
+                    ${table([{ label: 'Loại' }, { label: 'Mô tả' }, { label: 'Định mức', num: true }, { label: 'SL', num: true }, { label: 'Đơn giá', num: true }, { label: 'Thành tiền', num: true }, { label: 'Nguồn' }, { label: '' }], lineRows, { empty: 'Chưa có dòng dự toán.' })}
+                    <h4 class="ws-subtitle">Đề xuất & thương lượng</h4>
+                    ${table([{ label: 'Vòng', num: true }, { label: 'Bên' }, { label: 'Giá', num: true }, { label: 'Điều kiện' }, { label: 'Lý do' }, { label: 'Người đề xuất' }, { label: 'Thời điểm' }], offerRows, { empty: 'Chưa có đề xuất giá.' })}
+                    <h4 class="ws-subtitle">Lịch sử phê duyệt</h4>
+                    ${table([{ label: 'Quyết định' }, { label: 'Giá duyệt', num: true }, { label: 'Người duyệt' }, { label: 'Thời điểm' }, { label: 'Ý kiến' }], approvalRows, { empty: 'Chưa có quyết định phê duyệt.' })}`,
+                footer: footer.join(''),
+            });
+
+            const wrap = modalState.wrap;
+            $$('[data-pr-action]', wrap).forEach((btn) => btn.addEventListener('click', () => {
+                const act = btn.dataset.prAction;
+                if (act === 'edit') { closeModal(); openQuoteForm(id); }
+                if (act === 'line') openQuoteLineForm(id, q);
+                if (act === 'calculate') calculateQuote(id);
+                if (act === 'offer') openQuoteOfferForm(id, data);
+                if (act === 'agree') openQuoteAgreeForm(id, data);
+                if (act === 'submit') submitQuote(id);
+                if (act === 'approve') openQuoteApproveForm(data);
+                if (act === 'return') returnQuote(id);
+                if (act === 'reject') rejectQuote(id);
+                if (act === 'revise') reviseQuote(id);
+            }));
+            $$('[data-del-line]', wrap).forEach((btn) => btn.addEventListener('click', async () => {
+                const ok = await confirmAction({ title: 'Xóa dòng dự toán?', text: 'Dòng này sẽ được gỡ khỏi báo giá.', okText: 'Xóa', danger: true });
+                if (!ok) return;
+                try {
+                    await api(`/dinh-gia/lines/${btn.dataset.delLine}`, { method: 'DELETE' });
+                    toast('Đã xóa dòng dự toán.');
+                    await loadPricingQuotes();
+                    openQuoteDetail(id);
+                } catch (error) { toast(error.message, 'error'); }
+            }));
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function openQuoteLineForm(quoteId, quote) {
+        formModal({
+            title: 'Thêm dòng dự toán',
+            eyebrow: `Báo giá ${quote?.ma || ''}`,
+            submitText: 'Thêm dòng',
+            intro: 'Thành tiền = định mức × số lượng × đơn giá. Dòng tạm tính không được tính vào giá vốn hệ thống nhưng vẫn vào giá vốn dự kiến.',
+            fields: [
+                { name: 'loai_chi_phi', label: 'Loại chi phí', type: 'select', required: true, value: 'NVL', options: optionRows('cost_line_type') },
+                { name: 'mo_ta', label: 'Mô tả', type: 'text', full: true, placeholder: 'VD: Gỗ sồi 18mm, sơn PU…' },
+                { name: 'dinh_muc', label: 'Định mức', type: 'number', step: '0.001', value: 1 },
+                { name: 'so_luong', label: 'Số lượng', type: 'number', step: '0.001', value: quote?.so_luong || 1 },
+                { name: 'don_gia', label: 'Đơn giá', type: 'number', required: true, step: '1' },
+                { name: 'nguon_du_lieu', label: 'Nguồn dữ liệu', type: 'text', value: 'BOM / báo giá NCC' },
+                { name: 'la_tam_tinh', label: 'Là tạm tính', type: 'checkbox', value: 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${quoteId}/lines`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã thêm dòng dự toán.');
+                loadPricingQuotes();
+                openQuoteDetail(quoteId);
+            },
+        });
+    }
+
+    async function calculateQuote(id) {
+        try {
+            const res = await api(`/dinh-gia/quotes/${id}/calculate`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã tính dự toán.');
+            await loadPricingQuotes();
+            openQuoteDetail(id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    function openQuoteOfferForm(id, detail) {
+        formModal({
+            title: 'Ghi nhận đề xuất giá',
+            eyebrow: `Báo giá ${detail?.quote?.ma || ''}`,
+            submitText: 'Ghi đề xuất',
+            intro: 'Cần có cả đề xuất của xưởng và văn phòng trước khi thống nhất giá. Giá hệ thống chỉ là tham chiếu, không nhập tay.',
+            fields: [
+                { name: 'ben_de_xuat', label: 'Bên đề xuất', type: 'select', required: true, value: 'XUONG', options: { XUONG: 'Xưởng', VP: 'Văn phòng' } },
+                { name: 'gia', label: 'Giá đề xuất', type: 'number', required: true, step: '1' },
+                { name: 'chi_phi_vp', label: 'Chi phí văn phòng (nếu VP đề xuất)', type: 'number', step: '1', value: detail?.quote?.chi_phi_vp || 0 },
+                { name: 'dieu_kien', label: 'Điều kiện', type: 'text', full: true, placeholder: 'Thời gian giao, điều kiện thanh toán…' },
+                { name: 'ly_do', label: 'Lý do / căn cứ', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${id}/offers`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã ghi đề xuất giá.');
+                loadPricingQuotes();
+                openQuoteDetail(id);
+            },
+        });
+    }
+
+    function openQuoteAgreeForm(id, detail) {
+        const q = detail.quote;
+        formModal({
+            title: `Thống nhất giá ${q.ma}`,
+            eyebrow: 'Định giá · Thương lượng',
+            submitText: 'Chốt giá thống nhất',
+            intro: `Xưởng đề xuất ${formatMoney(detail.gia_xuong)} · Văn phòng đề xuất ${formatMoney(detail.gia_vp)}. Giá thống nhất sẽ được trình Giám đốc duyệt.`,
+            fields: [
+                { name: 'gia_thong_nhat', label: 'Giá thống nhất', type: 'number', required: true, step: '1', value: detail.gia_vp || detail.gia_xuong || '' },
+                { name: 'dieu_kien', label: 'Điều kiện giao', type: 'text', full: true, value: q.pham_vi || '' },
+                { name: 'ly_do', label: 'Ghi chú thương lượng', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${id}/agree`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã thống nhất giá.');
+                loadPricingQuotes();
+                openQuoteDetail(id);
+            },
+        });
+    }
+
+    async function submitQuote(id) {
+        const ok = await confirmAction({
+            title: 'Trình duyệt giá?',
+            text: 'Hồ sơ phải đã thống nhất giá, có đề xuất của xưởng và văn phòng, gắn phiên bản kỹ thuật và phạm vi công việc.',
+            okText: 'Trình duyệt',
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/dinh-gia/quotes/${id}/submit`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã trình duyệt.');
+            await loadPricingQuotes();
+            openQuoteDetail(id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    function openQuoteApproveForm(detail) {
+        const q = detail.quote;
+        formModal({
+            title: `Duyệt giá ${q.ma}`,
+            eyebrow: 'Giám đốc · Phê duyệt cuối',
+            submitText: 'Duyệt và khóa giá',
+            intro: `Giá thống nhất ${formatMoney(q.gia_thong_nhat)} · Giá vốn dự kiến ${formatMoney(detail.tong_chi_phi)}. Nếu giá duyệt thấp hơn giá vốn, bắt buộc ghi lý do ngoại lệ.`,
+            fields: [
+                { name: 'gia_duyet', label: 'Giá duyệt', type: 'number', required: true, step: '1', value: q.gia_thong_nhat || 0 },
+                { name: 'ly_do_ngoai_le', label: 'Lý do ngoại lệ', type: 'textarea', full: true, placeholder: 'Bắt buộc nếu giá duyệt thấp hơn giá vốn.' },
+                { name: 'y_kien', label: 'Ý kiến phê duyệt', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${q.id}/approve`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã duyệt giá.');
+                loadPricingQuotes();
+                openQuoteDetail(q.id);
+            },
+        });
+    }
+
+    function returnQuote(id) {
+        formModal({
+            title: 'Trả sửa báo giá',
+            eyebrow: 'Định giá · Trả sửa',
+            submitText: 'Trả sửa',
+            fields: [{ name: 'ly_do', label: 'Lý do trả sửa', type: 'textarea', required: true, full: true }],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${id}/return`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã trả sửa.');
+                loadPricingQuotes();
+                openQuoteDetail(id);
+            },
+        });
+    }
+
+    function rejectQuote(id) {
+        formModal({
+            title: 'Từ chối báo giá',
+            eyebrow: 'Định giá · Từ chối',
+            submitText: 'Từ chối',
+            fields: [{ name: 'ly_do', label: 'Lý do từ chối', type: 'textarea', required: true, full: true }],
+            onSubmit: async (payload) => {
+                const res = await api(`/dinh-gia/quotes/${id}/reject`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã từ chối.');
+                loadPricingQuotes();
+                openQuoteDetail(id);
+            },
+        });
+    }
+
+    async function reviseQuote(id) {
+        const ok = await confirmAction({
+            title: 'Tạo phiên bản giá mới?',
+            text: 'Báo giá đã duyệt là bất biến. Hệ thống sẽ sao chép dòng dự toán sang một phiên bản nháp mới để trình duyệt lại.',
+            okText: 'Tạo phiên bản',
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/dinh-gia/quotes/${id}/revise`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã tạo phiên bản mới.');
+            await loadPricingQuotes();
+            openQuoteDetail(res.data?.quote?.id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    async function deleteQuote(id) {
+        const ok = await confirmAction({ title: 'Xóa báo giá nháp?', text: 'Chỉ báo giá nháp hoặc bị từ chối mới được xóa.', okText: 'Xóa', danger: true });
+        if (!ok) return;
+        try {
+            const res = await api(`/dinh-gia/quotes/${id}`, { method: 'DELETE' });
+            toast(res.message || 'Đã xóa báo giá.');
+            loadPricingQuotes();
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    /* ---------------------------------------------------------------------
+       Module 11 · Bảo hành, làm lại & phục chế
+       --------------------------------------------------------------------- */
+    const wrState = {
+        tab: 'cases', lookups: null, stats: null, cases: [], reworks: [],
+        caseFilter: { q: '', loai: '', trang_thai: '', khach_hang_id: '' },
+        reworkFilter: { q: '', trang_thai: '', ket_qua: '' },
+    };
+
+    const wrCustomerOptions = () => Object.fromEntries((wrState.lookups?.customers || []).map((c) => [c.id, `${c.ma} · ${c.ten}`]));
+    const wrWorkOptions = () => Object.fromEntries((wrState.lookups?.work_orders || []).map((w) => [w.id, `${w.ma} · ${w.muc_dich || ''}`]));
+    const wrProductOptions = () => Object.fromEntries((wrState.lookups?.products || []).map((p) => [p.id, `${p.ma} · ${p.ten}`]));
+    const wrUserOptions = () => Object.fromEntries((wrState.lookups?.users || []).map((u) => [u.id, `${u.ho_ten} · ${u.ten_dang_nhap}`]));
+    const wrCaseOptions = () => Object.fromEntries((wrState.lookups?.cases || []).map((c) => [c.id, `${c.ma} · ${c.tieu_de}`]));
+
+    function initWarranty() {
+        $('#warranty-tabs')?.addEventListener('click', (event) => {
+            const tab = event.target.closest('[data-tab]');
+            if (!tab) return;
+            wrState.tab = tab.dataset.tab;
+            $$('#warranty-tabs [data-tab]').forEach((el) => el.classList.toggle('is-active', el === tab));
+            loadWarrantyPanel();
+        });
+
+        $('#warranty-panel')?.addEventListener('click', (event) => {
+            const action = event.target.closest('[data-wr]');
+            if (!action) return;
+            const name = action.dataset.wr;
+            const id = Number(action.dataset.id);
+            if (name === 'refresh') loadWarrantyPanel();
+            if (name === 'add-case') openCaseForm();
+            if (name === 'edit-case') openCaseForm(id);
+            if (name === 'case-detail') openCaseDetail(id);
+            if (name === 'apply-case-filter') {
+                wrState.caseFilter = {
+                    q: $('#wr-q')?.value.trim() || '',
+                    loai: $('#wr-type')?.value || '',
+                    trang_thai: $('#wr-status')?.value || '',
+                    khach_hang_id: $('#wr-customer')?.value || '',
+                };
+                loadWrCases();
+            }
+            if (name === 'apply-rework-filter') {
+                wrState.reworkFilter = {
+                    q: $('#wr-rw-q')?.value.trim() || '',
+                    trang_thai: $('#wr-rw-status')?.value || '',
+                    ket_qua: $('#wr-rw-result')?.value || '',
+                };
+                loadWrReworks();
+            }
+            if (name === 'edit-rework') openReworkUpdateForm(wrState.reworks.find((r) => Number(r.id) === id));
+            if (name === 'rework-case') openCaseDetail(action.dataset.caseId ? Number(action.dataset.caseId) : 0);
+        });
+
+        loadWarrantyLookups().finally(() => loadWarrantyPanel());
+    }
+
+    async function loadWarrantyLookups() {
+        try {
+            const data = await api('/bao-hanh/lookups');
+            wrState.lookups = data.data || { customers: [], work_orders: [], products: [], users: [], cases: [], reworks: [] };
+        } catch (error) {
+            wrState.lookups = { customers: [], work_orders: [], products: [], users: [], cases: [], reworks: [] };
+        }
+    }
+
+    function loadWarrantyPanel() {
+        if (wrState.tab === 'reworks') return loadWrReworks();
+        return loadWrCases();
+    }
+
+    function warrantyStatsStrip() {
+        const s = wrState.stats || {};
+        return `<div class="ws-stat-strip">
+            ${statTile('Hồ sơ đang mở', String(s.dang_mo ?? 0), `${s.qua_han ?? 0} quá hạn xử lý`)}
+            ${statTile('Chờ duyệt', String(s.cho_duyet ?? 0), `${s.dang_thuc_hien ?? 0} đang thực hiện`)}
+            ${statTile('Chi phí thực tế', formatMoney(s.chi_phi_thuc_te), `${formatMoney(s.chi_phi_uoc_tinh)} ước tính`)}
+            ${statTile('Lệnh làm lại', String(s.lenh_lam_lai ?? 0), `${s.lenh_dang_lam ?? 0} chưa xong · ${formatMoney(s.chi_phi_lam_lai)}`)}
+        </div>`;
+    }
+
+    async function loadWrCases() {
+        const panel = $('#warranty-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải hồ sơ phát sinh…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(wrState.caseFilter).forEach(([key, value]) => { if (value) query.set(key, value); });
+            const data = await api('/bao-hanh/cases?' + query.toString());
+            wrState.cases = data.data?.rows || [];
+            try { wrState.stats = (await api('/bao-hanh/stats')).data; } catch (error) { /* optional */ }
+            renderWrCases();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderWrCases() {
+        const panel = $('#warranty-panel');
+        const f = wrState.caseFilter;
+        const rows = wrState.cases.map((r) => {
+            const editable = ['MOI', 'DANG_DANH_GIA'].includes(r.trang_thai);
+            return `<tr>
+                <td><b>${esc(r.ma)}</b><small class="cell-sub">${esc(r.tieu_de || '')}</small></td>
+                <td>${badge(r.loai, 'case_type')}</td>
+                <td>${esc(r.lenh_ma || '—')}<small class="cell-sub">${esc(r.khach_hang_ten || r.lenh_muc_dich || '')}</small></td>
+                <td class="num">${formatNumber(r.so_nguyen_nhan_xac_dinh)} / ${formatNumber(r.so_nguyen_nhan)}</td>
+                <td class="num">${formatNumber(r.tong_ty_le, 1)}%<small class="cell-sub">${formatMoney(r.tong_tien_trach_nhiem)}</small></td>
+                <td class="num">${formatMoney(r.chi_phi_thuc_te || r.chi_phi_lam_lai)}</td>
+                <td>${formatDate(r.ngay_tiep_nhan)}</td>
+                <td>${formatDate(r.han_xu_ly)}</td>
+                <td>${badge(r.trang_thai, 'case_state')}</td>
+                <td class="num">
+                    <button class="icon-btn" type="button" data-wr="case-detail" data-id="${r.id}" title="Chi tiết">${icon('eye')}</button>
+                    ${editable ? `<button class="icon-btn" type="button" data-wr="edit-case" data-id="${r.id}" title="Sửa">${icon('edit')}</button>` : ''}
+                    ${['MOI', 'DANG_DANH_GIA', 'CHO_DUYET', 'DA_DUYET', 'DANG_THUC_HIEN', 'CHO_NGHIEM_THU', 'HOAN_THANH'].includes(r.trang_thai) ? `<button class="icon-btn" type="button" data-wr="case-detail" data-id="${r.id}" title="Xử lý">${icon('wrench')}</button>` : ''}
+                </td>
+            </tr>`;
+        }).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="wr-type"><option value="">Mọi loại</option>${Object.entries(optionRows('case_type')).map(([v, l]) => `<option value="${v}" ${v === f.loai ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <select id="wr-status"><option value="">Mọi trạng thái</option>${Object.entries(optionRows('case_state')).map(([v, l]) => `<option value="${v}" ${v === f.trang_thai ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <select id="wr-customer"><option value="">Mọi khách hàng</option>${Object.entries(wrCustomerOptions()).map(([v, l]) => `<option value="${v}" ${String(v) === String(f.khach_hang_id) ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
+                <input class="ws-search" id="wr-q" type="search" placeholder="Tìm mã, tiêu đề, khách, lệnh…" value="${esc(f.q)}">
+                <button class="btn btn-sm btn-primary" type="button" data-wr="apply-case-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-wr="add-case">${icon('plus')} Tiếp nhận hồ sơ</button></div>
+        </div>
+        ${warrantyStatsStrip()}
+        ${table([{ label: 'Hồ sơ' }, { label: 'Loại' }, { label: 'Lệnh / khách' }, { label: 'Nguyên nhân xác định', num: true }, { label: 'Trách nhiệm', num: true }, { label: 'Chi phí thực tế', num: true }, { label: 'Tiếp nhận' }, { label: 'Hạn xử lý' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có hồ sơ phát sinh phù hợp.' })}`;
+    }
+
+    function openCaseForm(id = null) {
+        const row = id ? wrState.cases.find((r) => Number(r.id) === Number(id)) : null;
+        formModal({
+            title: row ? `Sửa hồ sơ ${row.ma}` : 'Tiếp nhận hồ sơ phát sinh',
+            eyebrow: 'Bảo hành · Tiếp nhận',
+            submitText: row ? 'Lưu thay đổi' : 'Tiếp nhận',
+            intro: 'Phục chế có thu phí bắt buộc nhập giá thu. Hồ sơ chưa xác định nguyên nhân vẫn được ghi việc và chi phí thực tế, nhưng chưa phân bổ bên chịu.',
+            wide: true,
+            fields: [
+                { name: 'loai', label: 'Loại phát sinh', type: 'select', required: true, value: row?.loai || 'BAO_HANH', options: optionRows('case_type') },
+                { name: 'lenh_id', label: 'Lệnh gốc', type: 'select', value: row?.lenh_id || '', options: { '': 'Không gắn lệnh', ...wrWorkOptions() } },
+                { name: 'khach_hang_id', label: 'Khách hàng', type: 'select', value: row?.khach_hang_id || '', options: { '': 'Không gắn khách', ...wrCustomerOptions() } },
+                { name: 'san_pham_id', label: 'Sản phẩm', type: 'select', value: row?.san_pham_id || '', options: { '': 'Không gắn sản phẩm', ...wrProductOptions() } },
+                { name: 'tieu_de', label: 'Tiêu đề', type: 'text', required: true, full: true, value: row?.tieu_de || '' },
+                { name: 'mo_ta', label: 'Mô tả phát sinh', type: 'textarea', full: true, value: row?.mo_ta || '' },
+                { name: 'hien_trang', label: 'Hiện trạng', type: 'textarea', full: true, value: row?.hien_trang || '' },
+                { name: 'bang_chung', label: 'Bằng chứng / ảnh', type: 'text', full: true, value: row?.bang_chung || '' },
+                { name: 'ben_yeu_cau', label: 'Bên yêu cầu', type: 'text', value: row?.ben_yeu_cau || '' },
+                { name: 'ngay_tiep_nhan', label: 'Ngày tiếp nhận', type: 'date', required: true, value: row?.ngay_tiep_nhan || todayStr() },
+                { name: 'han_xu_ly', label: 'Hạn xử lý', type: 'date', value: row?.han_xu_ly || '' },
+                { name: 'chi_phi_uoc_tinh', label: 'Chi phí ước tính', type: 'number', step: '1', value: row?.chi_phi_uoc_tinh || 0 },
+                { name: 'is_thu_phi', label: 'Có thu phí', type: 'checkbox', value: row?.is_thu_phi || 0 },
+                { name: 'gia_thu', label: 'Giá thu', type: 'number', step: '1', value: row?.gia_thu || 0 },
+                { name: 'nguoi_phu_trach_id', label: 'Người phụ trách', type: 'select', value: row?.nguoi_phu_trach_id || '', options: { '': 'Tự gán theo tài khoản', ...wrUserOptions() } },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row?.ghi_chu || '' },
+            ],
+            onSubmit: async (payload) => {
+                const res = row
+                    ? await api(`/bao-hanh/cases/${row.id}`, { method: 'PUT', body: payload })
+                    : await api('/bao-hanh/cases', { method: 'POST', body: payload });
+                toast(res.message || 'Đã lưu hồ sơ.');
+                loadWarrantyLookups();
+                loadWrCases();
+            },
+        });
+    }
+
+    async function openCaseDetail(id) {
+        try {
+            const data = (await api(`/bao-hanh/cases/${id}`)).data;
+            const h = data.case;
+            const causeRows = data.causes.map((c) => `<tr>
+                <td>${badge(c.nhom_nguyen_nhan, 'cause_group')}</td>
+                <td>${esc(c.nguyen_nhan)}<small class="cell-sub">${esc(c.bang_chung || '')}</small></td>
+                <td>${badge(c.muc_do, 'severity')}</td>
+                <td>${esc(c.ket_luan || '—')}</td>
+                <td>${badge(c.trang_thai, 'cause_state')}</td>
+                <td>${esc(c.nguoi_danh_gia_ten || '—')}</td>
+                <td>${formatDate(c.ngay_danh_gia)}</td>
+                <td class="num">${data.editable ? `<button class="icon-btn danger" type="button" data-del-cause="${c.id}" title="Xóa">${icon('trash')}</button>` : ''}</td>
+            </tr>`).join('');
+            const allocRows = data.allocations.map((a) => `<tr>
+                <td>${badge(a.ben_chiu, 'case_party')}</td>
+                <td class="num">${formatNumber(a.ty_le, 2)}%</td>
+                <td class="num">${formatMoney(a.so_tien)}</td>
+                <td>${esc(a.can_cu || '—')}</td>
+                <td>${badge(a.trang_thai, 'allocation_state')}</td>
+                <td class="num">${data.editable || h.trang_thai === 'CHO_DUYET' ? `<button class="icon-btn danger" type="button" data-del-alloc="${a.id}" title="Xóa">${icon('trash')}</button>` : ''}</td>
+            </tr>`).join('');
+            const reworkRows = data.reworks.map((r) => `<tr>
+                <td><b>${esc(r.ma)}</b></td>
+                <td>${esc(r.lenh_goc_ma || '—')}</td>
+                <td>${esc(r.nguoi_phu_trach_ten || '—')}</td>
+                <td class="num">${formatNumber(r.so_luong, 2)}</td>
+                <td>${formatDate(r.ngay_bat_dau)}</td>
+                <td>${formatDate(r.ngay_ket_thuc)}</td>
+                <td class="num">${formatMoney(r.tong_chi_phi)}</td>
+                <td>${badge(r.trang_thai, 'rework_state')}</td>
+                <td>${r.ket_qua ? badge(r.ket_qua, 'rework_result') : '—'}</td>
+                <td class="num">${['DONG', 'TU_CHOI'].includes(h.trang_thai) ? '' : `<button class="icon-btn" type="button" data-upd-rework="${r.id}" title="Cập nhật">${icon('edit')}</button>`}</td>
+            </tr>`).join('');
+
+            const footer = ['<button class="btn btn-ghost" type="button" data-close>Đóng</button>'];
+            if (data.editable) {
+                footer.push(`<button class="btn btn-outline" type="button" data-wr-action="edit">${icon('edit')} Sửa</button>`);
+                footer.push(`<button class="btn btn-outline" type="button" data-wr-action="cause">${icon('plus')} Đánh giá nguyên nhân</button>`);
+                if (data.so_nguyen_nhan_xac_dinh > 0) footer.push(`<button class="btn btn-outline" type="button" data-wr-action="alloc">${icon('arrows')} Phân bổ trách nhiệm</button>`);
+            }
+            if (data.can_submit) footer.push(`<button class="btn btn-primary" type="button" data-wr-action="submit">${icon('clipboard')} Trình duyệt</button>`);
+            if (data.can_approve) {
+                footer.push(`<button class="btn btn-outline" type="button" data-wr-action="return">${icon('clock')} Trả lại</button>`);
+                footer.push(`<button class="btn btn-outline" type="button" data-wr-action="reject">${icon('close')} Từ chối</button>`);
+                footer.push(`<button class="btn btn-primary" type="button" data-wr-action="approve">${icon('check')} Duyệt hồ sơ</button>`);
+            }
+            if (data.can_rework) footer.push(`<button class="btn btn-outline" type="button" data-wr-action="rework">${icon('wrench')} Lệnh làm lại</button>`);
+            if (data.can_finish) footer.push(`<button class="btn btn-primary" type="button" data-wr-action="finish">${icon('check')} Nghiệm thu hoàn thành</button>`);
+            if (data.can_close) footer.push(`<button class="btn btn-primary" type="button" data-wr-action="close">${icon('check')} Đóng hồ sơ</button>`);
+            if (!['DONG', 'TU_CHOI', 'HOAN_THANH'].includes(h.trang_thai) && !data.can_approve) footer.push(`<button class="btn btn-ghost" type="button" data-wr-action="reject">${icon('close')} Từ chối</button>`);
+
+            openModal({
+                title: `Hồ sơ ${h.ma}`,
+                eyebrow: `Bảo hành & làm lại · ${labelOf('case_type', h.loai)}`,
+                wide: true,
+                body: `<div class="ws-stat-strip">
+                        ${statTile('Chi phí ước tính', formatMoney(h.chi_phi_uoc_tinh), h.han_xu_ly ? 'Hạn ' + formatDate(h.han_xu_ly) : 'Chưa đặt hạn')}
+                        ${statTile('Chi phí thực tế', formatMoney(data.chi_phi_thuc_te), `${data.reworks.length} lệnh làm lại`)}
+                        ${statTile('Tỷ lệ trách nhiệm', `${formatNumber(data.tong_ty_le, 1)}%`, data.du_100 ? 'Đủ 100%' : (data.so_nguyen_nhan_xac_dinh ? 'Chưa đủ 100%' : 'Chưa xác định nguyên nhân'))}
+                        ${statTile('Tiền trách nhiệm', formatMoney(data.tong_tien_trach_nhiem), h.is_thu_phi ? 'Thu phí ' + formatMoney(h.gia_thu) : 'Không thu phí')}
+                    </div>
+                    <dl class="ws-facts">
+                        <div><dt>Tiêu đề</dt><dd>${esc(h.tieu_de || '—')}</dd></div>
+                        <div><dt>Lệnh gốc</dt><dd>${esc(h.lenh_ma || '—')} · ${esc(h.lenh_muc_dich || '')}</dd></div>
+                        <div><dt>Khách hàng / sản phẩm</dt><dd>${esc(h.khach_hang_ten || '—')} · ${esc(h.san_pham_ten || '—')}</dd></div>
+                        <div><dt>Hiện trạng</dt><dd>${esc(h.hien_trang || '—')}</dd></div>
+                        <div><dt>Mô tả</dt><dd>${esc(h.mo_ta || '—')}</dd></div>
+                        <div><dt>Bên yêu cầu</dt><dd>${esc(h.ben_yeu_cau || '—')}</dd></div>
+                        <div><dt>Người phụ trách</dt><dd>${esc(h.nguoi_phu_trach_ten || '—')}</dd></div>
+                        <div><dt>Trạng thái</dt><dd>${badge(h.trang_thai, 'case_state')}</dd></div>
+                    </dl>
+                    <h4 class="ws-subtitle">Đánh giá nguyên nhân</h4>
+                    ${table([{ label: 'Nhóm' }, { label: 'Nguyên nhân' }, { label: 'Mức độ' }, { label: 'Kết luận' }, { label: 'Trạng thái' }, { label: 'Người đánh giá' }, { label: 'Ngày' }, { label: '' }], causeRows, { empty: 'Chưa đánh giá nguyên nhân.' })}
+                    <h4 class="ws-subtitle">Phân bổ trách nhiệm</h4>
+                    ${table([{ label: 'Bên chịu' }, { label: 'Tỷ lệ', num: true }, { label: 'Số tiền', num: true }, { label: 'Căn cứ' }, { label: 'Trạng thái' }, { label: '' }], allocRows, { empty: 'Chưa phân bổ trách nhiệm.' })}
+                    <h4 class="ws-subtitle">Lệnh làm lại</h4>
+                    ${table([{ label: 'Mã' }, { label: 'Lệnh gốc' }, { label: 'Phụ trách' }, { label: 'SL', num: true }, { label: 'Bắt đầu' }, { label: 'Kết thúc' }, { label: 'Chi phí', num: true }, { label: 'Trạng thái' }, { label: 'Kết quả' }, { label: '' }], reworkRows, { empty: 'Chưa có lệnh làm lại.' })}`,
+                footer: footer.join(''),
+            });
+
+            const wrap = modalState.wrap;
+            $$('[data-wr-action]', wrap).forEach((btn) => btn.addEventListener('click', () => {
+                const act = btn.dataset.wrAction;
+                if (act === 'edit') { closeModal(); openCaseForm(id); }
+                if (act === 'cause') openCauseForm(id);
+                if (act === 'alloc') openAllocationForm(id, data);
+                if (act === 'submit') submitCase(id);
+                if (act === 'approve') openCaseApproveForm(data);
+                if (act === 'return') returnCase(id);
+                if (act === 'reject') rejectCase(id);
+                if (act === 'rework') openReworkForm(id);
+                if (act === 'finish') finishCase(id);
+                if (act === 'close') closeCase(id);
+            }));
+            $$('[data-del-cause]', wrap).forEach((btn) => btn.addEventListener('click', async () => {
+                const ok = await confirmAction({ title: 'Xóa đánh giá nguyên nhân?', text: 'Dòng đánh giá sẽ được gỡ khỏi hồ sơ.', okText: 'Xóa', danger: true });
+                if (!ok) return;
+                try {
+                    await api(`/bao-hanh/causes/${btn.dataset.delCause}`, { method: 'DELETE' });
+                    toast('Đã xóa đánh giá.');
+                    await loadWrCases();
+                    openCaseDetail(id);
+                } catch (error) { toast(error.message, 'error'); }
+            }));
+            $$('[data-del-alloc]', wrap).forEach((btn) => btn.addEventListener('click', async () => {
+                const ok = await confirmAction({ title: 'Xóa phân bổ trách nhiệm?', text: 'Dòng phân bổ sẽ được gỡ khỏi hồ sơ.', okText: 'Xóa', danger: true });
+                if (!ok) return;
+                try {
+                    await api(`/bao-hanh/allocations/${btn.dataset.delAlloc}`, { method: 'DELETE' });
+                    toast('Đã xóa phân bổ.');
+                    await loadWrCases();
+                    openCaseDetail(id);
+                } catch (error) { toast(error.message, 'error'); }
+            }));
+            $$('[data-upd-rework]', wrap).forEach((btn) => btn.addEventListener('click', () => {
+                const row = data.reworks.find((r) => Number(r.id) === Number(btn.dataset.updRework));
+                if (row) openReworkUpdateForm(row);
+            }));
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function openCauseForm(caseId) {
+        formModal({
+            title: 'Đánh giá nguyên nhân',
+            eyebrow: 'Bảo hành · Nguyên nhân',
+            submitText: 'Ghi đánh giá',
+            intro: 'Chưa xác định nguyên nhân thì giữ trạng thái “Chưa xác định”; chỉ khi đã xác định mới được phân bổ bên chịu trách nhiệm.',
+            fields: [
+                { name: 'nhom_nguyen_nhan', label: 'Nhóm nguyên nhân', type: 'select', required: true, value: 'TAY_NGHE', options: optionRows('cause_group') },
+                { name: 'nguyen_nhan', label: 'Nguyên nhân', type: 'text', required: true, full: true },
+                { name: 'muc_do', label: 'Mức độ', type: 'select', required: true, value: 'TRUNG_BINH', options: optionRows('severity') },
+                { name: 'trang_thai', label: 'Trạng thái xác định', type: 'select', required: true, value: 'CHUA_XAC_DINH', options: optionRows('cause_state') },
+                { name: 'bang_chung', label: 'Bằng chứng', type: 'textarea', full: true },
+                { name: 'ket_luan', label: 'Kết luận', type: 'textarea', full: true },
+                { name: 'nguoi_danh_gia_id', label: 'Người đánh giá', type: 'select', value: '', options: { '': 'Tự gán theo tài khoản', ...wrUserOptions() } },
+                { name: 'ngay_danh_gia', label: 'Ngày đánh giá', type: 'date', required: true, value: todayStr() },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/cases/${caseId}/causes`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã ghi đánh giá.');
+                loadWrCases();
+                openCaseDetail(caseId);
+            },
+        });
+    }
+
+    function openAllocationForm(caseId, detail) {
+        const base = Number(detail?.chi_phi_thuc_te || detail?.case?.chi_phi_uoc_tinh || 0);
+        const remain = Math.max(0, 100 - Number(detail?.tong_ty_le || 0));
+        formModal({
+            title: 'Phân bổ trách nhiệm',
+            eyebrow: `Hồ sơ ${detail?.case?.ma || ''}`,
+            submitText: 'Ghi trách nhiệm',
+            intro: `Chi phí tính theo ${base > 0 ? formatMoney(base) : 'chi phí thực tế sau khi có lệnh làm lại'}. Tổng tỷ lệ phải đúng 100% khi trình duyệt; đây là phân bổ trách nhiệm, không phải ghi nhận khoản phải thu.`,
+            fields: [
+                { name: 'ben_chiu', label: 'Bên chịu', type: 'select', required: true, value: 'XUONG', options: optionRows('case_party') },
+                { name: 'ty_le', label: 'Tỷ lệ (%)', type: 'number', required: true, step: '0.01', value: remain || 100 },
+                { name: 'so_tien', label: 'Số tiền', type: 'number', step: '1', value: base > 0 ? Math.round(base * (remain || 100) / 100) : 0 },
+                { name: 'can_cu', label: 'Căn cứ', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                if ((payload.so_tien === null || payload.so_tien === '') && base > 0) payload.so_tien = Math.round(base * Number(payload.ty_le || 0) / 100);
+                const res = await api(`/bao-hanh/cases/${caseId}/allocations`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã ghi trách nhiệm.');
+                loadWrCases();
+                openCaseDetail(caseId);
+            },
+        });
+    }
+
+    async function submitCase(id) {
+        const ok = await confirmAction({
+            title: 'Trình duyệt hồ sơ?',
+            text: 'Nếu đã xác định nguyên nhân, tổng tỷ lệ trách nhiệm phải đúng 100%. Nếu chưa xác định, hồ sơ được duyệt để ghi việc và chi phí thực tế, chưa kết luận bên chịu.',
+            okText: 'Trình duyệt',
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/bao-hanh/cases/${id}/submit`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã trình duyệt.');
+            await loadWrCases();
+            openCaseDetail(id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    function openCaseApproveForm(detail) {
+        formModal({
+            title: `Duyệt hồ sơ ${detail.case.ma}`,
+            eyebrow: 'Bảo hành · Phê duyệt',
+            submitText: 'Duyệt hồ sơ',
+            intro: `Tỷ lệ trách nhiệm hiện tại ${formatNumber(detail.tong_ty_le, 2)}%. Hệ thống chỉ duyệt khi đã xác định nguyên nhân và phân bổ đúng 100%, hoặc chưa kết luận bên chịu.`,
+            fields: [
+                { name: 'y_kien', label: 'Ý kiến phê duyệt', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/cases/${detail.case.id}/approve`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã duyệt hồ sơ.');
+                loadWrCases();
+                openCaseDetail(detail.case.id);
+            },
+        });
+    }
+
+    function returnCase(id) {
+        formModal({
+            title: 'Trả hồ sơ để đánh giá lại',
+            eyebrow: 'Bảo hành · Trả lại',
+            submitText: 'Trả lại',
+            fields: [{ name: 'ly_do', label: 'Lý do trả lại', type: 'textarea', required: true, full: true }],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/cases/${id}/return`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã trả hồ sơ.');
+                loadWrCases();
+                openCaseDetail(id);
+            },
+        });
+    }
+
+    function rejectCase(id) {
+        formModal({
+            title: 'Từ chối hồ sơ',
+            eyebrow: 'Bảo hành · Từ chối',
+            submitText: 'Từ chối',
+            fields: [{ name: 'ly_do', label: 'Lý do từ chối', type: 'textarea', required: true, full: true }],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/cases/${id}/reject`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã từ chối hồ sơ.');
+                loadWrCases();
+                openCaseDetail(id);
+            },
+        });
+    }
+
+    function openReworkForm(caseId) {
+        formModal({
+            title: 'Tạo lệnh làm lại',
+            eyebrow: 'Bảo hành · Lệnh làm lại',
+            submitText: 'Tạo lệnh',
+            intro: 'Chi phí làm lại do xưởng gây ra được ghi nhận chi phí thực tế, không tự tạo doanh thu nội bộ. Phục chế có thu phí là nhu cầu mới, đã có giá thu trên hồ sơ.',
+            wide: true,
+            fields: [
+                { name: 'lenh_goc_id', label: 'Lệnh gốc', type: 'select', value: '', options: { '': 'Theo hồ sơ', ...wrWorkOptions() } },
+                { name: 'nguoi_phu_trach_id', label: 'Người phụ trách', type: 'select', value: '', options: { '': 'Tự gán theo tài khoản', ...wrUserOptions() } },
+                { name: 'so_luong', label: 'Số lượng', type: 'number', required: true, step: '0.001', value: 1 },
+                { name: 'ngay_bat_dau', label: 'Ngày bắt đầu', type: 'date', value: todayStr() },
+                { name: 'ngay_ket_thuc', label: 'Ngày kết thúc', type: 'date', value: '' },
+                { name: 'gio_thuc_te', label: 'Giờ thực tế', type: 'number', step: '0.1', value: 0 },
+                { name: 'chi_phi_nvl', label: 'Chi phí NVL', type: 'number', step: '1', value: 0 },
+                { name: 'chi_phi_cong', label: 'Chi phí công', type: 'number', step: '1', value: 0 },
+                { name: 'chi_phi_khac', label: 'Chi phí khác', type: 'number', step: '1', value: 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/cases/${caseId}/reworks`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã tạo lệnh làm lại.');
+                loadWarrantyLookups();
+                loadWrCases();
+                openCaseDetail(caseId);
+            },
+        });
+    }
+
+    function openReworkUpdateForm(row) {
+        if (!row) return;
+        formModal({
+            title: `Cập nhật lệnh ${row.ma}`,
+            eyebrow: 'Bảo hành · Thực hiện làm lại',
+            submitText: 'Lưu cập nhật',
+            intro: 'Khi tất cả lệnh làm lại hoàn thành, hồ sơ tự chuyển sang chờ nghiệm thu. Lệnh không đạt phải xử lý lại trước khi hoàn thành hồ sơ.',
+            fields: [
+                { name: 'trang_thai', label: 'Trạng thái', type: 'select', required: true, value: row.trang_thai || 'CHUA_LAM', options: optionRows('rework_state') },
+                { name: 'ket_qua', label: 'Kết quả nghiệm thu', type: 'select', value: row.ket_qua || '', options: { '': 'Chưa nghiệm thu', ...optionRows('rework_result') } },
+                { name: 'nguoi_phu_trach_id', label: 'Người phụ trách', type: 'select', value: row.nguoi_phu_trach_id || '', options: { '': 'Giữ nguyên', ...wrUserOptions() } },
+                { name: 'ngay_bat_dau', label: 'Ngày bắt đầu', type: 'date', value: row.ngay_bat_dau || '' },
+                { name: 'ngay_ket_thuc', label: 'Ngày kết thúc', type: 'date', value: row.ngay_ket_thuc || '' },
+                { name: 'gio_thuc_te', label: 'Giờ thực tế', type: 'number', step: '0.1', value: row.gio_thuc_te || 0 },
+                { name: 'chi_phi_nvl', label: 'Chi phí NVL', type: 'number', step: '1', value: row.chi_phi_nvl || 0 },
+                { name: 'chi_phi_cong', label: 'Chi phí công', type: 'number', step: '1', value: row.chi_phi_cong || 0 },
+                { name: 'chi_phi_khac', label: 'Chi phí khác', type: 'number', step: '1', value: row.chi_phi_khac || 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true, value: row.ghi_chu || '' },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/bao-hanh/reworks/${row.id}`, { method: 'PUT', body: payload });
+                toast(res.message || 'Đã cập nhật lệnh làm lại.');
+                loadWrReworks();
+                openCaseDetail(row.ho_so_id);
+            },
+        });
+    }
+
+    async function finishCase(id) {
+        const ok = await confirmAction({
+            title: 'Nghiệm thu hoàn thành?',
+            text: 'Tất cả lệnh làm lại phải hoàn thành và đạt. Chi phí thực tế được tổng hợp từ các lệnh; không tự tạo doanh thu nội bộ.',
+            okText: 'Hoàn thành',
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/bao-hanh/cases/${id}/finish`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã hoàn thành hồ sơ.');
+            await loadWrCases();
+            openCaseDetail(id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    async function closeCase(id) {
+        const ok = await confirmAction({
+            title: 'Đóng hồ sơ?',
+            text: 'Hồ sơ đã hoàn thành sẽ được đóng và lưu lịch sử chất lượng. Khoản thu phí (nếu có) chỉ ghi nhận trên hồ sơ, không tự tạo doanh thu.',
+            okText: 'Đóng hồ sơ',
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/bao-hanh/cases/${id}/close`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã đóng hồ sơ.');
+            await loadWrCases();
+            openCaseDetail(id);
+        } catch (error) { toast(error.message, 'error'); }
+    }
+
+    async function loadWrReworks() {
+        const panel = $('#warranty-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải lệnh làm lại…</div>';
+        try {
+            const query = new URLSearchParams();
+            Object.entries(wrState.reworkFilter).forEach(([key, value]) => { if (value) query.set(key, value); });
+            const data = await api('/bao-hanh/reworks?' + query.toString());
+            wrState.reworks = data.data?.rows || [];
+            if (!wrState.stats) { try { wrState.stats = (await api('/bao-hanh/stats')).data; } catch (error) { /* optional */ } }
+            renderWrReworks();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderWrReworks() {
+        const panel = $('#warranty-panel');
+        const f = wrState.reworkFilter;
+        const rows = wrState.reworks.map((r) => `<tr>
+            <td><b>${esc(r.ma)}</b></td>
+            <td>${esc(r.ho_so_ma || '—')}<small class="cell-sub">${esc(r.ho_so_tieu_de || '')}</small></td>
+            <td>${esc(r.lenh_goc_ma || '—')}</td>
+            <td>${esc(r.nguoi_phu_trach_ten || '—')}</td>
+            <td class="num">${formatNumber(r.so_luong, 2)}</td>
+            <td>${formatDate(r.ngay_bat_dau)}</td>
+            <td>${formatDate(r.ngay_ket_thuc)}</td>
+            <td class="num">${formatMoney(r.tong_chi_phi)}</td>
+            <td>${badge(r.trang_thai, 'rework_state')}</td>
+            <td>${r.ket_qua ? badge(r.ket_qua, 'rework_result') : '—'}</td>
+            <td class="num">
+                <button class="icon-btn" type="button" data-wr="rework-case" data-case-id="${r.ho_so_id}" title="Hồ sơ">${icon('eye')}</button>
+                ${r.trang_thai === 'HUY' ? '' : `<button class="icon-btn" type="button" data-wr="edit-rework" data-id="${r.id}" title="Cập nhật">${icon('edit')}</button>`}
+            </td>
+        </tr>`).join('');
+
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="wr-rw-status"><option value="">Mọi trạng thái</option>${Object.entries(optionRows('rework_state')).map(([v, l]) => `<option value="${v}" ${v === f.trang_thai ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <select id="wr-rw-result"><option value="">Mọi kết quả</option>${Object.entries(optionRows('rework_result')).map(([v, l]) => `<option value="${v}" ${v === f.ket_qua ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <input class="ws-search" id="wr-rw-q" type="search" placeholder="Tìm mã lệnh, hồ sơ, lệnh gốc…" value="${esc(f.q)}">
+                <button class="btn btn-sm btn-primary" type="button" data-wr="apply-rework-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-wr="refresh">${icon('arrows')} Làm mới</button></div>
+        </div>
+        ${warrantyStatsStrip()}
+        ${table([{ label: 'Mã' }, { label: 'Hồ sơ' }, { label: 'Lệnh gốc' }, { label: 'Phụ trách' }, { label: 'SL', num: true }, { label: 'Bắt đầu' }, { label: 'Kết thúc' }, { label: 'Chi phí', num: true }, { label: 'Trạng thái' }, { label: 'Kết quả' }, { label: '' }], rows, { empty: 'Chưa có lệnh làm lại phù hợp.' })}`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
         if ($('#pdm-root')) initPdm();
         if ($('#warehouse-root')) initWarehouse();
@@ -5201,6 +6200,8 @@
         if ($('#orders-root')) initOrders();
         if ($('#quality-root')) initQuality();
         if ($('#finance-root')) initFinance();
+        if ($('#pricing-root')) initPricing();
+        if ($('#warranty-root')) initWarranty();
         if ($('#admin-root')) initAdmin();
     });
 })();

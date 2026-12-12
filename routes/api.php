@@ -9,10 +9,12 @@ use App\Http\Controllers\Api\MrpController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PdmController;
 use App\Http\Controllers\Api\PlanningController;
+use App\Http\Controllers\Api\PricingController;
 use App\Http\Controllers\Api\QualityController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\ResourceController;
 use App\Http\Controllers\Api\WarehouseController;
+use App\Http\Controllers\Api\WarrantyController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/auth/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
@@ -218,6 +220,54 @@ Route::middleware('api.token')->group(function () {
         Route::post('/configs', [AdminController::class, 'storeConfig']);
         Route::put('/configs/{id}', [AdminController::class, 'updateConfig'])->whereNumber('id');
         Route::delete('/configs/{id}', [AdminController::class, 'deleteConfig'])->whereNumber('id');
+    });
+
+    /*
+    | Module 10 — Định giá & báo giá nội bộ
+    */
+    Route::prefix('dinh-gia')->group(function () {
+        Route::get('/stats', [PricingController::class, 'stats']);
+        Route::get('/lookups', [PricingController::class, 'lookups']);
+        Route::get('/quotes', [PricingController::class, 'quotes']);
+        Route::get('/quotes/{id}', [PricingController::class, 'quoteDetail'])->whereNumber('id');
+        Route::post('/quotes', [PricingController::class, 'storeQuote']);
+        Route::put('/quotes/{id}', [PricingController::class, 'updateQuote'])->whereNumber('id');
+        Route::delete('/quotes/{id}', [PricingController::class, 'deleteQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/lines', [PricingController::class, 'addLine'])->whereNumber('id');
+        Route::delete('/lines/{id}', [PricingController::class, 'deleteLine'])->whereNumber('id');
+        Route::post('/quotes/{id}/calculate', [PricingController::class, 'calculate'])->whereNumber('id');
+        Route::post('/quotes/{id}/offers', [PricingController::class, 'addOffer'])->whereNumber('id');
+        Route::post('/quotes/{id}/agree', [PricingController::class, 'agree'])->whereNumber('id');
+        Route::post('/quotes/{id}/submit', [PricingController::class, 'submit'])->whereNumber('id');
+        Route::post('/quotes/{id}/approve', [PricingController::class, 'approve'])->whereNumber('id');
+        Route::post('/quotes/{id}/return', [PricingController::class, 'returnQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/reject', [PricingController::class, 'reject'])->whereNumber('id');
+        Route::post('/quotes/{id}/revise', [PricingController::class, 'revise'])->whereNumber('id');
+    });
+
+    /*
+    | Module 11 — Bảo hành, làm lại & phục chế
+    */
+    Route::prefix('bao-hanh')->group(function () {
+        Route::get('/stats', [WarrantyController::class, 'stats']);
+        Route::get('/lookups', [WarrantyController::class, 'lookups']);
+        Route::get('/cases', [WarrantyController::class, 'cases']);
+        Route::get('/reworks', [WarrantyController::class, 'reworks']);
+        Route::get('/cases/{id}', [WarrantyController::class, 'caseDetail'])->whereNumber('id');
+        Route::post('/cases', [WarrantyController::class, 'storeCase']);
+        Route::put('/cases/{id}', [WarrantyController::class, 'updateCase'])->whereNumber('id');
+        Route::post('/cases/{id}/causes', [WarrantyController::class, 'addCause'])->whereNumber('id');
+        Route::delete('/causes/{id}', [WarrantyController::class, 'deleteCause'])->whereNumber('id');
+        Route::post('/cases/{id}/allocations', [WarrantyController::class, 'addAllocation'])->whereNumber('id');
+        Route::delete('/allocations/{id}', [WarrantyController::class, 'deleteAllocation'])->whereNumber('id');
+        Route::post('/cases/{id}/submit', [WarrantyController::class, 'submit'])->whereNumber('id');
+        Route::post('/cases/{id}/approve', [WarrantyController::class, 'approve'])->whereNumber('id');
+        Route::post('/cases/{id}/return', [WarrantyController::class, 'returnCase'])->whereNumber('id');
+        Route::post('/cases/{id}/reject', [WarrantyController::class, 'reject'])->whereNumber('id');
+        Route::post('/cases/{id}/reworks', [WarrantyController::class, 'addRework'])->whereNumber('id');
+        Route::put('/reworks/{id}', [WarrantyController::class, 'updateRework'])->whereNumber('id');
+        Route::post('/cases/{id}/finish', [WarrantyController::class, 'finish'])->whereNumber('id');
+        Route::post('/cases/{id}/close', [WarrantyController::class, 'close'])->whereNumber('id');
     });
 
     Route::get('/resources/{resource}/meta', [ResourceController::class, 'meta']);
