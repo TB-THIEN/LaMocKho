@@ -12,7 +12,7 @@
                 <p>Quản lý phiên bản, cấu tạo, BOM và định mức công theo vòng đời Nháp → Chờ duyệt → Đã duyệt.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'san-pham', 'resource' => 'phien-ban']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'san-pham', 'resource' => 'phien-ban']) }}">Bảng dữ liệu</a>
                 <button class="btn btn-primary" type="button" id="pdm-create">Tạo phiên bản</button>
             </div>
         </div>
@@ -34,6 +34,7 @@
                         <option value="DA_DUYET">Đã duyệt</option>
                         <option value="TU_CHOI">Từ chối</option>
                     </select>
+                    <button class="btn btn-sm btn-refresh" type="button" id="pdm-refresh">@include('partials.icon', ['name' => 'refresh']) Làm mới</button>
                 </div>
                 <div class="ws-cards" id="pdm-version-list">
                     <div class="ws-loading">Đang tải…</div>
@@ -52,5 +53,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

@@ -7,12 +7,12 @@
     <div id="hr-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F07</span><span>Nhân sự & chấm công</span></div>
+                <div class="page-kicker"><span>Nhân sự & chấm công</span></div>
                 <h1>Đội thợ & chấm công</h1>
                 <p>Quản lý hồ sơ thợ, kỹ năng chéo, chấm công theo tháng và bảng lương theo giờ thực tế.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'nhan-su', 'resource' => 'nhan-vien']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'nhan-su', 'resource' => 'nhan-vien']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -30,5 +30,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

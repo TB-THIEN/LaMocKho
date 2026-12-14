@@ -104,8 +104,7 @@
 
         if (!response.ok) {
             if (response.status === 401) {
-                toast('Phiên làm việc đã hết hạn. Đang tải lại trang…', 'error');
-                window.setTimeout(() => window.location.reload(), 1400);
+                toast('Phiên làm việc đã hết hạn. Vui lòng tải lại trang để đăng nhập lại.', 'error');
             }
             throw new ApiError(extractError(data, response.status), response.status, data);
         }
@@ -363,6 +362,24 @@
         $('[data-sidebar-open]')?.addEventListener('click', () => document.body.classList.add('sidebar-open'));
         $$('[data-sidebar-close]').forEach((el) => el.addEventListener('click', () => document.body.classList.remove('sidebar-open')));
 
+        // Giữ vị trí cuộn của menu khi chuyển trang.
+        const sideNav = $('.side-nav');
+        const rememberSideNav = () => {
+            if (!sideNav) return;
+            try { sessionStorage.setItem('lm:sidebar-scroll', String(sideNav.scrollTop)); } catch (error) { /* bỏ qua */ }
+        };
+        if (sideNav) {
+            let saved = 0;
+            try { saved = Number(sessionStorage.getItem('lm:sidebar-scroll') || '0') || 0; } catch (error) { saved = 0; }
+            if (saved > 0) {
+                sideNav.scrollTop = saved;
+                // Font tải xong có thể đổi chiều cao, đặt lại sau khi layout ổn định.
+                requestAnimationFrame(() => { sideNav.scrollTop = saved; });
+                window.addEventListener('load', () => { sideNav.scrollTop = saved; });
+            }
+            window.addEventListener('beforeunload', rememberSideNav);
+        }
+
         $('#drawer-overlay')?.addEventListener('click', closeDrawer);
         $('#confirm-modal')?.addEventListener('click', (event) => {
             if (event.target === $('#confirm-modal')) settleConfirm(false);
@@ -373,7 +390,10 @@
         document.addEventListener('click', (event) => {
             if (event.target.closest('[data-drawer-close]')) closeDrawer();
             const link = event.target.closest('.nav-link');
-            if (link) document.body.classList.remove('sidebar-open');
+            if (link) {
+                rememberSideNav();
+                document.body.classList.remove('sidebar-open');
+            }
         });
 
         document.addEventListener('keydown', (event) => {
@@ -386,7 +406,7 @@
                 document.body.classList.remove('sidebar-open');
             }
             if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-                const search = $('#resource-search');
+                const search = $('#resource-search') || $('#page-search');
                 if (search) {
                     event.preventDefault();
                     search.focus();
@@ -397,13 +417,20 @@
     }
 
     function initAuthUi() {
+        const eyeSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></svg>';
+        const eyeOffSvg = '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.2A9.5 9.5 0 0 1 12 4c7 0 11 8 11 8a18.4 18.4 0 0 1-2.2 3.2M6.6 6.6A13.5 13.5 0 0 0 1 12s4 8 11 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/></svg>';
         $$('[data-password-toggle]').forEach((button) => {
+            button.setAttribute('aria-pressed', 'false');
             button.addEventListener('click', () => {
                 const input = $(button.dataset.passwordToggle);
                 if (!input) return;
                 const show = input.type === 'password';
                 input.type = show ? 'text' : 'password';
+                button.innerHTML = show ? eyeOffSvg : eyeSvg;
+                button.classList.toggle('is-showing', show);
+                button.setAttribute('aria-pressed', show ? 'true' : 'false');
                 button.setAttribute('aria-label', show ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+                input.focus({ preventScroll: true });
             });
         });
     }
@@ -1276,6 +1303,7 @@
             button.addEventListener('click', () => loadReport(button.dataset.report));
         });
         $('#report-refresh')?.addEventListener('click', () => loadReport(reportState.key));
+        $('#report-reload')?.addEventListener('click', () => loadReport(reportState.key));
         $('#report-export')?.addEventListener('click', exportReportCsv);
         initReportFilters();
 
@@ -1333,15 +1361,6 @@
             apply();
         });
         year.addEventListener('change', apply);
-
-        $('#report-quick-clear')?.addEventListener('click', () => {
-            month.value = '';
-            quarter.value = '';
-            year.value = '';
-            $('#report-from').value = '';
-            $('#report-to').value = '';
-            loadReport(reportState.key);
-        });
 
         ['#report-from', '#report-to'].forEach((selector) => {
             $(selector)?.addEventListener('change', () => {
@@ -1457,6 +1476,126 @@
         toast('Đã xuất báo cáo CSV.');
     }
 
+    /* Ô tìm kiếm lọc nhanh bảng trên từng trang (trang bảng dữ liệu đã có ô riêng). */
+    function initPageSearch() {
+        if ($('#resource-search') || $('#page-search')) return;
+
+        // Các workspace đã có ô tìm riêng trong bảng: bỏ ô đó, chỉ giữ ô tìm phía trên.
+        const stripRoots = [
+            '#evaluation-root', '#warehouse-root', '#hr-root', '#aps-root',
+            '#orders-root', '#pricing-root', '#quality-root', '#warranty-root',
+            '#internal-root', '#intake-root', '#finance-root', '#admin-root',
+        ];
+        const stripInner = stripRoots.some((selector) => $(selector));
+
+        let scope = null;
+
+        function mount() {
+            if ($('#page-search')) return true;
+            const wsPanel = $('[id$="-panel"].data-card');
+            const reportPanel = $('.report-panel');
+            let barParent = null;
+            let barBefore = null;
+            scope = null;
+
+            if (wsPanel) {
+                scope = wsPanel;
+                barParent = wsPanel.parentElement;
+                barBefore = wsPanel;
+            } else if (reportPanel) {
+                scope = reportPanel;
+                barParent = reportPanel;
+                barBefore = reportPanel.querySelector('.report-body');
+            } else if ($('#dashboard-root')) {
+                scope = $('#dashboard-root');
+                barParent = scope;
+                barBefore = scope.querySelector('.kpi-grid') || scope.children[1] || null;
+            } else {
+                const table = $('.page table');
+                if (!table) return false;
+                const card = table.closest('section, .panel, .data-card') || table.parentElement;
+                scope = $('#dashboard-root') || $('.page');
+                barParent = card;
+                barBefore = card.firstChild;
+            }
+            if (!barParent || !scope) return false;
+
+            const bar = document.createElement('div');
+            bar.className = 'data-toolbar page-search-bar';
+            bar.innerHTML = `<div class="toolbar-search"><span class="search-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><input type="search" id="page-search" placeholder="Tìm trong bảng này…" autocomplete="off" aria-label="Tìm trong bảng này"></div><span class="page-search-count" id="page-search-count"></span>`;
+            barParent.insertBefore(bar, barBefore);
+
+            const input = $('#page-search');
+            const count = $('#page-search-count');
+            const normalize = (value) => String(value ?? '')
+                .toLocaleLowerCase('vi')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd');
+
+            function applyFilter() {
+                const query = normalize(input.value.trim());
+                let visible = 0;
+                let total = 0;
+                scope.querySelectorAll('table').forEach((table) => {
+                    const bodyRows = table.querySelectorAll('tbody tr').length
+                        ? table.querySelectorAll('tbody tr')
+                        : Array.from(table.querySelectorAll('tr')).filter((row) => !row.closest('thead'));
+                    bodyRows.forEach((row) => {
+                        total += 1;
+                        const match = !query || normalize(row.textContent).includes(query);
+                        row.style.display = match ? '' : 'none';
+                        if (match) visible += 1;
+                    });
+                });
+                if (!scope.querySelectorAll('table').length) {
+                    // Dashboard dùng danh sách dòng thay cho bảng.
+                    scope.querySelectorAll('.mini-row').forEach((row) => {
+                        total += 1;
+                        const match = !query || normalize(row.textContent).includes(query);
+                        row.style.display = match ? '' : 'none';
+                        if (match) visible += 1;
+                    });
+                }
+                if (count) count.textContent = query ? `${visible}/${total} dòng` : '';
+            }
+
+            input.addEventListener('input', applyFilter);
+
+            // Bỏ ô tìm nhỏ bên trong bảng (nếu có) để mỗi trang chỉ còn một ô tìm.
+            function stripDuplicates() {
+                if (!stripInner) return;
+                scope.querySelectorAll('.toolbar-search').forEach((el) => el.remove());
+                scope.querySelectorAll('input.ws-search[type="search"]').forEach((el) => el.remove());
+            }
+            stripDuplicates();
+
+            let scheduled = false;
+            const observer = new MutationObserver(() => {
+                stripDuplicates();
+                if (!input.value.trim() || scheduled) return;
+                scheduled = true;
+                requestAnimationFrame(() => {
+                    scheduled = false;
+                    applyFilter();
+                });
+            });
+            observer.observe(scope, { childList: true, subtree: true });
+            applyFilter();
+            return true;
+        }
+
+        if (!mount()) {
+            // Bảng được tải bằng JS sau: chờ xuất hiện rồi mới gắn ô tìm.
+            const page = $('.page');
+            if (!page) return;
+            const retry = new MutationObserver(() => {
+                if (mount()) retry.disconnect();
+            });
+            retry.observe(page, { childList: true, subtree: true });
+        }
+    }
+
     /* ======================================================================
        Boot
        ====================================================================== */
@@ -1466,6 +1605,7 @@
         flashMessages();
 
         if ($('#resource-root')) initResource();
+        initPageSearch();
         if ($('#dashboard-root')) initDashboard();
         if ($('#reports-root')) initReports();
     });

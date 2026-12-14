@@ -7,12 +7,12 @@
     <div id="intake-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F16</span><span>Nhóm 05</span></div>
+                <div class="page-kicker"><span>Nhóm 05</span></div>
                 <h1>Chính sách tiếp nhận đơn hàng</h1>
                 <p>Đơn dưới mục tiêu không bị tự động từ chối; đơn lỗ phải được phê duyệt ngoại lệ. Thay đổi phạm vi/giá/ngày phải đánh giá lại và giữ vết quyết định cũ. Không cam kết chính thức trước khi xác nhận khả thi kỹ thuật và công suất.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'tiep-nhan', 'resource' => 'tiep-nhan-ho-so']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'tiep-nhan', 'resource' => 'tiep-nhan-ho-so']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -29,5 +29,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

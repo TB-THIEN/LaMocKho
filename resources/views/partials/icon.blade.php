@@ -45,6 +45,9 @@
         @case('download')
             <path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/>
             @break
+        @case('refresh')
+            <path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>
+            @break
         @case('plus')
             <path d="M12 5v14M5 12h14"/>
             @break
@@ -59,6 +62,9 @@
             @break
         @case('eye')
             <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/>
+            @break
+        @case('eye-off')
+            <path d="M9.9 4.2A9.5 9.5 0 0 1 12 4c7 0 11 8 11 8a18.4 18.4 0 0 1-2.2 3.2M6.6 6.6A13.5 13.5 0 0 0 1 12s4 8 11 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m2 2 20 20"/>
             @break
         @case('logout')
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>
