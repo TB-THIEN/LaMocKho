@@ -104,6 +104,34 @@ class PageController extends Controller
         return view('app.finance');
     }
 
+    public function pricing(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'dinh-gia'), 403, 'Bạn không có quyền truy cập định giá.');
+
+        return view('app.pricing');
+    }
+
+    public function warranty(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'bao-hanh'), 403, 'Bạn không có quyền truy cập bảo hành.');
+
+        return view('app.warranty');
+    }
+
+    public function evaluation(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'danh-gia'), 403, 'Bạn không có quyền truy cập đánh giá hiệu quả.');
+
+        return view('app.evaluation');
+    }
+
+    public function analytics(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'phan-tich'), 403, 'Bạn không có quyền truy cập báo cáo & hỗ trợ quyết định.');
+
+        return view('app.analytics');
+    }
+
     public function admin(Request $request): View
     {
         abort_unless(Lamoc::canModule($request->user(), 'quan-tri'), 403, 'Bạn không có quyền truy cập quản trị hệ thống.');
