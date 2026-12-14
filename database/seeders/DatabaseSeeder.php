@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
         DB::table('tai_khoan')->insert([
             'ten_dang_nhap' => 'admin',
             'mat_khau' => Hash::make('Admin@123'),
+            'phai_doi_mat_khau' => true,
             'ho_ten' => 'Quản trị viên',
             'email' => 'admin@lamoc.local',
             'so_dien_thoai' => null,

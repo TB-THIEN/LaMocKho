@@ -3,16 +3,20 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AnalyticsController;
+use App\Http\Controllers\Api\ApsMesController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\EvaluationController;
 use App\Http\Controllers\Api\FinanceController;
 use App\Http\Controllers\Api\HrController;
+use App\Http\Controllers\Api\IntakeController;
+use App\Http\Controllers\Api\InternalController;
 use App\Http\Controllers\Api\MrpController;
 use App\Http\Controllers\Api\OrderController;
 use App\Http\Controllers\Api\PdmController;
 use App\Http\Controllers\Api\PlanningController;
 use App\Http\Controllers\Api\PricingController;
 use App\Http\Controllers\Api\QualityController;
+use App\Http\Controllers\Api\QuarterController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\ResourceController;
 use App\Http\Controllers\Api\WarehouseController;
@@ -27,6 +31,7 @@ Route::middleware('api.token')->group(function () {
 
     Route::get('/dashboard', [DashboardController::class, 'index']);
     Route::get('/reports', [ReportController::class, 'index']);
+    Route::get('/reports/filters', [ReportController::class, 'filters']);
     Route::get('/reports/{report}', [ReportController::class, 'show']);
 
     /*
@@ -322,6 +327,146 @@ Route::middleware('api.token')->group(function () {
         Route::get('/drilldown/{id}', [AnalyticsController::class, 'drilldown'])->whereNumber('id');
         Route::get('/export/{id}', [AnalyticsController::class, 'export'])->whereNumber('id');
         Route::get('/forecast', [AnalyticsController::class, 'forecast']);
+    });
+
+    /*
+    | Module 14 — Mô hình kinh doanh nội bộ & cơ cấu chi phí (Nhóm 02 + 03)
+    */
+    Route::prefix('noi-bo')->group(function () {
+        Route::get('/stats', [InternalController::class, 'stats']);
+        Route::get('/lookups', [InternalController::class, 'lookups']);
+        Route::get('/analysis', [InternalController::class, 'analysis']);
+        Route::get('/quotes', [InternalController::class, 'quotes']);
+        Route::get('/quotes/{id}', [InternalController::class, 'quoteDetail'])->whereNumber('id');
+        Route::post('/quotes', [InternalController::class, 'storeQuote']);
+        Route::put('/quotes/{id}', [InternalController::class, 'updateQuote'])->whereNumber('id');
+        Route::delete('/quotes/{id}', [InternalController::class, 'deleteQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/submit', [InternalController::class, 'submitQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/approve', [InternalController::class, 'approveQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/return', [InternalController::class, 'returnQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/reject', [InternalController::class, 'rejectQuote'])->whereNumber('id');
+        Route::post('/quotes/{id}/revise', [InternalController::class, 'reviseQuote'])->whereNumber('id');
+        Route::get('/acceptances', [InternalController::class, 'acceptances']);
+        Route::post('/acceptances', [InternalController::class, 'storeAcceptance']);
+        Route::delete('/acceptances/{id}', [InternalController::class, 'deleteAcceptance'])->whereNumber('id');
+        Route::get('/costs', [InternalController::class, 'costs']);
+        Route::post('/costs', [InternalController::class, 'storeCost']);
+        Route::put('/costs/{id}', [InternalController::class, 'updateCost'])->whereNumber('id');
+        Route::post('/costs/{id}/approve', [InternalController::class, 'approveCost'])->whereNumber('id');
+        Route::post('/costs/{id}/reject', [InternalController::class, 'rejectCost'])->whereNumber('id');
+        Route::delete('/costs/{id}', [InternalController::class, 'deleteCost'])->whereNumber('id');
+        Route::get('/references', [InternalController::class, 'references']);
+        Route::post('/references', [InternalController::class, 'storeReference']);
+        Route::put('/references/{id}', [InternalController::class, 'updateReference'])->whereNumber('id');
+        Route::delete('/references/{id}', [InternalController::class, 'deleteReference'])->whereNumber('id');
+        Route::get('/categories', [InternalController::class, 'categories']);
+        Route::post('/categories', [InternalController::class, 'storeCategory']);
+        Route::put('/categories/{id}', [InternalController::class, 'updateCategory'])->whereNumber('id');
+        Route::delete('/categories/{id}', [InternalController::class, 'deleteCategory'])->whereNumber('id');
+        Route::get('/estimates', [InternalController::class, 'estimates']);
+        Route::post('/estimates', [InternalController::class, 'storeEstimate']);
+        Route::put('/estimates/{id}', [InternalController::class, 'updateEstimate'])->whereNumber('id');
+        Route::delete('/estimates/{id}', [InternalController::class, 'deleteEstimate'])->whereNumber('id');
+        Route::get('/policies', [InternalController::class, 'policies']);
+        Route::post('/policies', [InternalController::class, 'storePolicy']);
+        Route::put('/policies/{id}', [InternalController::class, 'updatePolicy'])->whereNumber('id');
+        Route::delete('/policies/{id}', [InternalController::class, 'deletePolicy'])->whereNumber('id');
+        Route::get('/scenarios', [InternalController::class, 'scenarios']);
+        Route::post('/scenarios', [InternalController::class, 'computeScenario']);
+        Route::delete('/scenarios/{id}', [InternalController::class, 'deleteScenario'])->whereNumber('id');
+    });
+
+    /*
+    | Module 15 — Bù trừ lợi nhuận theo quý (Nhóm 04)
+    */
+    Route::prefix('quy')->group(function () {
+        Route::get('/stats', [QuarterController::class, 'stats']);
+        Route::get('/lookups', [QuarterController::class, 'lookups']);
+        Route::get('/periods', [QuarterController::class, 'periods']);
+        Route::post('/periods', [QuarterController::class, 'storePeriod']);
+        Route::put('/periods/{id}', [QuarterController::class, 'updatePeriod'])->whereNumber('id');
+        Route::post('/periods/{id}/close', [QuarterController::class, 'closePeriod'])->whereNumber('id');
+        Route::post('/periods/{id}/reopen', [QuarterController::class, 'reopenPeriod'])->whereNumber('id');
+        Route::get('/results', [QuarterController::class, 'results']);
+        Route::post('/results', [QuarterController::class, 'storeResult']);
+        Route::put('/results/{id}', [QuarterController::class, 'updateResult'])->whereNumber('id');
+        Route::delete('/results/{id}', [QuarterController::class, 'deleteResult'])->whereNumber('id');
+        Route::get('/forecasts', [QuarterController::class, 'forecasts']);
+        Route::post('/forecasts', [QuarterController::class, 'storeForecast']);
+        Route::put('/forecasts/{id}', [QuarterController::class, 'updateForecast'])->whereNumber('id');
+        Route::post('/forecasts/{id}/carry', [QuarterController::class, 'carryForward'])->whereNumber('id');
+        Route::post('/forecasts/{id}/convert', [QuarterController::class, 'convertForecast'])->whereNumber('id');
+        Route::delete('/forecasts/{id}', [QuarterController::class, 'deleteForecast'])->whereNumber('id');
+        Route::get('/scenarios', [QuarterController::class, 'scenarios']);
+        Route::post('/scenarios', [QuarterController::class, 'computeScenario']);
+        Route::delete('/scenarios/{id}', [QuarterController::class, 'deleteScenario'])->whereNumber('id');
+        Route::get('/analysis/{id}', [QuarterController::class, 'analysis'])->whereNumber('id');
+    });
+
+    /*
+    | Module 16 — Chính sách tiếp nhận đơn hàng (Nhóm 05)
+    */
+    Route::prefix('tiep-nhan')->group(function () {
+        Route::get('/stats', [IntakeController::class, 'stats']);
+        Route::get('/lookups', [IntakeController::class, 'lookups']);
+        Route::get('/policies', [IntakeController::class, 'policies']);
+        Route::post('/policies', [IntakeController::class, 'storePolicy']);
+        Route::put('/policies/{id}', [IntakeController::class, 'updatePolicy'])->whereNumber('id');
+        Route::delete('/policies/{id}', [IntakeController::class, 'deletePolicy'])->whereNumber('id');
+        Route::get('/cases', [IntakeController::class, 'cases']);
+        Route::get('/cases/{id}', [IntakeController::class, 'caseDetail'])->whereNumber('id');
+        Route::post('/cases', [IntakeController::class, 'storeCase']);
+        Route::put('/cases/{id}', [IntakeController::class, 'updateCase'])->whereNumber('id');
+        Route::post('/cases/{id}/submit', [IntakeController::class, 'submitCase'])->whereNumber('id');
+        Route::get('/cases/{id}/evaluate', [IntakeController::class, 'evaluateCase'])->whereNumber('id');
+        Route::post('/cases/{id}/approve', [IntakeController::class, 'approveCase'])->whereNumber('id');
+        Route::post('/cases/{id}/return', [IntakeController::class, 'returnCase'])->whereNumber('id');
+        Route::post('/cases/{id}/reject', [IntakeController::class, 'rejectCase'])->whereNumber('id');
+        Route::post('/cases/{id}/revise', [IntakeController::class, 'reviseCase'])->whereNumber('id');
+        Route::delete('/cases/{id}', [IntakeController::class, 'deleteCase'])->whereNumber('id');
+        Route::get('/commitments', [IntakeController::class, 'commitments']);
+        Route::post('/commitments', [IntakeController::class, 'storeCommitment']);
+        Route::put('/commitments/{id}', [IntakeController::class, 'updateCommitment'])->whereNumber('id');
+        Route::post('/commitments/{id}/confirm', [IntakeController::class, 'confirmCommitment'])->whereNumber('id');
+        Route::delete('/commitments/{id}', [IntakeController::class, 'deleteCommitment'])->whereNumber('id');
+    });
+
+    /*
+    | Module 17 — Điều độ sản xuất APS/MES (Nhóm 12 + 13)
+    */
+    Route::prefix('dieu-do')->group(function () {
+        Route::get('/stats', [ApsMesController::class, 'stats']);
+        Route::get('/lookups', [ApsMesController::class, 'lookups']);
+        Route::get('/routings', [ApsMesController::class, 'routings']);
+        Route::post('/routings', [ApsMesController::class, 'storeRouting']);
+        Route::put('/routings/{id}', [ApsMesController::class, 'updateRouting'])->whereNumber('id');
+        Route::delete('/routings/{id}', [ApsMesController::class, 'deleteRouting'])->whereNumber('id');
+        Route::get('/priorities', [ApsMesController::class, 'priorities']);
+        Route::post('/priorities', [ApsMesController::class, 'storePriority']);
+        Route::put('/priorities/{id}', [ApsMesController::class, 'updatePriority'])->whereNumber('id');
+        Route::delete('/priorities/{id}', [ApsMesController::class, 'deletePriority'])->whereNumber('id');
+        Route::get('/schedules', [ApsMesController::class, 'schedules']);
+        Route::get('/schedules/{id}', [ApsMesController::class, 'scheduleDetail'])->whereNumber('id');
+        Route::post('/schedules/generate', [ApsMesController::class, 'generateSchedule']);
+        Route::post('/schedules/{id}/submit', [ApsMesController::class, 'submitSchedule'])->whereNumber('id');
+        Route::post('/schedules/{id}/approve', [ApsMesController::class, 'approveSchedule'])->whereNumber('id');
+        Route::post('/schedules/{id}/revise', [ApsMesController::class, 'reviseSchedule'])->whereNumber('id');
+        Route::delete('/schedules/{id}', [ApsMesController::class, 'deleteSchedule'])->whereNumber('id');
+        Route::get('/commitments', [ApsMesController::class, 'commitments']);
+        Route::post('/commitments', [ApsMesController::class, 'storeCommitment']);
+        Route::put('/commitments/{id}', [ApsMesController::class, 'updateCommitment'])->whereNumber('id');
+        Route::post('/commitments/{id}/approve', [ApsMesController::class, 'approveCommitment'])->whereNumber('id');
+        Route::get('/tasks', [ApsMesController::class, 'tasks']);
+        Route::post('/tasks', [ApsMesController::class, 'storeTask']);
+        Route::put('/tasks/{id}', [ApsMesController::class, 'updateTask'])->whereNumber('id');
+        Route::get('/logs', [ApsMesController::class, 'logs']);
+        Route::post('/logs', [ApsMesController::class, 'storeLog']);
+        Route::post('/logs/{id}/confirm', [ApsMesController::class, 'confirmLog'])->whereNumber('id');
+        Route::post('/logs/{id}/revise', [ApsMesController::class, 'reviseLog'])->whereNumber('id');
+        Route::get('/issues', [ApsMesController::class, 'issues']);
+        Route::post('/issues', [ApsMesController::class, 'storeIssue']);
+        Route::post('/issues/{id}/resolve', [ApsMesController::class, 'resolveIssue'])->whereNumber('id');
+        Route::get('/worker-view', [ApsMesController::class, 'workerView']);
     });
 
     Route::get('/resources/{resource}/meta', [ResourceController::class, 'meta']);

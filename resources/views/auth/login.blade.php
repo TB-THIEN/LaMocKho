@@ -55,12 +55,5 @@
         </button>
     </form>
 
-    @if(app()->environment('local'))
-        <div class="auth-hint">
-            <strong>Tài khoản khởi tạo</strong>
-            <span><code>admin</code> / <code>Admin@123</code> — đổi mật khẩu sau lần đăng nhập đầu tiên.</span>
-        </div>
-    @endif
-
     <p class="auth-switch">Cần cấp lại quyền truy cập? Liên hệ quản trị viên hệ thống.</p>
 @endsection

@@ -24,7 +24,7 @@ class EnsureSessionApiToken
             $valid = $plain ? $this->tokens->resolve($plain) : null;
 
             if (! $valid) {
-                $issued = $this->tokens->issue(Auth::user(), 'Web session');
+                $issued = $this->tokens->issue(Auth::user(), 'Web session', 24 * 30);
                 Session::put('api_token_plain', $issued['token']);
                 Session::put('api_token_id', $issued['id']);
             }

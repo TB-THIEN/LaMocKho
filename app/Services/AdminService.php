@@ -203,6 +203,7 @@ class AdminService
                 if (! empty($data['mat_khau'])) {
                     $this->assertPassword((string) $data['mat_khau']);
                     $payload['mat_khau'] = Hash::make((string) $data['mat_khau']);
+                    $payload['phai_doi_mat_khau'] = true;
                     $passwordChanged = true;
                 }
                 DB::table('tai_khoan')->where('id', $id)->update($payload);
@@ -220,6 +221,7 @@ class AdminService
                 $accountId = DB::table('tai_khoan')->insertGetId([
                     'ten_dang_nhap' => $username,
                     'mat_khau' => Hash::make($password),
+                    'phai_doi_mat_khau' => true,
                     'ho_ten' => $hoTen,
                     'email' => $email !== '' ? $email : null,
                     'so_dien_thoai' => $data['so_dien_thoai'] ?? null,
@@ -258,6 +260,7 @@ class AdminService
             $this->assertPassword($plain);
             DB::table('tai_khoan')->where('id', $id)->update([
                 'mat_khau' => Hash::make($plain),
+                'phai_doi_mat_khau' => true,
                 'updated_date' => now(),
                 'updated_user' => $actor->id,
             ]);

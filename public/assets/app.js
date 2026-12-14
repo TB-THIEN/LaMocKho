@@ -6,7 +6,7 @@
     const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
     const metaContent = (name) => ($(`meta[name="${name}"]`)?.content || '').trim();
 
-    const TOKEN = metaContent('api-token');
+    let TOKEN = metaContent('api-token');
     const API_BASE = (metaContent('api-base') || '/api').replace(/\/+$/, '');
     const CSRF = metaContent('csrf-token');
     const nf = new Intl.NumberFormat('vi-VN');
@@ -45,6 +45,35 @@
         return `Không thể hoàn tất yêu cầu (${status}).`;
     }
 
+    let tokenRefresh = null;
+
+    async function refreshSessionToken() {
+        if (!tokenRefresh) {
+            const base = API_BASE.replace(/\/api\/?$/, '');
+            tokenRefresh = fetch(`${base}/phien/api-token`, {
+                method: 'POST',
+                headers: { Accept: 'application/json', 'X-CSRF-TOKEN': CSRF },
+                credentials: 'same-origin',
+            }).then(async (response) => {
+                if (!response.ok) return null;
+                const data = await response.json().catch(() => null);
+                if (data?.token) TOKEN = data.token;
+                return data?.token || null;
+            }).catch(() => null).finally(() => {
+                window.setTimeout(() => { tokenRefresh = null; }, 0);
+            });
+        }
+
+        return tokenRefresh;
+    }
+
+    async function parseApiResponse(response) {
+        const contentType = response.headers.get('content-type') || '';
+        return contentType.includes('application/json')
+            ? response.json().catch(() => null)
+            : response.text();
+    }
+
     async function api(path, options = {}) {
         const method = (options.method || 'GET').toUpperCase();
         const headers = { Accept: 'application/json', ...(options.headers || {}) };
@@ -59,11 +88,19 @@
             headers['X-CSRF-TOKEN'] = CSRF;
         }
 
-        const response = await fetch(API_BASE + path, { ...options, method, headers, body });
-        const contentType = response.headers.get('content-type') || '';
-        const data = contentType.includes('application/json')
-            ? await response.json().catch(() => null)
-            : await response.text();
+        const send = () => fetch(API_BASE + path, { ...options, method, headers, body });
+        let response = await send();
+        let data = await parseApiResponse(response);
+
+        // Token web hết hạn: xin token mới rồi thử lại, tránh tải lại cả trang.
+        if (response.status === 401) {
+            const fresh = await refreshSessionToken();
+            if (fresh) {
+                headers.Authorization = `Bearer ${fresh}`;
+                response = await send();
+                data = await parseApiResponse(response);
+            }
+        }
 
         if (!response.ok) {
             if (response.status === 401) {
@@ -1240,9 +1277,87 @@
         });
         $('#report-refresh')?.addEventListener('click', () => loadReport(reportState.key));
         $('#report-export')?.addEventListener('click', exportReportCsv);
+        initReportFilters();
 
         const first = $('.report-item');
         if (first) loadReport(first.dataset.report);
+    }
+
+    function initReportFilters() {
+        const month = $('#report-month');
+        const quarter = $('#report-quarter');
+        const year = $('#report-year');
+        if (!month || !quarter || !year) return;
+
+        const apply = () => {
+            const from = $('#report-from');
+            const to = $('#report-to');
+            const now = new Date();
+            let selectedYear = Number(year.value);
+
+            if (!selectedYear && (month.value || quarter.value)) {
+                selectedYear = now.getFullYear();
+                const currentOption = Array.from(year.options).find((option) => option.value === String(selectedYear));
+                if (currentOption) year.value = String(selectedYear);
+            }
+            if (!selectedYear) selectedYear = now.getFullYear();
+
+            if (month.value) {
+                const m = Number(month.value);
+                const lastDay = new Date(selectedYear, m, 0).getDate();
+                from.value = `${selectedYear}-${String(m).padStart(2, '0')}-01`;
+                to.value = `${selectedYear}-${String(m).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+            } else if (quarter.value) {
+                const startMonth = (Number(quarter.value) - 1) * 3 + 1;
+                const endMonth = startMonth + 2;
+                const lastDay = new Date(selectedYear, endMonth, 0).getDate();
+                from.value = `${selectedYear}-${String(startMonth).padStart(2, '0')}-01`;
+                to.value = `${selectedYear}-${String(endMonth).padStart(2, '0')}-${String(lastDay).padStart(2, '0')}`;
+            } else if (year.value) {
+                from.value = `${selectedYear}-01-01`;
+                to.value = `${selectedYear}-12-31`;
+            } else {
+                from.value = '';
+                to.value = '';
+            }
+
+            loadReport(reportState.key);
+        };
+
+        month.addEventListener('change', () => {
+            if (month.value) quarter.value = '';
+            apply();
+        });
+        quarter.addEventListener('change', () => {
+            if (quarter.value) month.value = '';
+            apply();
+        });
+        year.addEventListener('change', apply);
+
+        $('#report-quick-clear')?.addEventListener('click', () => {
+            month.value = '';
+            quarter.value = '';
+            year.value = '';
+            $('#report-from').value = '';
+            $('#report-to').value = '';
+            loadReport(reportState.key);
+        });
+
+        ['#report-from', '#report-to'].forEach((selector) => {
+            $(selector)?.addEventListener('change', () => {
+                month.value = '';
+                quarter.value = '';
+                year.value = '';
+            });
+        });
+
+        api('/reports/filters').then((data) => {
+            const years = (data?.years || []).map(Number).filter((value) => Number.isFinite(value));
+            if (!years.length) return;
+            year.insertAdjacentHTML('beforeend', years.map((value) => `<option value="${value}">${value}</option>`).join(''));
+        }).catch(() => {
+            // Không chặn trang báo cáo nếu danh sách năm tải thất bại.
+        });
     }
 
     async function loadReport(key) {
@@ -1279,7 +1394,7 @@
         if (value === null || value === undefined || value === '') return '<span class="cell-muted">—</span>';
         if (isMoneyColumn(column)) return `<span class="cell-money">${formatMoney(value)}</span>`;
         if (isPercentColumn(column)) return `<span class="cell-num">${formatNumber(value, 1)}%</span>`;
-        if (column.type === 'number') return `<span class="cell-num">${formatNumber(value, 2)}</span>`;
+        if (column.type === 'number' || column.type === 'decimal') return `<span class="cell-num">${formatNumber(value, 2)}</span>`;
         if (column.type === 'date') return formatDate(value);
         return `<span class="cell-ellipsis" title="${esc(value)}">${esc(value)}</span>`;
     }
@@ -1298,7 +1413,7 @@
         if (desc) desc.textContent = data.desc;
         if (head) {
             head.innerHTML = data.columns.map((column) => {
-                const numeric = isMoneyColumn(column) || isPercentColumn(column) || column.type === 'number';
+                const numeric = isMoneyColumn(column) || isPercentColumn(column) || ['number', 'decimal'].includes(column.type);
                 return `<th class="${numeric ? 'num' : ''}">${esc(column.label)}</th>`;
             }).join('');
         }
