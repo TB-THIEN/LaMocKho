@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/app.css') }}?v={{ filemtime(public_path('assets/app.css')) }}">
 </head>
 <body class="auth-body">
 <div class="auth-shell">
@@ -44,6 +44,6 @@
         <div class="auth-panel-foot">Hệ thống quản trị nội bộ · Dữ liệu được bảo vệ bằng token</div>
     </section>
 </div>
-<script src="{{ asset('assets/app.js') }}" defer></script>
+<script src="{{ asset('assets/app.js') }}?v={{ filemtime(public_path('assets/app.js')) }}" defer></script>
 </body>
 </html>

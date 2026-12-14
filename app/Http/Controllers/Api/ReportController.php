@@ -20,6 +20,27 @@ class ReportController extends Controller
         return response()->json(['reports' => $reports]);
     }
 
+    public function filters(): JsonResponse
+    {
+        $rows = DB::select(<<<'SQL'
+            SELECT DISTINCT nam FROM (
+                SELECT YEAR(ngay_ghi_nhan) AS nam FROM chi_phi WHERE deleted = 0 AND ngay_ghi_nhan IS NOT NULL
+                UNION SELECT YEAR(ngay_gd) FROM giao_dich_kho WHERE deleted = 0 AND ngay_gd IS NOT NULL
+                UNION SELECT YEAR(ngay_bat_dau) FROM lenh WHERE deleted = 0 AND ngay_bat_dau IS NOT NULL
+                UNION SELECT YEAR(ngay_ban_giao) FROM ban_giao WHERE deleted = 0 AND ngay_ban_giao IS NOT NULL
+                UNION SELECT YEAR(ngay_du_lieu) FROM kpi_snapshot WHERE deleted = 0 AND ngay_du_lieu IS NOT NULL
+                UNION SELECT YEAR(ngay_dat) FROM don_hang WHERE deleted = 0 AND ngay_dat IS NOT NULL
+                UNION SELECT YEAR(ngay_hen_giao) FROM don_hang WHERE deleted = 0 AND ngay_hen_giao IS NOT NULL
+            ) AS x
+            WHERE nam IS NOT NULL
+            ORDER BY nam DESC
+        SQL);
+
+        return response()->json([
+            'years' => array_map(fn ($row) => (int) $row->nam, $rows),
+        ]);
+    }
+
     public function show(Request $request, string $key): JsonResponse
     {
         $config = Lamoc::config("reports.$key");
@@ -34,6 +55,8 @@ class ReportController extends Controller
             'ton-kho' => $this->stockBySpec(),
             'tien-do-lenh' => $this->workOrderProgress(),
             'ban-giao-thang' => $this->deliveryByMonth($from, $to),
+            'hieu-qua-kpi' => $this->kpiEffectiveness(),
+            'rui-ro-giao-hang' => $this->deliveryRisk(),
             default => [[], []],
         };
 
@@ -183,6 +206,97 @@ class ReportController extends Controller
                 $row['tien_do'] = (float) $row['phan_bo'] > 0
                     ? min(100, round((float) $row['da_nhan'] / (float) $row['phan_bo'] * 100, 1))
                     : 0;
+
+                return $row;
+            })->all();
+
+        return [$columns, $rows];
+    }
+
+    protected function kpiEffectiveness(): array
+    {
+        $columns = [
+            ['name' => 'ky', 'label' => 'Kỳ', 'type' => 'text'],
+            ['name' => 'chi_so', 'label' => 'Chỉ số', 'type' => 'text'],
+            ['name' => 'doi_tuong', 'label' => 'Đối tượng', 'type' => 'text'],
+            ['name' => 'ket_qua', 'label' => 'Giá trị', 'type' => 'decimal'],
+            ['name' => 'don_vi', 'label' => 'Đơn vị', 'type' => 'text'],
+            ['name' => 'trang_thai', 'label' => 'Nguồn dữ liệu', 'type' => 'text'],
+            ['name' => 'ngay_du_lieu', 'label' => 'Ngày dữ liệu', 'type' => 'date'],
+        ];
+
+        $scopes = Lamoc::config('option_sets.kpi_scope', []);
+        $states = Lamoc::config('option_sets.kpi_data_state', []);
+
+        $latest = DB::table('kpi_snapshot')
+            ->where('deleted', 0)
+            ->groupBy('kpi_definition_id', 'ky', 'doi_tuong')
+            ->selectRaw('MAX(id) as id');
+
+        $rows = DB::table('kpi_snapshot as s')
+            ->joinSub($latest, 'x', fn ($join) => $join->on('x.id', '=', 's.id'))
+            ->join('kpi_definition as d', function ($join) {
+                $join->on('d.id', '=', 's.kpi_definition_id')->where('d.deleted', 0);
+            })
+            ->orderByDesc('s.ngay_du_lieu')
+            ->orderByDesc('s.id')
+            ->limit(500)
+            ->get([
+                's.ky', 's.doi_tuong', 's.doi_tuong_ten', 's.gia_tri as ket_qua',
+                's.trang_thai_du_lieu', 's.ngay_du_lieu', 'd.ten as chi_so', 'd.don_vi',
+            ])
+            ->map(function ($row) use ($scopes, $states) {
+                $row = (array) $row;
+                $scope = $scopes[$row['doi_tuong']] ?? $row['doi_tuong'];
+                $row['doi_tuong'] = $row['doi_tuong_ten'] ? $scope.' · '.$row['doi_tuong_ten'] : $scope;
+                $row['trang_thai'] = $states[$row['trang_thai_du_lieu']] ?? $row['trang_thai_du_lieu'];
+
+                return $row;
+            })->all();
+
+        return [$columns, $rows];
+    }
+
+    protected function deliveryRisk(): array
+    {
+        $columns = [
+            ['name' => 'ma', 'label' => 'Đơn hàng', 'type' => 'text'],
+            ['name' => 'khach_hang', 'label' => 'Khách hàng', 'type' => 'text'],
+            ['name' => 'ngay_hen_giao', 'label' => 'Hẹn giao', 'type' => 'date'],
+            ['name' => 'so_ngay_con', 'label' => 'Còn lại (ngày)', 'type' => 'number'],
+            ['name' => 'tong_tien', 'label' => 'Giá trị đơn', 'type' => 'money'],
+            ['name' => 'phu_trach', 'label' => 'Phụ trách', 'type' => 'text'],
+            ['name' => 'trang_thai', 'label' => 'Trạng thái', 'type' => 'text'],
+        ];
+
+        $statuses = Lamoc::config('option_sets.order', []);
+        $today = now()->startOfDay();
+        $horizon = $today->copy()->addDays(7);
+
+        $rows = DB::table('don_hang as o')
+            ->leftJoin('khach_hang as c', function ($join) {
+                $join->on('c.id', '=', 'o.khach_hang_id')->where('c.deleted', 0);
+            })
+            ->leftJoin('tai_khoan as u', function ($join) {
+                $join->on('u.id', '=', 'o.nguoi_phu_trach_id')->where('u.deleted', 0);
+            })
+            ->where('o.deleted', 0)
+            ->whereNotIn('o.trang_thai', ['DA_GIAO', 'HUY'])
+            ->whereNotNull('o.ngay_hen_giao')
+            ->whereDate('o.ngay_hen_giao', '<=', $horizon->toDateString())
+            ->orderBy('o.ngay_hen_giao')
+            ->limit(500)
+            ->get([
+                'o.ma', 'o.ngay_hen_giao', 'o.tong_tien', 'o.trang_thai',
+                'c.ten as khach_hang', 'u.ho_ten as phu_trach',
+            ])
+            ->map(function ($row) use ($statuses, $today) {
+                $row = (array) $row;
+                $row['so_ngay_con'] = $today->diffInDays(
+                    \Illuminate\Support\Carbon::parse($row['ngay_hen_giao'])->startOfDay(),
+                    false
+                );
+                $row['trang_thai'] = $statuses[$row['trang_thai']] ?? $row['trang_thai'];
 
                 return $row;
             })->all();

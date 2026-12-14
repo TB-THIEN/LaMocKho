@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Auth\ChangePasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\Auth\SessionTokenController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -22,7 +24,16 @@ Route::middleware('guest')->group(function () {
     Route::post('/dat-lai-mat-khau', [PasswordResetController::class, 'reset'])->name('password.update');
 });
 
-Route::middleware(['auth', 'web.api-token'])->group(function () {
+Route::middleware('auth')->group(function () {
+    Route::get('/doi-mat-khau', [ChangePasswordController::class, 'show'])->name('password.change');
+    Route::post('/doi-mat-khau', [ChangePasswordController::class, 'update'])->name('password.change.update');
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+});
+
+Route::middleware(['auth', 'password.changed', 'web.api-token'])->group(function () {
+    // Cấp lại token API cho phiên web đang hoạt động (dùng khi token cũ hết hạn).
+    Route::post('/phien/api-token', SessionTokenController::class)->name('session.token');
+
     Route::get('/dashboard', [PageController::class, 'dashboard'])->name('dashboard');
     Route::get('/bao-cao', [PageController::class, 'reports'])->name('reports');
     Route::get('/ky-thuat', [PageController::class, 'pdm'])->name('pdm');
@@ -37,7 +48,10 @@ Route::middleware(['auth', 'web.api-token'])->group(function () {
     Route::get('/bao-hanh', [PageController::class, 'warranty'])->name('warranty');
     Route::get('/danh-gia', [PageController::class, 'evaluation'])->name('evaluation');
     Route::get('/phan-tich', [PageController::class, 'analytics'])->name('analytics');
+    Route::get('/kinh-doanh-noi-bo', [PageController::class, 'internal'])->name('internal');
+    Route::get('/loi-nhuan-quy', [PageController::class, 'quarterly'])->name('quarterly');
+    Route::get('/tiep-nhan', [PageController::class, 'intake'])->name('intake');
+    Route::get('/dieu-do', [PageController::class, 'aps'])->name('aps');
     Route::get('/quan-tri', [PageController::class, 'admin'])->name('admin');
     Route::get('/modules/{module}/{resource?}', [PageController::class, 'module'])->name('module');
-    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 });

@@ -132,6 +132,34 @@ class PageController extends Controller
         return view('app.analytics');
     }
 
+    public function internal(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'noi-bo'), 403, 'Bạn không có quyền truy cập mô hình kinh doanh nội bộ.');
+
+        return view('app.internal');
+    }
+
+    public function quarterly(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'loi-nhuan-quy'), 403, 'Bạn không có quyền truy cập lợi nhuận quý.');
+
+        return view('app.quarterly');
+    }
+
+    public function intake(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'tiep-nhan'), 403, 'Bạn không có quyền truy cập chính sách tiếp nhận đơn hàng.');
+
+        return view('app.intake');
+    }
+
+    public function aps(Request $request): View
+    {
+        abort_unless(Lamoc::canModule($request->user(), 'dieu-do'), 403, 'Bạn không có quyền truy cập điều độ sản xuất APS/MES.');
+
+        return view('app.aps');
+    }
+
     public function admin(Request $request): View
     {
         abort_unless(Lamoc::canModule($request->user(), 'quan-tri'), 403, 'Bạn không có quyền truy cập quản trị hệ thống.');

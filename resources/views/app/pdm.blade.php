@@ -7,7 +7,7 @@
     <div id="pdm-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F02</span><span>Hồ sơ kỹ thuật</span></div>
+                <div class="page-kicker"><span>Hồ sơ kỹ thuật</span></div>
                 <h1>Không gian kỹ thuật</h1>
                 <p>Quản lý phiên bản, cấu tạo, BOM và định mức công theo vòng đời Nháp → Chờ duyệt → Đã duyệt.</p>
             </div>

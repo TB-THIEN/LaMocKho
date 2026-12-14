@@ -124,6 +124,7 @@ class PasswordResetController extends Controller
         DB::transaction(function () use ($data, $record, $user) {
             DB::table('tai_khoan')->where('id', $user->id)->update([
                 'mat_khau' => Hash::make($data['mat_khau']),
+                'phai_doi_mat_khau' => false,
                 'updated_date' => now(),
                 'updated_user' => $user->id,
             ]);

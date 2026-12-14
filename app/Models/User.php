@@ -21,6 +21,7 @@ class User extends Authenticatable
         'vai_tro_chinh',
         'trang_thai',
         'lan_dang_nhap_cuoi',
+        'phai_doi_mat_khau',
     ];
 
     protected $hidden = [
@@ -33,6 +34,7 @@ class User extends Authenticatable
         return [
             'lan_dang_nhap_cuoi' => 'datetime',
             'deleted' => 'boolean',
+            'phai_doi_mat_khau' => 'boolean',
         ];
     }
 

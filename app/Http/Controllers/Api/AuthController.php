@@ -43,6 +43,13 @@ class AuthController extends Controller
         }
 
         RateLimiter::clear($key);
+
+        if ($user->phai_doi_mat_khau) {
+            return response()->json([
+                'message' => 'Tài khoản cần đổi mật khẩu trên giao diện web trước khi sử dụng API.',
+            ], 403);
+        }
+
         $issued = $tokens->issue($user, $data['ten_thiet_bi'] ?? 'API client', 24 * 30);
 
         DB::table('tai_khoan')->where('id', $user->id)->update([
@@ -90,6 +97,7 @@ class AuthController extends Controller
             'vai_tro_chinh' => $user->vai_tro_chinh,
             'vai_tro_ten' => Lamoc::config('roles.'.$user->vai_tro_chinh, $user->vai_tro_chinh),
             'trang_thai' => $user->trang_thai,
+            'phai_doi_mat_khau' => (bool) $user->phai_doi_mat_khau,
         ];
     }
 }

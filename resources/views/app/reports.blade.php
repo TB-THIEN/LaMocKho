@@ -49,6 +49,35 @@
                     </div>
                 </header>
 
+                <div class="report-quickbar">
+                    <span class="quickbar-label">Lọc nhanh</span>
+                    <label class="mini-field">
+                        <span>Tháng</span>
+                        <select id="report-month">
+                            <option value="">Tất cả</option>
+                            @for($month = 1; $month <= 12; $month++)
+                                <option value="{{ $month }}">Tháng {{ $month }}</option>
+                            @endfor
+                        </select>
+                    </label>
+                    <label class="mini-field">
+                        <span>Quý</span>
+                        <select id="report-quarter">
+                            <option value="">Tất cả</option>
+                            @for($quarter = 1; $quarter <= 4; $quarter++)
+                                <option value="{{ $quarter }}">Quý {{ $quarter }}</option>
+                            @endfor
+                        </select>
+                    </label>
+                    <label class="mini-field">
+                        <span>Năm</span>
+                        <select id="report-year">
+                            <option value="">Tất cả</option>
+                        </select>
+                    </label>
+                    <button class="btn btn-ghost btn-sm" type="button" id="report-quick-clear">Xoá lọc nhanh</button>
+                </div>
+
                 <div class="report-body">
                     <div class="table-wrap" id="report-table-wrap">
                         <table class="data-table" id="report-table">

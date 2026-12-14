@@ -28,6 +28,12 @@ class AuthenticateApiToken
             ], 401);
         }
 
+        if ((bool) $resolved['user']->phai_doi_mat_khau) {
+            return response()->json([
+                'message' => 'Tài khoản cần đổi mật khẩu trước khi sử dụng API. Vui lòng đăng nhập giao diện web.',
+            ], 403);
+        }
+
         $request->attributes->set('api_user', $resolved['user']);
         $request->attributes->set('api_token_id', $resolved['token_id']);
         auth()->setUser($resolved['user']);

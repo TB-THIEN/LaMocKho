@@ -35,12 +35,5 @@
         </button>
     </form>
 
-    @if(app()->environment('local'))
-        <div class="auth-hint">
-            <strong>Môi trường local</strong>
-            <span>Mail đang ghi vào log. Mở <code>storage/logs/laravel.log</code> để lấy liên kết đặt lại mật khẩu.</span>
-        </div>
-    @endif
-
     <p class="auth-switch"><a href="{{ route('login') }}" class="text-link">← Quay lại đăng nhập</a></p>
 @endsection

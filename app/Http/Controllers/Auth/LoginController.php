@@ -67,6 +67,10 @@ class LoginController extends Controller
 
         Lamoc::log($user, 'DANG_NHAP', 'tai_khoan', $user->id);
 
+        if ($user->phai_doi_mat_khau) {
+            return redirect()->route('password.change');
+        }
+
         return redirect()->intended(route('dashboard'));
     }
 
