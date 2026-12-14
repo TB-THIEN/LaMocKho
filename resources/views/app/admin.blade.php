@@ -7,12 +7,12 @@
     <div id="admin-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F10</span><span>Quản trị hệ thống</span></div>
+                <div class="page-kicker"><span>Quản trị hệ thống</span></div>
                 <h1>Trung tâm quản trị</h1>
                 <p>Tài khoản, vai trò, ma trận quyền, token API, nhật ký thao tác và tham số vận hành toàn hệ thống.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'quan-tri', 'resource' => 'tai-khoan']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'quan-tri', 'resource' => 'tai-khoan']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -31,5 +31,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

@@ -7,7 +7,7 @@
     <div id="reports-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F09</span><span>Tổng quan</span></div>
+                <div class="page-kicker"><span>Tổng quan</span></div>
                 <h1>Báo cáo &amp; phân tích</h1>
                 <p>Đối chiếu chi phí, năng suất, tồn kho và giá trị bàn giao theo lệnh sản xuất.</p>
             </div>
@@ -36,47 +36,48 @@
                         <h2 id="report-title">Đang tải…</h2>
                         <p id="report-desc"></p>
                     </div>
-                    <div class="report-controls">
-                        <label class="mini-field">
-                            <span>Từ ngày</span>
-                            <input type="date" id="report-from">
-                        </label>
-                        <label class="mini-field">
-                            <span>Đến ngày</span>
-                            <input type="date" id="report-to">
-                        </label>
-                        <button class="btn btn-primary btn-sm" type="button" id="report-refresh">Xem</button>
+                    <div class="report-head-tools">
+                        <div class="report-controls">
+                            <label class="mini-field">
+                                <span>Từ ngày</span>
+                                <input type="date" id="report-from">
+                            </label>
+                            <label class="mini-field">
+                                <span>Đến ngày</span>
+                                <input type="date" id="report-to">
+                            </label>
+                            <button class="btn btn-primary btn-sm" type="button" id="report-refresh">Xem</button>
+                        </div>
+                        <div class="report-quickbar">
+                            <span class="quickbar-label">Lọc nhanh</span>
+                            <label class="mini-field">
+                                <span>Tháng</span>
+                                <select id="report-month">
+                                    <option value="">Tất cả</option>
+                                    @for($month = 1; $month <= 12; $month++)
+                                        <option value="{{ $month }}">Tháng {{ $month }}</option>
+                                    @endfor
+                                </select>
+                            </label>
+                            <label class="mini-field">
+                                <span>Quý</span>
+                                <select id="report-quarter">
+                                    <option value="">Tất cả</option>
+                                    @for($quarter = 1; $quarter <= 4; $quarter++)
+                                        <option value="{{ $quarter }}">Quý {{ $quarter }}</option>
+                                    @endfor
+                                </select>
+                            </label>
+                            <label class="mini-field">
+                                <span>Năm</span>
+                                <select id="report-year">
+                                    <option value="">Tất cả</option>
+                                </select>
+                            </label>
+                        </div>
+                        <button class="btn btn-sm btn-refresh" type="button" id="report-reload">@include('partials.icon', ['name' => 'refresh']) Làm mới</button>
                     </div>
                 </header>
-
-                <div class="report-quickbar">
-                    <span class="quickbar-label">Lọc nhanh</span>
-                    <label class="mini-field">
-                        <span>Tháng</span>
-                        <select id="report-month">
-                            <option value="">Tất cả</option>
-                            @for($month = 1; $month <= 12; $month++)
-                                <option value="{{ $month }}">Tháng {{ $month }}</option>
-                            @endfor
-                        </select>
-                    </label>
-                    <label class="mini-field">
-                        <span>Quý</span>
-                        <select id="report-quarter">
-                            <option value="">Tất cả</option>
-                            @for($quarter = 1; $quarter <= 4; $quarter++)
-                                <option value="{{ $quarter }}">Quý {{ $quarter }}</option>
-                            @endfor
-                        </select>
-                    </label>
-                    <label class="mini-field">
-                        <span>Năm</span>
-                        <select id="report-year">
-                            <option value="">Tất cả</option>
-                        </select>
-                    </label>
-                    <button class="btn btn-ghost btn-sm" type="button" id="report-quick-clear">Xoá lọc nhanh</button>
-                </div>
 
                 <div class="report-body">
                     <div class="table-wrap" id="report-table-wrap">

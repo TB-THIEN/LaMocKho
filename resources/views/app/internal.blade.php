@@ -7,12 +7,12 @@
     <div id="internal-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F14</span><span>Nhóm 02 + 03</span></div>
+                <div class="page-kicker"><span>Nhóm 02 + 03</span></div>
                 <h1>Mô hình kinh doanh nội bộ &amp; cơ cấu chi phí</h1>
                 <p>Giá giao nội bộ giữa Xưởng và Văn phòng chỉ phân chia lợi ích, không làm tăng doanh thu toàn Là Mộc. Doanh thu nội bộ ghi nhận một lần theo lượng nghiệm thu; tỷ trọng chi phí là tham chiếu, không phải ngưỡng cứng.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'noi-bo', 'resource' => 'noi-bo-gia']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'noi-bo', 'resource' => 'noi-bo-gia']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -32,5 +32,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

@@ -96,8 +96,7 @@
 
         if (!response.ok) {
             if (response.status === 401) {
-                toast('Phiên làm việc đã hết hạn. Đang tải lại trang…', 'error');
-                window.setTimeout(() => window.location.reload(), 1400);
+                toast('Phiên làm việc đã hết hạn. Vui lòng tải lại trang để đăng nhập lại.', 'error');
             }
             throw new ApiError(extractError(data, response.status), response.status, data);
         }
@@ -300,8 +299,18 @@
             clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
             alert: '<path d="M12 3 2 21h20L12 3Z"/><path d="M12 9v5M12 18h.01"/>',
             download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/>',
+            refresh: '<path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/>',
+            layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+            clipboard: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h4"/>',
+            receipt: '<path d="M5 3v18l3-2 4 2 4-2 3 2V3l-3 2-4-2-4 2-3-2Z"/><path d="M9 9h6M9 13h6"/>',
+            tag: '<path d="M20 12 12 20 3 11V3h8l9 9Z"/><circle cx="7.5" cy="7.5" r="1.3"/>',
+            wrench: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.2 2.2-2.8-2.8 2-2.4Z"/>',
         };
         return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || '<circle cx="12" cy="12" r="9"/>'}</svg>`;
+    }
+
+    function refreshBtn(module) {
+        return `<button class="btn btn-sm btn-refresh" type="button" data-${module}="refresh">${icon('refresh')} Làm mới</button>`;
     }
 
     function emptyRow(colspan, text = 'Không có dữ liệu phù hợp.') {
@@ -544,6 +553,10 @@
         });
         $('#pdm-status')?.addEventListener('change', (event) => {
             pdmState.status = event.target.value;
+            loadPdmVersions();
+        });
+        $('#pdm-refresh')?.addEventListener('click', () => {
+            loadPdmStats();
             loadPdmVersions();
         });
         $('#pdm-version-list')?.addEventListener('click', (event) => {
@@ -1144,6 +1157,7 @@
         panel.innerHTML = `<div class="data-toolbar">
                 <div class="toolbar-search"><span class="search-icon">${icon('eye')}</span><input type="search" id="wh-summary-q" value="${esc(whState.summaryQ)}" placeholder="Tìm mã, tên vật tư, quy cách…"></div>
                 <label class="check-inline"><input type="checkbox" id="wh-low" ${whState.low ? 'checked' : ''}> Chỉ dòng dưới định mức</label>
+                <button class="btn btn-sm btn-refresh" type="button" id="wh-summary-refresh">${icon('refresh')} Làm mới</button>
             </div><div id="wh-body"><div class="ws-loading">Đang tải tồn kho…</div></div>`;
 
         const input = $('#wh-summary-q');
@@ -1159,6 +1173,7 @@
             whState.low = event.target.checked;
             refreshWhSummary();
         });
+        $('#wh-summary-refresh').addEventListener('click', () => refreshWhSummary());
 
         try {
             const data = await api(`/kho/summary?q=${encodeURIComponent(whState.summaryQ)}&low_stock=${whState.low ? 1 : 0}`);
@@ -1210,6 +1225,7 @@
                     <option value="HET_KHA_DUNG" ${whState.lotsStatus === 'HET_KHA_DUNG' ? 'selected' : ''}>Hết khả dụng</option>
                 </select>
                 <label class="check-inline"><input type="checkbox" id="wh-lots-avail" ${whState.lotsAvailable ? 'checked' : ''}> Còn tồn</label>
+                <button class="btn btn-sm btn-refresh" type="button" id="wh-lots-refresh">${icon('refresh')} Làm mới</button>
             </div><div id="wh-body"><div class="ws-loading">Đang tải lô…</div></div>`;
 
         const input = $('#wh-lots-q');
@@ -1229,6 +1245,7 @@
             whState.lotsAvailable = event.target.checked;
             refreshWhLots();
         });
+        $('#wh-lots-refresh').addEventListener('click', () => refreshWhLots());
 
         await refreshWhLots();
     }
@@ -1452,7 +1469,7 @@
                     <option value="">Loại giao dịch · Tất cả</option>
                     ${Object.entries(LABELS.movement).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}
                 </select>
-                <button class="btn btn-sm btn-ghost" type="button" id="wh-tx-refresh">Làm mới</button>
+                <button class="btn btn-sm btn-refresh" type="button" id="wh-tx-refresh">${icon('refresh')} Làm mới</button>
             </div><div id="wh-body"><div class="ws-loading">Đang tải giao dịch…</div></div>`;
         const load = async () => {
             const type = $('#wh-tx-type').value;
@@ -1956,7 +1973,7 @@
                 <td>${badge(row.trang_thai, 'purchase')}</td>
                 <td class="cell-actions"><button class="btn-link" type="button" data-mrp="request-detail" data-id="${row.id}">Xem & xử lý</button></td>
             </tr>`);
-            panel.innerHTML = `<div class="ws-section-head"><h3>Yêu cầu mua</h3><button class="btn btn-sm btn-ghost" type="button" data-mrp="refresh">Làm mới</button></div>
+            panel.innerHTML = `<div class="ws-section-head"><h3>Yêu cầu mua</h3>${refreshBtn('mrp')}</div>
                 ${table([{ label: 'Yêu cầu' }, { label: 'Người yêu cầu' }, { label: 'Số dòng', num: true }, { label: 'Tổng SL', num: true }, { label: 'Ngày cần' }, { label: 'Ưu tiên' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có yêu cầu mua nào.' })}`;
         } catch (error) {
             panel.innerHTML = `<div class="ws-empty"><h3>Không tải được yêu cầu mua</h3><p>${esc(error.message)}</p></div>`;
@@ -2068,7 +2085,7 @@
                 <td>${badge(row.trang_thai, 'purchase')}</td>
                 <td class="cell-actions"><button class="btn-link" type="button" data-mrp="order-detail" data-id="${row.id}">Xem & nhận</button></td>
             </tr>`);
-            panel.innerHTML = `<div class="ws-section-head"><h3>Đơn mua</h3><button class="btn btn-sm btn-ghost" type="button" data-mrp="refresh">Làm mới</button></div>
+            panel.innerHTML = `<div class="ws-section-head"><h3>Đơn mua</h3>${refreshBtn('mrp')}</div>
                 ${table([{ label: 'Đơn mua' }, { label: 'Nhà cung cấp' }, { label: 'Số dòng', num: true }, { label: 'Tổng tiền', num: true }, { label: 'Hẹn giao' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có đơn mua nào.' })}`;
         } catch (error) {
             panel.innerHTML = `<div class="ws-empty"><h3>Không tải được đơn mua</h3><p>${esc(error.message)}</p></div>`;
@@ -2258,9 +2275,9 @@
         return `<div class="ws-toolbar">
             <div class="ws-toolbar-group">${extra}</div>
             <div class="ws-toolbar-actions">
+                ${refreshBtn('plan')}
                 <button class="btn btn-sm btn-outline" type="button" data-plan="bulk-capacity">${icon('clock')} Tạo quỹ giờ</button>
                 <button class="btn btn-sm btn-outline" type="button" data-plan="plan-lenh">${icon('arrows')} Xếp lịch cho lệnh</button>
-                <button class="btn btn-sm btn-ghost" type="button" data-plan="refresh">Làm mới</button>
             </div>
         </div>`;
     }
@@ -2443,7 +2460,7 @@
                 <label class="inline-field">Nhóm <select id="plan-sched-group"><option value="">Tất cả</option>${Object.entries(optionRows('group')).map(([v, l]) => `<option value="${v}" ${v === planState.sched.group ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
                 <button class="btn btn-sm btn-primary" type="button" data-plan="apply-sched-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">Tổng ${formatNumber(total, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-plan="add-schedule">${icon('plus')} Xếp lịch</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('plan')}<span class="ws-note">Tổng ${formatNumber(total, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-plan="add-schedule">${icon('plus')} Xếp lịch</button></div>
         </div>
         ${table([{ label: 'Ngày' }, { label: 'Lệnh' }, { label: 'Nhóm' }, { label: 'Nhân viên' }, { label: 'Giờ', num: true }, { label: 'Trạng thái' }, { label: 'Ghi chú' }, { label: '' }], rows, { empty: 'Chưa có dòng lịch trong khoảng ngày này.' })}`;
     }
@@ -2529,7 +2546,7 @@
                 <input class="ws-search" id="plan-log-q" type="search" placeholder="Tìm lệnh, thợ, công đoạn…" value="${esc(planState.log.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-plan="apply-log-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">Tổng ${formatNumber(planState.logTotal, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-plan="add-worklog">${icon('plus')} Ghi công</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('plan')}<span class="ws-note">Tổng ${formatNumber(planState.logTotal, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-plan="add-worklog">${icon('plus')} Ghi công</button></div>
         </div>
         ${table([{ label: 'Ngày' }, { label: 'Lệnh' }, { label: 'Nhân viên' }, { label: 'Nhóm' }, { label: 'Loại công' }, { label: 'Công đoạn' }, { label: 'Giờ', num: true }, { label: 'Ghi chú' }, { label: '' }], rows, { empty: 'Chưa có nhật ký công trong khoảng ngày này.' })}`;
     }
@@ -2682,7 +2699,7 @@
                 <input class="ws-search" id="hr-search" type="search" placeholder="Tìm mã, tên, chức vụ…" value="${esc(hrState.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-hr="apply-emp-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">${active} thợ hoạt động · ${formatNumber(hours, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-hr="add-employee">${icon('plus')} Thêm nhân viên</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('hr')}<span class="ws-note">${active} thợ hoạt động · ${formatNumber(hours, 1)} giờ</span><button class="btn btn-sm btn-outline" type="button" data-hr="add-employee">${icon('plus')} Thêm nhân viên</button></div>
         </div>
         ${table([{ label: 'Mã' }, { label: 'Họ tên' }, { label: 'Nhóm' }, { label: 'Điện thoại' }, { label: 'Đơn giá giờ', num: true }, { label: 'Giờ chuẩn', num: true }, { label: 'Giờ tháng', num: true }, { label: 'Ngày công', num: true }, { label: 'Kỹ năng', num: true }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có nhân viên phù hợp.' })}`;
     }
@@ -2824,7 +2841,7 @@
                 ${hrGroupFilter('hr-att-group', hrState.group)}
                 <button class="btn btn-sm btn-primary" type="button" data-hr="apply-att-filter">Xem</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">P: vắng có phép · V: vắng không phép</span><button class="btn btn-sm btn-outline" type="button" data-hr="generate-attendance">${icon('clock')} Sinh từ lịch làm</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('hr')}<span class="ws-note">P: vắng có phép · V: vắng không phép</span><button class="btn btn-sm btn-outline" type="button" data-hr="generate-attendance">${icon('clock')} Sinh từ lịch làm</button></div>
         </div>
         <div class="ws-table-wrap att-wrap"><table class="ws-table att-table"><thead>${head}</thead><tbody>${rows || emptyRow(days.length + 3)}</tbody></table></div>`;
     }
@@ -2874,7 +2891,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-hr="load-day">Tải ngày</button>
                 <button class="btn btn-sm btn-outline" type="button" data-hr="fill-present">Điền đủ mặt</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-primary" type="button" data-hr="save-day">${icon('check')} Lưu chấm công</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('hr')}<button class="btn btn-sm btn-primary" type="button" data-hr="save-day">${icon('check')} Lưu chấm công</button></div>
         </div>
         ${table([{ label: 'Thợ' }, { label: 'Quỹ giờ', num: true }, { label: 'Trạng thái' }, { label: 'Giờ thực tế', num: true }, { label: 'Ghi chú' }], rows, { empty: 'Chưa có thợ đang hoạt động.' })}`;
     }
@@ -2941,7 +2958,7 @@
                 ${hrGroupFilter('hr-pay-group', hrState.group)}
                 <button class="btn btn-sm btn-primary" type="button" data-hr="apply-pay-filter">Tính lương</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">Tổng quỹ lương <b>${formatMoney(payroll.tong_luong)}</b></span><button class="btn btn-sm btn-outline" type="button" data-hr="print-payroll">${icon('download')} In bảng lương</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('hr')}<span class="ws-note">Tổng quỹ lương <b>${formatMoney(payroll.tong_luong)}</b></span><button class="btn btn-sm btn-outline" type="button" data-hr="print-payroll">${icon('download')} In bảng lương</button></div>
         </div>
         ${table([{ label: 'Mã' }, { label: 'Họ tên' }, { label: 'Nhóm' }, { label: 'Ngày công', num: true }, { label: 'Ngày vắng', num: true }, { label: 'Giờ thực tế', num: true }, { label: 'Đơn giá giờ', num: true }, { label: 'Thành tiền', num: true }], rows, { empty: 'Chưa có dữ liệu lương.' })}`;
     }
@@ -3065,7 +3082,7 @@
                 <input class="ws-search" id="ord-req-q" type="search" placeholder="Tìm mã, khách hàng…" value="${esc(ordState.reqFilter.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-ord="apply-req-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-ord="add-request">${icon('plus')} Tạo yêu cầu</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('ord')}<button class="btn btn-sm btn-outline" type="button" data-ord="add-request">${icon('plus')} Tạo yêu cầu</button></div>
         </div>
         <div class="ws-stat-strip">
             ${statTile('Yêu cầu mở', String(open), 'Cần hoàn thiện thông tin')}
@@ -3303,7 +3320,7 @@
                 <input class="ws-search" id="ord-ord-q" type="search" placeholder="Tìm mã đơn, khách hàng…" value="${esc(ordState.ordFilter.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-ord="apply-ord-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">${late ? late + ' đơn trễ hẹn' : 'Không có đơn trễ'}</span></div>
+            <div class="ws-toolbar-actions">${refreshBtn('ord')}<span class="ws-note">${late ? late + ' đơn trễ hẹn' : 'Không có đơn trễ'}</span></div>
         </div>
         <div class="ws-stat-strip">
             ${statTile('Đơn hàng', String(ordState.orders.length))}
@@ -3463,7 +3480,7 @@
                 <input class="ws-search" id="ord-work-q" type="search" placeholder="Tìm mã lệnh, mục đích…" value="${esc(ordState.workFilter.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-ord="apply-work-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">${open} lệnh mở · ${formatNumber(hours, 1)} giờ định mức</span></div>
+            <div class="ws-toolbar-actions">${refreshBtn('ord')}<span class="ws-note">${open} lệnh mở · ${formatNumber(hours, 1)} giờ định mức</span></div>
         </div>
         ${table([{ label: 'Mã' }, { label: 'Mục đích' }, { label: 'Bắt đầu' }, { label: 'Cam kết' }, { label: 'Trạng thái' }, { label: 'Phân bổ', num: true }, { label: 'Đã nhận', num: true }, { label: 'Giờ ĐM / TT', num: true }, { label: 'Vật tư', num: true }, { label: '' }], rows, { empty: 'Chưa có lệnh sản xuất phù hợp.' })}`;
     }
@@ -3808,7 +3825,7 @@
                 <input class="ws-search" id="qc-ins-q" type="search" placeholder="Tìm mã phiếu, tiêu chí, lệnh…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-qc="apply-ins-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-qc="add-inspection">${icon('plus')} Tạo phiếu kiểm</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('qc')}<button class="btn btn-sm btn-outline" type="button" data-qc="add-inspection">${icon('plus')} Tạo phiếu kiểm</button></div>
         </div>
         ${qualityStatsStrip()}
         ${table([{ label: 'Phiếu' }, { label: 'Lệnh' }, { label: 'SL kiểm', num: true }, { label: 'Đạt', num: true }, { label: 'Lỗi', num: true }, { label: 'Kết quả' }, { label: 'Ngày kiểm' }, { label: 'Người kiểm' }, { label: 'Lỗi / chi phí', num: true }, { label: '' }], rows, { empty: 'Chưa có phiếu kiểm tra phù hợp.' })}`;
@@ -3960,7 +3977,7 @@
                 <input class="ws-search" id="qc-del-q" type="search" placeholder="Tìm mã phiếu, lệnh, ghi chú…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-qc="apply-del-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-qc="add-delivery">${icon('plus')} Tạo bàn giao</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('qc')}<button class="btn btn-sm btn-outline" type="button" data-qc="add-delivery">${icon('plus')} Tạo bàn giao</button></div>
         </div>
         ${qualityStatsStrip()}
         ${table([{ label: 'Phiếu' }, { label: 'Lệnh' }, { label: 'SL bàn giao', num: true }, { label: 'Đã nghiệm thu', num: true }, { label: 'Còn lại', num: true }, { label: 'Giá nội bộ', num: true }, { label: 'Giá trị', num: true }, { label: 'Ngày' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có phiếu bàn giao phù hợp.' })}`;
@@ -4098,7 +4115,7 @@
                 <input class="ws-search" id="qc-inc-q" type="search" placeholder="Tìm mã, mô tả, nguyên nhân…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-qc="apply-inc-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-qc="add-incident">${icon('plus')} Ghi phát sinh</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('qc')}<button class="btn btn-sm btn-outline" type="button" data-qc="add-incident">${icon('plus')} Ghi phát sinh</button></div>
         </div>
         ${qualityStatsStrip()}
         ${table([{ label: 'Phát sinh' }, { label: 'Loại' }, { label: 'Lệnh / khách' }, { label: 'Chi phí', num: true }, { label: 'Trách nhiệm', num: true }, { label: 'Trạng thái' }, { label: 'Ngày mở' }, { label: '' }], rows, { empty: 'Chưa có phát sinh phù hợp.' })}`;
@@ -4351,7 +4368,7 @@
                 <input class="ws-search" id="fin-cost-q" type="search" placeholder="Tìm mã, loại, chứng từ…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-fin="apply-cost-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-fin="add-cost">${icon('plus')} Ghi chi phí</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('fin')}<button class="btn btn-sm btn-outline" type="button" data-fin="add-cost">${icon('plus')} Ghi chi phí</button></div>
         </div>
         ${financeStatsStrip()}
         ${table([{ label: 'Mã' }, { label: 'Loại chi phí' }, { label: 'Đối tượng' }, { label: 'Số tiền', num: true }, { label: 'Đã phân bổ', num: true }, { label: 'Còn lại', num: true }, { label: 'Kỳ' }, { label: 'Trạng thái' }, { label: 'Ngày ghi' }, { label: '' }], rows, { empty: 'Chưa có khoản chi phí phù hợp.' })}`;
@@ -4544,7 +4561,7 @@
         const open = finState.periods.filter((p) => p.trang_thai === 'MO').length;
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><span class="ws-note">${finState.periods.length} kỳ · ${open} đang mở</span></div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-fin="refresh">Làm mới</button><button class="btn btn-sm btn-outline" type="button" data-fin="add-period">${icon('plus')} Tạo kỳ</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('fin')}<button class="btn btn-sm btn-outline" type="button" data-fin="add-period">${icon('plus')} Tạo kỳ</button></div>
         </div>
         ${financeStatsStrip()}
         ${table([{ label: 'Kỳ' }, { label: 'Loại' }, { label: 'Bắt đầu' }, { label: 'Kết thúc' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có kỳ kế toán.' })}`;
@@ -4619,7 +4636,7 @@
         </tr>`).join('');
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><span class="ws-note">${finState.kpi.length} chỉ số · ${finState.kpi.filter((k) => k.canh_bao).length} cảnh báo</span></div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-fin="refresh">Làm mới</button><button class="btn btn-sm btn-outline" type="button" data-fin="add-kpi">${icon('plus')} Thêm chỉ số</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('fin')}<button class="btn btn-sm btn-outline" type="button" data-fin="add-kpi">${icon('plus')} Thêm chỉ số</button></div>
         </div>
         ${financeStatsStrip()}
         ${table([{ label: 'Mã' }, { label: 'Tên chỉ số' }, { label: 'Phạm vi' }, { label: 'Đơn vị' }, { label: 'Giá trị', num: true }, { label: 'Hướng' }, { label: 'Ngưỡng', num: true }, { label: 'Cảnh báo' }, { label: '' }], rows, { empty: 'Chưa có chỉ số KPI.' })}`;
@@ -4816,7 +4833,7 @@
                 <input class="ws-search" id="adm-acc-q" type="search" placeholder="Tìm tên đăng nhập, họ tên, email…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-adm="apply-acc-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-adm="add-account">${icon('plus')} Thêm tài khoản</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('adm')}<button class="btn btn-sm btn-outline" type="button" data-adm="add-account">${icon('plus')} Thêm tài khoản</button></div>
         </div>
         ${adminStatsStrip()}
         ${table([{ label: 'Đăng nhập' }, { label: 'Họ tên' }, { label: 'Vai trò chính' }, { label: 'Trạng thái' }, { label: 'Token', num: true }, { label: 'Vai trò thêm', num: true }, { label: 'Đăng nhập cuối' }, { label: '' }], rows, { empty: 'Chưa có tài khoản phù hợp.' })}`;
@@ -5003,7 +5020,7 @@
 
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><span class="ws-note">${admState.roles.length} vai trò · ${(admState.permissions?.rows || []).length} quyền</span></div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-adm="refresh">Làm mới</button><button class="btn btn-sm btn-outline" type="button" data-adm="add-role">${icon('plus')} Thêm vai trò</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('adm')}<button class="btn btn-sm btn-outline" type="button" data-adm="add-role">${icon('plus')} Thêm vai trò</button></div>
         </div>
         ${adminStatsStrip()}
         ${table([{ label: 'Mã' }, { label: 'Vai trò' }, { label: 'Loại' }, { label: 'Quyền', num: true }, { label: 'Tài khoản', num: true }, { label: 'Trạng thái' }, { label: '' }], roleRows, { empty: 'Chưa có vai trò.' })}
@@ -5155,7 +5172,7 @@
                 <input class="ws-search" id="adm-token-q" type="search" placeholder="Tìm người dùng, thiết bị…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-adm="apply-token-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-adm="issue-token">${icon('plus')} Cấp token</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('adm')}<button class="btn btn-sm btn-outline" type="button" data-adm="issue-token">${icon('plus')} Cấp token</button></div>
         </div>
         ${adminStatsStrip()}
         ${table([{ label: 'Tài khoản' }, { label: 'Thiết bị' }, { label: 'Hết hạn' }, { label: 'Dùng cuối' }, { label: 'Trạng thái' }, { label: 'Ngày tạo' }, { label: '' }], rows, { empty: 'Chưa có token phù hợp.' })}`;
@@ -5241,7 +5258,7 @@
                 <input class="ws-search" id="adm-log-q" type="search" placeholder="Tìm người dùng, sự kiện, dữ liệu…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-adm="apply-log-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><span class="ws-note">${admState.logs.length} bản ghi gần nhất</span></div>
+            <div class="ws-toolbar-actions">${refreshBtn('adm')}<span class="ws-note">${admState.logs.length} bản ghi gần nhất</span></div>
         </div>
         ${adminStatsStrip()}
         ${table([{ label: 'Thời điểm' }, { label: 'Người dùng' }, { label: 'Sự kiện' }, { label: 'Đối tượng' }, { label: 'IP' }, { label: 'Dữ liệu' }], rows, { empty: 'Chưa có nhật ký phù hợp.' })}`;
@@ -5277,7 +5294,7 @@
                 <input class="ws-search" id="adm-cfg-q" type="search" placeholder="Tìm khóa, giá trị, mô tả…" value="${esc(admState.cfgFilter.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-adm="apply-cfg-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-adm="add-config">${icon('plus')} Thêm cấu hình</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('adm')}<button class="btn btn-sm btn-outline" type="button" data-adm="add-config">${icon('plus')} Thêm cấu hình</button></div>
         </div>
         ${adminStatsStrip()}
         ${table([{ label: 'Khóa' }, { label: 'Giá trị' }, { label: 'Mô tả' }, { label: 'Cập nhật' }, { label: '' }], rows, { empty: 'Chưa có cấu hình phù hợp.' })}`;
@@ -5434,7 +5451,7 @@
                 <input class="ws-search" id="pr-q" type="search" placeholder="Tìm mã, khách hàng, phạm vi…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-pr="apply-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-pr="add-quote">${icon('plus')} Tạo báo giá</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('pr')}<button class="btn btn-sm btn-outline" type="button" data-pr="add-quote">${icon('plus')} Tạo báo giá</button></div>
         </div>
         ${prState.tab === 'pending' ? '<p class="ws-note">Chỉ hiển thị hồ sơ đang chờ duyệt hoặc bị trả sửa.</p>' : ''}
         ${pricingStatsStrip()}
@@ -5874,7 +5891,7 @@
                 <input class="ws-search" id="wr-q" type="search" placeholder="Tìm mã, tiêu đề, khách, lệnh…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-wr="apply-case-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-outline" type="button" data-wr="add-case">${icon('plus')} Tiếp nhận hồ sơ</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('wr')}<button class="btn btn-sm btn-outline" type="button" data-wr="add-case">${icon('plus')} Tiếp nhận hồ sơ</button></div>
         </div>
         ${warrantyStatsStrip()}
         ${table([{ label: 'Hồ sơ' }, { label: 'Loại' }, { label: 'Lệnh / khách' }, { label: 'Nguyên nhân xác định', num: true }, { label: 'Trách nhiệm', num: true }, { label: 'Chi phí thực tế', num: true }, { label: 'Tiếp nhận' }, { label: 'Hạn xử lý' }, { label: 'Trạng thái' }, { label: '' }], rows, { empty: 'Chưa có hồ sơ phát sinh phù hợp.' })}`;
@@ -6282,7 +6299,7 @@
                 <input class="ws-search" id="wr-rw-q" type="search" placeholder="Tìm mã lệnh, hồ sơ, lệnh gốc…" value="${esc(f.q)}">
                 <button class="btn btn-sm btn-primary" type="button" data-wr="apply-rework-filter">Lọc</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-wr="refresh">${icon('arrows')} Làm mới</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('wr')}</div>
         </div>
         ${warrantyStatsStrip()}
         ${table([{ label: 'Mã' }, { label: 'Hồ sơ' }, { label: 'Lệnh gốc' }, { label: 'Phụ trách' }, { label: 'SL', num: true }, { label: 'Bắt đầu' }, { label: 'Kết thúc' }, { label: 'Chi phí', num: true }, { label: 'Trạng thái' }, { label: 'Kết quả' }, { label: '' }], rows, { empty: 'Chưa có lệnh làm lại phù hợp.' })}`;
@@ -6475,7 +6492,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-ev="apply-def-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('ev')}
                 ${evState.canManageDefs ? `<button class="btn btn-sm btn-outline" type="button" data-ev="new-def">${icon('plus')} Thêm chỉ số</button>` : ''}
             </div>
         </div>
@@ -6628,7 +6645,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-ev="apply-snap-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('ev')}
                 ${evState.canManageSnaps ? `<button class="btn btn-sm btn-outline" type="button" data-ev="calc-kpi">${icon('plus')} Tính kỳ chỉ số</button>` : ''}
             </div>
         </div>
@@ -6767,7 +6784,7 @@
                 <label class="inline-field">Kỳ <input id="ev-ana-ky" type="month" value="${esc(evState.analysisKy)}"></label>
                 <button class="btn btn-sm btn-primary" type="button" data-ev="apply-analysis">Phân tích</button>
             </div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('ev')}</div>
         </div>
         ${evStatsStrip()}
         <div class="ws-callout is-info">${esc(a.ghi_chu || 'Kết quả dùng để phân tích nguyên nhân và cải tiến; hệ thống không tự xếp hạng, không kết luận sai phạm và không tính thưởng/phạt.')}</div>
@@ -6824,7 +6841,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-ev="apply-imp-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('ev')}
                 ${evState.canManageImps ? `<button class="btn btn-sm btn-outline" type="button" data-ev="add-improvement">${icon('plus')} Tạo hành động</button>` : ''}
             </div>
         </div>
@@ -6930,7 +6947,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-ev="apply-note-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-ev="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('ev')}
                 <button class="btn btn-sm btn-outline" type="button" data-ev="add-note">${icon('plus')} Ghi nhận xét</button>
             </div>
         </div>
@@ -7143,7 +7160,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-an="dashboard-load">Xem dashboard</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('an')}
                 ${d.can_configure ? `<button class="btn btn-sm btn-outline" type="button" data-an="dashboard-config">Tùy chỉnh</button>` : ''}
             </div>
         </div>`;
@@ -7305,7 +7322,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-an="apply-alert-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('an')}
                 ${anState.canResolveAlerts ? `<button class="btn btn-sm btn-outline" type="button" data-an="compute-alerts">${icon('alert')} Tính cảnh báo</button>` : ''}
             </div>
         </div>
@@ -7389,7 +7406,7 @@
         </tr>`).join('');
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><span class="eyebrow">Phương pháp: ${esc(f.phuong_phap || '—')}</span></div>
-            <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button></div>
+            <div class="ws-toolbar-actions">${refreshBtn('an')}</div>
         </div>
         ${anStatsStrip()}
         <div class="ws-facts" style="margin:14px">
@@ -7435,7 +7452,7 @@
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><span class="eyebrow">Mẫu dashboard theo vai trò, KPI bắt buộc luôn hiển thị</span></div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('an')}
                 ${anState.canManageTemplates ? `<button class="btn btn-sm btn-outline" type="button" data-an="template-new">${icon('plus')} Thêm mẫu</button>` : ''}
             </div>
         </div>
@@ -7530,7 +7547,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-an="apply-widget-filter">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-an="refresh">${icon('arrows')} Làm mới</button>
+                ${refreshBtn('an')}
                 ${anState.canAddWidget ? `<button class="btn btn-sm btn-outline" type="button" data-an="widget-new">${icon('plus')} Thêm widget</button>` : ''}
             </div>
         </div>
@@ -7857,7 +7874,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-int="apply-quotes">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-int="refresh">${icon('arrow-right')} Làm mới</button>
+                ${refreshBtn('int')}
                 <button class="btn btn-sm btn-outline" type="button" data-int="new-quote">${icon('plus')} Giá nội bộ</button>
             </div>
         </div>
@@ -7955,7 +7972,7 @@
                     <label class="inline-field">Kỳ <select id="int-ana-ky">${periods || `<option value="${intState.ky}">${intState.ky}</option>`}</select></label>
                     <button class="btn btn-sm btn-primary" type="button" data-int="apply-analysis">Tính lại</button>
                 </div>
-                <div class="ws-toolbar-actions"><button class="btn btn-sm btn-ghost" type="button" data-int="refresh">Làm mới</button></div>
+                <div class="ws-toolbar-actions">${refreshBtn('int')}</div>
             </div>
             ${intStatsStrip()}
             <div class="ws-facts">
@@ -8486,7 +8503,7 @@
         panel.innerHTML = `<div class="ws-toolbar">
             <div class="ws-toolbar-group"><h4 class="ws-subtitle" style="margin:0">Kỳ kiểm soát lợi nhuận</h4></div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-qua="refresh">Làm mới</button>
+                ${refreshBtn('qua')}
                 <button class="btn btn-sm btn-outline" type="button" data-qua="new-period">${icon('plus')} Kỳ quý</button>
             </div>
         </div>
@@ -8945,7 +8962,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-tn="apply-cases">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-tn="refresh">${icon('arrow-right')} Làm mới</button>
+                ${refreshBtn('tn')}
                 <button class="btn btn-sm btn-outline" type="button" data-tn="new-case">${icon('plus')} Hồ sơ</button>
             </div>
         </div>
@@ -9367,7 +9384,7 @@
                 <button class="btn btn-sm btn-primary" type="button" data-aps="apply-schedules">Lọc</button>
             </div>
             <div class="ws-toolbar-actions">
-                <button class="btn btn-sm btn-ghost" type="button" data-aps="refresh">${icon('arrow-right')} Làm mới</button>
+                ${refreshBtn('aps')}
                 <button class="btn btn-sm btn-outline" type="button" data-aps="generate">${icon('plus')} Lập lịch</button>
             </div>
         </div>
@@ -9878,6 +9895,41 @@
             },
         });
     }
+
+    /* Giữ nguyên vị trí cuộn khi chuyển tab: khóa chiều cao panel trong lúc tải
+       để trang không bị thu nhỏ rồi nhảy về đầu (trông như tải lại trang). */
+    function wrapPanelLoader(loader) {
+        return function wrappedPanelLoader(...args) {
+            const panel = document.querySelector('.workspace-root [id$="-panel"].data-card');
+            if (!panel) return loader.apply(this, args);
+            const scrollY = window.scrollY;
+            const height = panel.offsetHeight;
+            if (height > 0) panel.style.minHeight = `${height}px`;
+            return Promise.resolve()
+                .then(() => loader.apply(this, args))
+                .finally(() => {
+                    panel.style.minHeight = '';
+                    requestAnimationFrame(() => window.scrollTo(0, scrollY));
+                });
+        };
+    }
+
+    loadWhPanel = wrapPanelLoader(loadWhPanel);
+    loadMrpPanel = wrapPanelLoader(loadMrpPanel);
+    loadPlanningPanel = wrapPanelLoader(loadPlanningPanel);
+    loadHrPanel = wrapPanelLoader(loadHrPanel);
+    loadOrdPanel = wrapPanelLoader(loadOrdPanel);
+    loadQualityPanel = wrapPanelLoader(loadQualityPanel);
+    loadFinancePanel = wrapPanelLoader(loadFinancePanel);
+    loadAdminPanel = wrapPanelLoader(loadAdminPanel);
+    loadPricingPanel = wrapPanelLoader(loadPricingPanel);
+    loadWarrantyPanel = wrapPanelLoader(loadWarrantyPanel);
+    loadEvaluationPanel = wrapPanelLoader(loadEvaluationPanel);
+    loadAnalyticsPanel = wrapPanelLoader(loadAnalyticsPanel);
+    loadInternalPanel = wrapPanelLoader(loadInternalPanel);
+    loadQuarterlyPanel = wrapPanelLoader(loadQuarterlyPanel);
+    loadIntakePanel = wrapPanelLoader(loadIntakePanel);
+    loadApsPanel = wrapPanelLoader(loadApsPanel);
 
     document.addEventListener('DOMContentLoaded', () => {
         if ($('#internal-root')) initInternal();

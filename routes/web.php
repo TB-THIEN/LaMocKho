@@ -5,15 +5,22 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\Auth\SessionTokenController;
 use App\Http\Controllers\PageController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route(Auth::check() ? 'dashboard' : 'login');
+Route::get('/', function (Request $request) {
+    // Mở ứng dụng luôn yêu cầu đăng nhập lại, kể cả khi phiên cũ còn hiệu lực.
+    if (Auth::check()) {
+        app(LoginController::class)->forceLogout($request);
+    }
+
+    return redirect()->route('login');
 });
 
+Route::get('/login', [LoginController::class, 'show'])->name('login');
+
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [LoginController::class, 'show'])->name('login');
     Route::post('/login', [LoginController::class, 'login'])->name('login.attempt');
 
     Route::get('/quen-mat-khau', [PasswordResetController::class, 'showRequest'])->name('password.request');

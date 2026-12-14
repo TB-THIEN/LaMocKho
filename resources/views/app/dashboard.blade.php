@@ -13,7 +13,7 @@
     <div id="dashboard-root">
         <div class="page-head dashboard-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F01</span><span>Tổng quan</span></div>
+                <div class="page-kicker"><span>Tổng quan</span></div>
                 <h1>{{ $greeting }}, {{ auth()->user()->ho_ten }}</h1>
                 <p>Nhịp vận hành xưởng hôm nay: đơn hàng, lệnh sản xuất, vật tư và chất lượng.</p>
             </div>

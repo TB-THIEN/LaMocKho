@@ -7,12 +7,12 @@
     <div id="pricing-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F11</span><span>Định giá & báo giá nội bộ</span></div>
+                <div class="page-kicker"><span>Định giá & báo giá nội bộ</span></div>
                 <h1>Tính dự toán và duyệt giá chốt</h1>
                 <p>Hệ thống tính giá vốn từ dòng dự toán; xưởng và văn phòng đề xuất, thương lượng từng vòng; Giám đốc duyệt giá cuối. Giá đã duyệt được khóa bằng snapshot và mọi thay đổi phải tạo phiên bản mới.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'dinh-gia', 'resource' => 'bao-gia']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'dinh-gia', 'resource' => 'bao-gia']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -28,5 +28,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

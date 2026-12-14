@@ -7,12 +7,12 @@
     <div id="evaluation-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F12</span><span>Đánh giá hiệu quả & KPI</span></div>
+                <div class="page-kicker"><span>Đánh giá hiệu quả & KPI</span></div>
                 <h1>Chỉ số vận hành có căn cứ</h1>
                 <p>Ghi nhận chỉ số theo kỳ, đối tượng và trạng thái dữ liệu. Hệ thống không tự xếp hạng, không kết luận sai phạm, không tính thưởng/phạt; chỉ số cá nhân cần dữ liệu thực tế riêng và dữ liệu thiếu không hiển thị như số 0.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'danh-gia', 'resource' => 'kpi-definition']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'danh-gia', 'resource' => 'kpi-definition']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -31,5 +31,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

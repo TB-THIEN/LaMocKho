@@ -7,12 +7,12 @@
     <div id="planning-root" class="workspace-root">
         <div class="page-head">
             <div class="page-head-copy">
-                <div class="page-kicker"><span class="code-chip">F06</span><span>Kế hoạch & công suất</span></div>
+                <div class="page-kicker"><span>Kế hoạch & công suất</span></div>
                 <h1>Lịch xưởng & công suất</h1>
                 <p>Cân đối quỹ giờ theo nhóm Chính · Phụ · Sơn, xếp lịch lệnh theo thứ tự công đoạn và cảnh báo quá tải.</p>
             </div>
             <div class="page-actions">
-                <a class="btn btn-ghost" href="{{ route('module', ['module' => 'ke-hoach', 'resource' => 'lich-san-xuat']) }}">Bảng dữ liệu</a>
+                <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'ke-hoach', 'resource' => 'lich-san-xuat']) }}">Bảng dữ liệu</a>
             </div>
         </div>
 
@@ -29,5 +29,5 @@
 @endsection
 
 @push('scripts')
-    <script src="{{ asset('assets/workspace.js') }}" defer></script>
+    <script src="{{ asset('assets/workspace.js') }}?v={{ filemtime(public_path('assets/workspace.js')) }}" defer></script>
 @endpush

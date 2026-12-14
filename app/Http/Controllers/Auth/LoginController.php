@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\TokenService;
 use App\Support\Lamoc;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,8 +17,12 @@ use Illuminate\View\View;
 
 class LoginController extends Controller
 {
-    public function show(): View
+    public function show(Request $request): View
     {
+        if (Auth::check()) {
+            $this->forceLogout($request);
+        }
+
         return view('auth.login');
     }
 
@@ -76,12 +81,22 @@ class LoginController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        $this->forceLogout($request);
+
+        return redirect()->route('login')->with('status', 'Bạn đã đăng xuất khỏi hệ thống.');
+    }
+
+    /**
+     * Hủy phiên đăng nhập hiện tại (kèm token API của phiên) để buộc đăng nhập lại.
+     */
+    public function forceLogout(Request $request): void
+    {
         $user = Auth::user();
         $tokenId = $request->session()->get('api_token_id');
 
         if ($user) {
             if ($tokenId) {
-                app(\App\Services\TokenService::class)->revoke((int) $tokenId);
+                app(TokenService::class)->revoke((int) $tokenId);
             }
             Lamoc::log($user, 'DANG_XUAT', 'tai_khoan', $user->id);
         }
@@ -89,7 +104,5 @@ class LoginController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        return redirect()->route('login')->with('status', 'Bạn đã đăng xuất khỏi hệ thống.');
     }
 }

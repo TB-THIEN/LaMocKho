@@ -8,9 +8,6 @@
         <div class="page-head">
             <div class="page-head-copy">
                 <div class="page-kicker">
-                    @unless($moduleKey === 'san-pham')
-                        <span class="code-chip">{{ $resource['code'] ?? 'F--' }}</span>
-                    @endunless
                     <span>{{ $module['title'] }}</span>
                 </div>
                 <h1>{{ $resource['label'] }}</h1>
@@ -36,9 +33,6 @@
                     <a class="tab {{ $resourceKey === $activeResource ? 'is-active' : '' }}"
                        href="{{ route('module', ['module' => $moduleKey, 'resource' => $resourceKey]) }}">
                         <span>{{ $tab['label'] }}</span>
-                        @unless($moduleKey === 'san-pham')
-                            <small>{{ $tab['code'] ?? '' }}</small>
-                        @endunless
                     </a>
                 @endif
             @endforeach
