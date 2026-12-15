@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\IntakeController;
 use App\Http\Controllers\Api\InternalController;
 use App\Http\Controllers\Api\MrpController;
 use App\Http\Controllers\Api\OrderController;
+use App\Http\Controllers\Api\OrderFlowController;
 use App\Http\Controllers\Api\PdmController;
 use App\Http\Controllers\Api\PlanningController;
 use App\Http\Controllers\Api\PricingController;
@@ -145,6 +146,29 @@ Route::middleware('api.token')->group(function () {
         Route::post('/allocations/update', [OrderController::class, 'updateAllocation']);
         Route::post('/prices', [OrderController::class, 'proposePrice']);
         Route::post('/prices/{id}/approve', [OrderController::class, 'approvePrice'])->whereNumber('id');
+
+        /*
+        | Quy trình quản trị đơn hàng 9 bước — TO-BE V3.3
+        */
+        Route::prefix('quy-trinh')->group(function () {
+            Route::get('/', [OrderFlowController::class, 'index']);
+            Route::get('/lookups', [OrderFlowController::class, 'lookups']);
+            Route::get('/kpi', [OrderFlowController::class, 'kpi']);
+            Route::get('/{id}', [OrderFlowController::class, 'show'])->whereNumber('id');
+            Route::post('/{id}/muc-do-phuc-tap', [OrderFlowController::class, 'setComplexity'])->whereNumber('id');
+            Route::post('/{id}/giai-doan', [OrderFlowController::class, 'setStage'])->whereNumber('id');
+            Route::post('/{id}/cong', [OrderFlowController::class, 'setGate'])->whereNumber('id');
+            Route::post('/{id}/dong/{lineId}/cung-ung', [OrderFlowController::class, 'supplyDecision'])->whereNumber('id')->whereNumber('lineId');
+            Route::post('/{id}/dong/{lineId}/giu-hang', [OrderFlowController::class, 'reserve'])->whereNumber('id')->whereNumber('lineId');
+            Route::post('/giu-hang/{holdId}/nha', [OrderFlowController::class, 'releaseHold'])->whereNumber('holdId');
+            Route::post('/{id}/ban-giao', [OrderFlowController::class, 'createHandover'])->whereNumber('id');
+            Route::post('/ban-giao/{handoverId}/phan-hoi', [OrderFlowController::class, 'respondHandover'])->whereNumber('handoverId');
+            Route::post('/{id}/thanh-toan', [OrderFlowController::class, 'recordPayment'])->whereNumber('id');
+            Route::post('/thanh-toan/{paymentId}/xac-nhan', [OrderFlowController::class, 'confirmPayment'])->whereNumber('paymentId');
+            Route::post('/{id}/giao-hang', [OrderFlowController::class, 'recordDelivery'])->whereNumber('id');
+            Route::post('/giao-hang/{deliveryId}/nghiem-thu', [OrderFlowController::class, 'recordAcceptance'])->whereNumber('deliveryId');
+            Route::post('/{id}/sau-ban', [OrderFlowController::class, 'afterSales'])->whereNumber('id');
+        });
     });
 
     /*

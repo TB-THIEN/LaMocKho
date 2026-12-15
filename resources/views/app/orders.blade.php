@@ -19,6 +19,7 @@
         <nav class="tabs ws-tabs" id="orders-tabs">
             <button type="button" class="tab is-active" data-tab="requests">Yêu cầu</button>
             <button type="button" class="tab" data-tab="orders">Đơn hàng</button>
+            <button type="button" class="tab" data-tab="flow">Quy trình 9 bước</button>
             <button type="button" class="tab" data-tab="work">Lệnh sản xuất</button>
             <button type="button" class="tab" data-tab="customers">Khách hàng</button>
         </nav>

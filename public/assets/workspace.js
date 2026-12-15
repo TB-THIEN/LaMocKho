@@ -262,6 +262,22 @@
         mes_log_state: { NHAP: 'Chờ xác nhận', DA_XAC_NHAN: 'Đã xác nhận', TRA_SUA: 'Trả sửa' },
         issue_type: { CHO_NGUYEN_LIEU: 'Chờ nguyên liệu', CHO_MAY: 'Chờ máy', HONG_DUNG_CU: 'Hỏng dụng cụ', THIEU_NHAN_LUC: 'Thiếu nhân lực', KHAC: 'Khác' },
         issue_state: { MO: 'Đang mở', DA_XU_LY: 'Đã xử lý' },
+        complexity: { DON_GIAN: 'Đơn giản', TIEU_CHUAN: 'Tiêu chuẩn', PHUC_TAP: 'Phức tạp' },
+        gate_status: { CHUA_DAT: 'Chưa đạt', DA_DAT: 'Đã đạt', MIEN_TRU: 'Miễn trừ' },
+        handover_status: { CHO_TIEP_NHAN: 'Chờ tiếp nhận', DA_TIEP_NHAN: 'Đã tiếp nhận', YEU_CAU_BO_SUNG: 'Yêu cầu bổ sung', TU_CHOI: 'Từ chối', DA_DONG: 'Đã đóng' },
+        payment_status: { CHUA_THANH_TOAN: 'Chưa thanh toán', THANH_TOAN_MOT_PHAN: 'Thanh toán một phần', DA_THANH_TOAN: 'Đã thanh toán', CONG_NO: 'Công nợ được duyệt' },
+        payment_record_status: { CHO_XAC_NHAN: 'Chờ xác nhận', DA_XAC_NHAN: 'Đã xác nhận', TU_CHOI: 'Từ chối' },
+        delivery_status: { CHUA_GIAO: 'Chưa giao', GIAO_MOT_PHAN: 'Giao một phần', DA_GIAO: 'Đã giao' },
+        acceptance_status: { CHUA_NGHIEM_THU: 'Chưa nghiệm thu', DAT: 'Đạt', KHONG_DAT: 'Không đạt' },
+        supply_method: { MAKE: 'Tự sản xuất', BUY: 'Thu mua', HYBRID: 'Make + Buy' },
+        supply_status: { CHO_CUNG_UNG: 'Chờ cung ứng', DANG_CUNG_UNG: 'Đang cung ứng', DU_HANG: 'Đủ hàng', DA_GIAO: 'Đã giao', HUY: 'Đã hủy' },
+        hold_status: { DANG_GIU: 'Đang giữ', DA_XUAT: 'Đã xuất', DA_NHA: 'Đã nhả' },
+        payment_type: { COC: 'Tiền cọc', THANH_TOAN: 'Thanh toán', TAT_TOAN: 'Tất toán', HOAN: 'Hoàn tiền' },
+        payment_method: { TIEN_MAT: 'Tiền mặt', CHUYEN_KHOAN: 'Chuyển khoản', THE: 'Thẻ', KHAC: 'Khác' },
+        delivery_method: { KHACH_TU_NHAN: 'Khách tự nhận', SALES_GIAO: 'Sales trực tiếp giao', XE_CONG_TY: 'Xe công ty giao / lắp đặt', THUE_NGOAI: 'Thuê vận tải', NCC_GIAO_THANG: 'NCC giao thẳng' },
+        after_sales_cause: { TU_VAN_SAI: 'Tư vấn / xác nhận sai', LOI_SAN_XUAT: 'Lỗi sản xuất', LOI_HANG_MUA: 'Lỗi hàng mua', HU_HONG_VAN_CHUYEN: 'Hư hỏng vận chuyển', LOI_LAP_DAT: 'Lỗi lắp đặt', SU_DUNG_SAI: 'Sử dụng sai' },
+        after_sales_type: { BAO_HANH: 'Bảo hành', DOI_TRA: 'Đổi trả' },
+        after_sales_state: { MOI: 'Mới tiếp nhận', DANG_DANH_GIA: 'Đang đánh giá', CHO_DUYET: 'Chờ duyệt', DA_DUYET: 'Đã duyệt', DANG_THUC_HIEN: 'Đang thực hiện', CHO_NGHIEM_THU: 'Chờ nghiệm thu', DA_DONG: 'Đã đóng', TU_CHOI: 'Từ chối' },
         priority_scope: { MAC_DINH: 'Mặc định', LENH: 'Theo lệnh', GIAI_DOAN: 'Theo giai đoạn', THOI_KY: 'Theo thời kỳ' },
         work_group: { CHINH: 'Chính', PHU: 'Phụ', SON: 'Sơn' },
         dashboard_role: { ALL: 'Tất cả vai trò', ADMIN: 'Quản trị viên', QUAN_LY: 'Quản lý xưởng', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
@@ -278,9 +294,9 @@
 
     function badgeTone(value) {
         const raw = String(value || '').toUpperCase();
-        if (['DA_DUYET', 'HOAT_DONG', 'HOAN_THANH', 'DA_NHAN', 'KHADUNG', 'DU_HANG', 'DA_XONG', 'CHOT', 'DA_GIAO', 'DAT', 'DA_CHOT', 'DA_XU_LY', 'DONG', 'THONG_NHAT', 'DA_XAC_DINH', 'DA_XAC_NHAN'].includes(raw)) return 'green';
-        if (['NHAP', 'CHO_DUYET', 'CHO', 'DANG_MUA', 'DANG_GIU', 'DE_XUAT', 'MOT_PHAN', 'DA_DAT', 'DA_TAO_YEU_CAU', 'TAM_TINH', 'CHO_VAT_TU', 'SAN_SANG', 'CHO_NGHIEM_THU', 'DU_THONG_TIN', 'CHO_BO_SUNG', 'DANG_LAM', 'DU_KIEN', 'DANG_SAN_XUAT', 'CHO_GIAO', 'THUONG_LUONG', 'TRUNG_BINH', 'MO', 'CHO_KIEM', 'TAM_DUNG', 'TINH_DU_TOAN', 'XUONG_DE_XUAT', 'TRA_SUA', 'MOI', 'DANG_DANH_GIA', 'DANG_THUC_HIEN', 'CHUA_LAM', 'CHO_XAC_NHAN', 'CHUA_XAC_DINH', 'THAP', 'CAO'].includes(raw)) return 'amber';
-        if (['TRE_HAN', 'LOI_DINH_MUC', 'CANH_BAO', 'KHONG_DAT', 'KHOA', 'NGHIEM_TRONG'].includes(raw)) return 'red';
+        if (['DA_DUYET', 'HOAT_DONG', 'HOAN_THANH', 'DA_NHAN', 'KHADUNG', 'DU_HANG', 'DA_XONG', 'CHOT', 'DA_GIAO', 'DAT', 'DA_CHOT', 'DA_XU_LY', 'DONG', 'THONG_NHAT', 'DA_XAC_DINH', 'DA_XAC_NHAN', 'DA_TIEP_NHAN', 'DA_THANH_TOAN', 'DA_DONG', 'TOT', 'DON_GIAN', 'MAKE'].includes(raw)) return 'green';
+        if (['NHAP', 'CHO_DUYET', 'CHO', 'DANG_MUA', 'DANG_GIU', 'DE_XUAT', 'MOT_PHAN', 'DA_DAT', 'DA_TAO_YEU_CAU', 'TAM_TINH', 'CHO_VAT_TU', 'SAN_SANG', 'CHO_NGHIEM_THU', 'DU_THONG_TIN', 'CHO_BO_SUNG', 'DANG_LAM', 'DU_KIEN', 'DANG_SAN_XUAT', 'CHO_GIAO', 'THUONG_LUONG', 'TRUNG_BINH', 'MO', 'CHO_KIEM', 'TAM_DUNG', 'TINH_DU_TOAN', 'XUONG_DE_XUAT', 'TRA_SUA', 'MOI', 'DANG_DANH_GIA', 'DANG_THUC_HIEN', 'CHUA_LAM', 'CHO_XAC_NHAN', 'CHUA_XAC_DINH', 'THAP', 'CAO', 'CHO_TIEP_NHAN', 'YEU_CAU_BO_SUNG', 'GIAO_MOT_PHAN', 'THANH_TOAN_MOT_PHAN', 'CHUA_NGHIEM_THU', 'CHUA_GIAO', 'CHUA_THANH_TOAN', 'DANG_CUNG_UNG', 'CHO_CUNG_UNG', 'CONG_NO', 'TIEU_CHUAN', 'TRONG_NGUONG', 'BUY'].includes(raw)) return 'amber';
+        if (['TRE_HAN', 'LOI_DINH_MUC', 'CANH_BAO', 'KHONG_DAT', 'KHOA', 'NGHIEM_TRONG', 'CAN_CAI_THIEN', 'PHUC_TAP'].includes(raw)) return 'red';
         if (['TU_CHOI', 'HUY', 'HET_KHA_DUNG', 'DA_XUAT', 'VANG_KHONG_PHEP'].includes(raw)) return 'red';
         if (['VANG_CO_PHEP', 'PHEP', 'NGHI'].includes(raw)) return 'gray';
         return 'gray';
@@ -2972,6 +2988,10 @@
         reqFilter: { q: '', trang_thai: '', loai_viec: '' },
         ordFilter: { q: '', trang_thai: '' },
         workFilter: { q: '', trang_thai: '' },
+        flow: {
+            rows: [], stats: null, kpi: null, lookups: null, currentId: null,
+            filter: { q: '', giai_doan: '', muc_do_phuc_tap: '' },
+        },
     };
 
     function initOrders() {
@@ -3020,6 +3040,20 @@
                 ordState.workFilter = { q: $('#ord-work-q')?.value.trim() || '', trang_thai: $('#ord-work-status')?.value || '' };
                 loadOrdWork();
             }
+            if (name === 'flow-detail') openOrderFlow(id);
+            if (name === 'flow-stage') {
+                const stage = action.dataset.stage || '';
+                ordState.flow.filter.giai_doan = ordState.flow.filter.giai_doan === stage ? '' : stage;
+                loadOrdFlow();
+            }
+            if (name === 'flow-filter') {
+                ordState.flow.filter = {
+                    q: $('#ord-flow-q')?.value.trim() || '',
+                    giai_doan: $('#ord-flow-stage')?.value || '',
+                    muc_do_phuc_tap: $('#ord-flow-complexity')?.value || '',
+                };
+                loadOrdFlow();
+            }
         });
 
         loadOrdLookups().finally(() => loadOrdPanel());
@@ -3038,6 +3072,7 @@
         if (ordState.tab === 'orders') return loadOrdOrders();
         if (ordState.tab === 'work') return loadOrdWork();
         if (ordState.tab === 'customers') return loadOrdCustomers();
+        if (ordState.tab === 'flow') return loadOrdFlow();
         return loadOrdRequests();
     }
 
@@ -3680,6 +3715,651 @@
         } catch (error) {
             toast(error.message, 'error');
         }
+    }
+
+    /* ---------------------------------------------------------------------
+       Module 6b · Quy trình quản trị đơn hàng 9 bước (TO-BE V3.3)
+       --------------------------------------------------------------------- */
+    const flowStages = () => ordState.flow.lookups?.stages || {};
+    const flowGateConfig = (code) => ordState.flow.lookups?.gates?.[code] || {};
+    const flowGroupConfig = (code) => ordState.flow.lookups?.handover_groups?.[code] || {};
+    const flowStageLabel = (stage) => flowStages()[String(stage)]?.ten || `Bước ${stage}`;
+    const flowComplexityOptions = () => ({ DON_GIAN: 'Đơn giản', TIEU_CHUAN: 'Tiêu chuẩn', PHUC_TAP: 'Phức tạp' });
+    const flowSupplierOptions = () => Object.fromEntries((ordState.flow.lookups?.suppliers || []).map((s) => [s.id, `${s.ma} · ${s.ten}`]));
+    const flowEmployeeOptions = () => Object.fromEntries((ordState.flow.lookups?.employees || []).map((e) => [e.id, `${e.ma} · ${e.ten}`]));
+    const flowGroupOptions = () => Object.fromEntries(Object.entries(ordState.flow.lookups?.handover_groups || {}).map(([key, group]) => [key, `${key} · ${group.ten}`]));
+    const flowCauseOptions = () => ({
+        TU_VAN_SAI: 'Tư vấn / xác nhận sai yêu cầu',
+        LOI_SAN_XUAT: 'Lỗi sản xuất',
+        LOI_HANG_MUA: 'Lỗi hàng mua',
+        HU_HONG_VAN_CHUYEN: 'Hư hỏng khi vận chuyển',
+        LOI_LAP_DAT: 'Lỗi kỹ thuật lắp đặt',
+        SU_DUNG_SAI: 'Sử dụng sai hướng dẫn',
+    });
+    const flowGateName = (code) => flowGateConfig(code).ten || code;
+    const flowProgressBar = (value, label = '') => `<div class="flow-progress" title="${Number(value).toFixed(1)}%"><span style="width:${Math.max(0, Math.min(100, Number(value) || 0))}%"></span></div>${label ? `<small class="cell-sub">${esc(label)}</small>` : ''}`;
+
+    async function loadFlowLookups() {
+        const data = await api('/don-hang/quy-trinh/lookups');
+        ordState.flow.lookups = data.data || { suppliers: [], employees: [], stock: [], stages: {}, gates: {}, handover_groups: {} };
+    }
+
+    async function loadOrdFlow() {
+        const panel = $('#orders-panel');
+        if (panel) panel.innerHTML = '<div class="ws-loading">Đang tải quy trình 9 bước…</div>';
+        try {
+            if (!ordState.flow.lookups) await loadFlowLookups();
+            const query = new URLSearchParams();
+            if (ordState.flow.filter.q) query.set('q', ordState.flow.filter.q);
+            if (ordState.flow.filter.muc_do_phuc_tap) query.set('muc_do_phuc_tap', ordState.flow.filter.muc_do_phuc_tap);
+            const [board, kpi] = await Promise.all([
+                api('/don-hang/quy-trinh?' + query.toString()),
+                api('/don-hang/quy-trinh/kpi'),
+            ]);
+            ordState.flow.rows = board.data?.board?.rows || [];
+            ordState.flow.stats = board.data?.stats || null;
+            ordState.flow.kpi = kpi.data || null;
+            renderOrdFlow();
+        } catch (error) {
+            if (panel) panel.innerHTML = `<div class="panel-empty">${esc(error.message)}</div>`;
+        }
+    }
+
+    function renderOrdFlow() {
+        const panel = $('#orders-panel');
+        if (!panel) return;
+        const all = ordState.flow.rows;
+        const stageFilter = String(ordState.flow.filter.giai_doan || '');
+        const rows = stageFilter ? all.filter((r) => String(r.giai_doan) === stageFilter) : all;
+        const counts = {};
+        all.forEach((r) => { counts[r.giai_doan] = (counts[r.giai_doan] || 0) + 1; });
+        const stats = ordState.flow.stats || {};
+        const stages = Array.from({ length: 9 }, (_, index) => index + 1);
+        const stepper = stages.map((stage) => {
+            const meta = flowStages()[String(stage)] || {};
+            const active = stageFilter === String(stage);
+            return `<button type="button" class="flow-step ${active ? 'is-current' : ''}" data-ord="flow-stage" data-stage="${stage}" title="${esc(meta.mo_ta || '')}">
+                <span class="flow-step-num">BƯỚC ${stage} · ${esc(meta.bo_phan || '')}</span>
+                <span class="flow-step-name">${esc(meta.ten || flowStageLabel(stage))}</span>
+                <span class="flow-step-count">${counts[stage] || 0} đơn${active ? ' · đang lọc' : ''}</span>
+            </button>`;
+        }).join('');
+        const tableRows = rows.map((r) => `<tr>
+            <td><b>${esc(r.ma)}</b><small class="cell-sub">${esc(r.yeu_cau_ma || '')}</small></td>
+            <td><b>${esc(r.khach_hang_ten || '—')}</b><small class="cell-sub">${esc(r.nguoi_phu_trach_ten || '')}</small></td>
+            <td><span class="flow-stage-pill">B${r.giai_doan}</span> ${esc(flowStageLabel(r.giai_doan))}</td>
+            <td>${badge(r.muc_do_phuc_tap, 'complexity')}</td>
+            <td style="min-width:130px">${flowProgressBar(r.tien_do, `${r.cong_dat}/${r.cong_bat_buoc} cổng bắt buộc`)}</td>
+            <td>${r.cong_ke_tiep ? `<b class="flow-gate-code">${esc(r.cong_ke_tiep)}</b><small class="cell-sub">${esc(r.ten_cong_ke_tiep || flowGateName(r.cong_ke_tiep))}</small>` : '<span class="badge tone-green">Đã đủ cổng</span>'}</td>
+            <td>${formatDate(r.ngay_hen_giao)}${r.qua_han ? '<small class="cell-sub" style="color:var(--danger)">Quá hạn</small>' : ''}</td>
+            <td class="num">${formatMoney(r.tong_tien)}<small class="cell-sub">Đã thu ${formatMoney(r.da_thanh_toan)}</small></td>
+            <td>${badge(r.trang_thai, 'order')}${r.ban_giao_cho ? `<small class="cell-sub">${r.ban_giao_cho} bàn giao chờ</small>` : ''}</td>
+            <td class="num"><button class="icon-btn" type="button" data-ord="flow-detail" data-id="${r.id}" title="Mở quy trình">${icon('eye')}</button></td>
+        </tr>`).join('');
+        panel.innerHTML = `<div class="ws-toolbar">
+            <div class="ws-toolbar-group">
+                <select id="ord-flow-stage"><option value="">Mọi giai đoạn</option>${stages.map((stage) => `<option value="${stage}" ${stageFilter === String(stage) ? 'selected' : ''}>B${stage} · ${esc(flowStageLabel(stage))}</option>`).join('')}</select>
+                <select id="ord-flow-complexity"><option value="">Mọi kịch bản</option>${Object.entries(flowComplexityOptions()).map(([v, l]) => `<option value="${v}" ${ordState.flow.filter.muc_do_phuc_tap === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+                <input class="ws-search" id="ord-flow-q" type="search" placeholder="Tìm mã đơn, khách hàng…" value="${esc(ordState.flow.filter.q)}">
+                <button class="btn btn-sm btn-primary" type="button" data-ord="flow-filter">Lọc</button>
+            </div>
+            <div class="ws-toolbar-actions">${refreshBtn('ord')}<span class="ws-note">TO-BE V3.3 · 8 cổng · 5 nhóm bàn giao</span></div>
+        </div>
+        <div class="ws-stat-strip">
+            ${statTile('Đơn đang mở', String(stats.don_mo ?? 0), 'Chưa giao / chưa hủy')}
+            ${statTile('Đơn trễ hẹn', String(stats.don_tre ?? 0), stats.don_tre ? 'Cần ưu tiên xử lý' : 'Đúng tiến độ')}
+            ${statTile('Cổng bắt buộc chờ', String(stats.cong_cho ?? 0), 'Trên toàn bộ đơn mở')}
+            ${statTile('Chờ xác nhận', String((stats.ban_giao_cho ?? 0) + (stats.thanh_toan_cho ?? 0)), `${stats.ban_giao_cho ?? 0} bàn giao · ${stats.thanh_toan_cho ?? 0} thanh toán`)}
+        </div>
+        <div class="flow-stepper">${stepper}</div>
+        ${table([
+            { label: 'Đơn hàng' }, { label: 'Khách hàng' }, { label: 'Giai đoạn' }, { label: 'Kịch bản' },
+            { label: 'Tiến độ cổng' }, { label: 'Cổng kế tiếp' }, { label: 'Hẹn giao' },
+            { label: 'Giá trị', num: true }, { label: 'Trạng thái' }, { label: '' },
+        ], tableRows, { empty: 'Chưa có đơn hàng phù hợp quy trình.' })}
+        ${renderFlowKpi()}`;
+    }
+
+    function renderFlowKpi() {
+        const kpi = ordState.flow.kpi;
+        if (!kpi) return '';
+        const rows = (kpi.rows || []).map((r) => `<tr>
+            <td><b class="flow-gate-code">${esc(r.ma)}</b></td>
+            <td><b>${esc(r.ten)}</b><small class="cell-sub">${esc(r.nguon)} · ${esc(r.trach_nhiem)}</small></td>
+            <td>${esc(r.nhom)}</td>
+            <td class="num">${r.gia_tri === null ? '<span class="cell-muted">—</span>' : `${formatNumber(r.gia_tri, 1)} ${esc(r.don_vi)}`}</td>
+            <td class="num">${formatNumber(r.muc_tieu, 1)} ${esc(r.don_vi)}</td>
+            <td>${badge(r.trang_thai, 'kpi_eval')}</td>
+        </tr>`).join('');
+        const summary = kpi.tong_quan || {};
+        return `<section class="flow-kpi">
+            <div class="ws-section-head">
+                <div><h3>KPI quản trị đơn hàng</h3><span class="ws-note">10 chỉ số theo TO-BE · ${summary.so_don || 0} đơn trong phạm vi</span></div>
+                <span class="ws-note">${summary.tot || 0} tốt · ${summary.can_cai_thien || 0} cần cải thiện · ${summary.chua_du_du_lieu || 0} thiếu dữ liệu</span>
+            </div>
+            ${table([{ label: 'Mã' }, { label: 'Chỉ số' }, { label: 'Nhóm' }, { label: 'Giá trị', num: true }, { label: 'Mục tiêu', num: true }, { label: 'Đánh giá' }], rows, { empty: 'Chưa đủ dữ liệu KPI.' })}
+        </section>`;
+    }
+
+    async function openOrderFlow(id) {
+        try {
+            const data = await api(`/don-hang/quy-trinh/${id}`);
+            ordState.flow.currentId = id;
+            renderFlowDetail(data.data);
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function renderFlowDetail(d) {
+        const order = d.order;
+        const totals = d.totals || {};
+        const stage = Number(order.giai_doan);
+        const stageSteps = Array.from({ length: 9 }, (_, index) => index + 1).map((step) => {
+            const meta = flowStages()[String(step)] || {};
+            const cls = step < stage ? 'is-done' : step === stage ? 'is-current' : '';
+            return `<div class="flow-step ${cls}">
+                <span class="flow-step-num">BƯỚC ${step}</span>
+                <span class="flow-step-name">${esc(meta.ten || flowStageLabel(step))}</span>
+                <span class="flow-step-count">${esc(meta.bo_phan || '')}</span>
+            </div>`;
+        }).join('');
+        const gates = (d.gates || []).map((gate) => {
+            const met = ['DA_DAT', 'MIEN_TRU'].includes(gate.trang_thai);
+            return `<article class="flow-gate ${met ? 'is-done' : ''}">
+                <div class="flow-gate-head">
+                    <span class="flow-gate-code">${esc(gate.ma_cg)}</span>
+                    ${badge(gate.trang_thai, 'gate_status')}
+                    <span class="badge tone-${gate.bat_buoc ? 'amber' : 'gray'}">${gate.bat_buoc ? 'Bắt buộc' : 'Tùy chọn'}</span>
+                </div>
+                <b>${esc(gate.ten)}</b>
+                <p class="flow-gate-cond">${esc(gate.dieu_kien)}</p>
+                <div class="flow-gate-meta">Đầu mối: ${esc(gate.vai_tro)}${gate.xac_nhan_luc ? ` · ${formatDateTime(gate.xac_nhan_luc)}` : ''}</div>
+                ${flowGateDataText(gate) ? `<div class="flow-gate-note">${esc(flowGateDataText(gate))}</div>` : ''}
+                ${met ? '' : `<div class="flow-gate-actions"><button class="btn btn-sm btn-outline" type="button" data-flow-gate="${esc(gate.ma_cg)}">${icon('check')} Xác nhận đạt</button></div>`}
+            </article>`;
+        }).join('');
+        const lines = (d.lines || []).map((line) => `<tr>
+            <td><b>${esc(line.san_pham_ten || line.san_pham_ma || '—')}</b><small class="cell-sub">${esc(line.phien_ban_ma || '')} · tồn khả dụng ${formatNumber(line.ton_kha_dung, 1)}</small></td>
+            <td class="num">${formatNumber(line.so_luong, 2)}<small class="cell-sub">còn ${formatNumber(line.so_luong_con_lai, 2)}</small></td>
+            <td>${line.phuong_an_cung_ung ? badge(line.phuong_an_cung_ung, 'supply_method') : '<span class="cell-muted">Chưa chọn</span>'}</td>
+            <td>${esc(line.nha_cung_cap_ten || '—')}</td>
+            <td>${formatDate(line.ngay_cam_ket)}</td>
+            <td class="num">${formatNumber(line.so_luong_giu, 1)}</td>
+            <td class="num">${formatNumber(line.so_luong_da_giao, 1)}</td>
+            <td>${badge(line.trang_thai_cung_ung, 'supply_status')}</td>
+            <td class="num"><div class="flow-line-actions">
+                <button class="btn btn-sm btn-outline" type="button" data-flow-decision="${line.id}">${icon('tag')} Phương án</button>
+                <button class="btn btn-sm btn-outline" type="button" data-flow-reserve="${line.id}" ${Number(line.so_luong_con_lai) <= 0 ? 'disabled' : ''}>${icon('box')} Giữ hàng</button>
+            </div></td>
+        </tr>`).join('');
+        const holds = (d.holds || []).map((h) => `<tr>
+            <td><b>${esc(h.ma)}</b></td>
+            <td><b>${esc(h.san_pham_ten || h.san_pham_ma || '—')}</b></td>
+            <td>${esc(h.ma_vi_tri || 'Kho')}</td>
+            <td class="num">${formatNumber(h.so_luong_giu, 2)}</td>
+            <td class="num">${formatNumber(h.so_luong_da_xuat, 2)}</td>
+            <td>${badge(h.trang_thai, 'hold_status')}</td>
+            <td>${formatDate(h.ngay_giu)}</td>
+            <td>${formatDate(h.ngay_het_han)}</td>
+            <td class="num">${h.trang_thai === 'DANG_GIU' ? `<button class="btn btn-sm btn-ghost" type="button" data-flow-release="${h.id}">Nhả giữ</button>` : ''}</td>
+        </tr>`).join('');
+        const handovers = (d.handovers || []).map((h) => `<tr>
+            <td><b>${esc(h.ma)}</b><small class="cell-sub">${esc(h.tieu_de)}</small></td>
+            <td><b>${esc(h.nhom_th)}</b></td>
+            <td>${badge(h.trang_thai, 'handover_status')}</td>
+            <td>${formatDateTime(h.thoi_diem_ban_giao)}<small class="cell-sub">${esc(h.nguoi_ban_giao_ten || '')}</small></td>
+            <td>${formatDateTime(h.thoi_diem_tiep_nhan)}<small class="cell-sub">${esc(h.nguoi_tiep_nhan_ten || '')}</small></td>
+            <td>${formatDateTime(h.thoi_han_phan_hoi)}</td>
+            <td class="cell-muted">${esc(h.phan_hoi || '')}</td>
+            <td class="num">${['CHO_TIEP_NHAN', 'YEU_CAU_BO_SUNG'].includes(h.trang_thai) ? `<button class="btn btn-sm btn-outline" type="button" data-flow-respond="${h.id}">Phản hồi</button>` : ''}</td>
+        </tr>`).join('');
+        const payments = (d.payments || []).map((p) => `<tr>
+            <td><b>${esc(p.ma)}</b></td>
+            <td>${esc(labelOf('payment_type', p.loai))}</td>
+            <td class="num">${formatMoney(p.so_tien)}</td>
+            <td>${esc(labelOf('payment_method', p.phuong_thuc))}</td>
+            <td>${badge(p.trang_thai, 'payment_record_status')}</td>
+            <td>${esc(p.nguoi_ghi_nhan_ten || '')}</td>
+            <td class="num">${p.trang_thai === 'CHO_XAC_NHAN' ? `<div class="flow-line-actions"><button class="btn btn-sm btn-outline" type="button" data-flow-payment-ok="${p.id}">Xác nhận</button><button class="btn btn-sm btn-ghost" type="button" data-flow-payment-no="${p.id}">Từ chối</button></div>` : ''}</td>
+        </tr>`).join('');
+        const deliveries = (d.deliveries || []).map((g) => `<tr>
+            <td><b>${esc(g.ma)}</b><small class="cell-sub">Đợt ${g.dot}</small></td>
+            <td>${formatDate(g.ngay_giao)}</td>
+            <td>${esc(labelOf('delivery_method', g.hinh_thuc))}</td>
+            <td class="num">${formatNumber(g.so_luong, 2)}</td>
+            <td>${esc(g.nguoi_nhan || '—')}</td>
+            <td>${badge(g.ket_qua_nghiem_thu, 'acceptance_status')}</td>
+            <td class="num">${g.ket_qua_nghiem_thu !== 'DAT' ? `<button class="btn btn-sm btn-outline" type="button" data-flow-accept="${g.id}">Nghiệm thu</button>` : ''}</td>
+        </tr>`).join('');
+        const afterSales = (d.after_sales || []).map((h) => `<tr>
+            <td><b>${esc(h.ma)}</b></td>
+            <td>${esc(labelOf('after_sales_type', h.loai))}</td>
+            <td><b>${esc(h.tieu_de)}</b><small class="cell-sub">${esc(h.san_pham_ma || '')}</small></td>
+            <td>${formatDate(h.ngay_tiep_nhan)}</td>
+            <td>${formatDate(h.han_xu_ly)}</td>
+            <td>${badge(h.trang_thai, 'after_sales_state')}</td>
+        </tr>`).join('');
+        const footer = `<button class="btn btn-ghost" type="button" data-close>Đóng</button>
+            <button class="btn btn-outline" type="button" data-flow-complexity>${icon('layers')} Kịch bản</button>
+            <button class="btn btn-primary" type="button" data-flow-stage>${icon('arrows')} Chuyển giai đoạn</button>`;
+
+        openModal({
+            title: `${order.ma} · ${flowStageLabel(stage)}`,
+            eyebrow: 'Quy trình đơn hàng · TO-BE V3.3',
+            wide: true,
+            body: `<div class="ws-meta-grid">
+                    <span class="meta-chip">Khách hàng <b>${esc(order.khach_hang_ten || '—')}</b></span>
+                    <span class="meta-chip">Giai đoạn <b>B${stage}/9</b></span>
+                    <span class="meta-chip">Kịch bản <b>${esc(labelOf('complexity', order.muc_do_phuc_tap))}</b></span>
+                    <span class="meta-chip">Hẹn giao <b>${formatDate(order.ngay_hen_giao)}</b></span>
+                    <span class="meta-chip">Tổng tiền <b>${formatMoney(order.tong_tien)}</b></span>
+                    <span class="meta-chip">Đã thu <b>${formatMoney(totals.da_thanh_toan)}</b></span>
+                    <span class="meta-chip">Cọc yêu cầu <b>${formatMoney(totals.tien_coc_yeu_cau)}</b></span>
+                    <span class="meta-chip">Công nợ <b>${formatMoney(totals.cong_no)}</b></span>
+                </div>
+                <div class="flow-stage-row">
+                    ${flowProgressBar(d.progress, `${d.progress}% cổng bắt buộc đã đạt`)}
+                    <span class="ws-note">Đã giao ${formatNumber(totals.da_giao, 1)} / ${formatNumber(totals.tong_so_luong, 1)} · Giữ ${formatNumber(totals.da_giu, 1)} · Nghiệm thu ${formatNumber(totals.da_nghiem_thu, 1)}</span>
+                </div>
+                <div class="ws-section-head"><h3>9 bước quy trình</h3><span class="ws-note">${d.next_gate ? `Cổng kế tiếp: ${esc(d.next_gate.ma_cg)} · ${esc(d.next_gate.ten)}` : 'Đã đạt toàn bộ cổng bắt buộc'}</span></div>
+                <div class="flow-stepper is-detail">${stageSteps}</div>
+                <div class="ws-section-head"><h3>8 cổng kiểm soát</h3><span class="ws-note">CG01–CG08 · xác nhận theo điều kiện thực tế</span></div>
+                <div class="flow-gate-grid">${gates}</div>
+                <div class="ws-section-head"><h3>Dòng đơn &amp; phương án cung ứng</h3><span class="ws-note">Make / Buy / Hybrid theo 6 tiêu chí</span></div>
+                ${table([{ label: 'Sản phẩm' }, { label: 'SL', num: true }, { label: 'Phương án' }, { label: 'NCC' }, { label: 'Cam kết' }, { label: 'Đã giữ', num: true }, { label: 'Đã giao', num: true }, { label: 'Cung ứng' }, { label: '' }], lines, { empty: 'Đơn hàng chưa có dòng sản phẩm.' })}
+                <div class="ws-section-head"><h3>Giữ hàng thành phẩm</h3><span class="ws-note">Tồn khả dụng được giữ theo dòng đơn và lô</span></div>
+                ${table([{ label: 'Mã' }, { label: 'Sản phẩm' }, { label: 'Vị trí' }, { label: 'Đã giữ', num: true }, { label: 'Đã xuất', num: true }, { label: 'Trạng thái' }, { label: 'Ngày giữ' }, { label: 'Hết hạn' }, { label: '' }], holds, { empty: 'Chưa giữ hàng thành phẩm.' })}
+                <div class="ws-section-head"><h3>Bàn giao Sales – Supply</h3><button class="btn btn-sm btn-outline" type="button" data-flow-handover>${icon('plus')} Tạo bàn giao</button></div>
+                ${table([{ label: 'Mã' }, { label: 'Nhóm' }, { label: 'Trạng thái' }, { label: 'Bàn giao' }, { label: 'Tiếp nhận' }, { label: 'Hạn phản hồi' }, { label: 'Phản hồi' }, { label: '' }], handovers, { empty: 'Chưa có bàn giao.' })}
+                <div class="ws-section-head"><h3>Thanh toán</h3><button class="btn btn-sm btn-outline" type="button" data-flow-payment>${icon('receipt')} Ghi nhận thanh toán</button></div>
+                ${table([{ label: 'Mã' }, { label: 'Loại' }, { label: 'Số tiền', num: true }, { label: 'Phương thức' }, { label: 'Trạng thái' }, { label: 'Người ghi nhận' }, { label: '' }], payments, { empty: 'Chưa có giao dịch thanh toán.' })}
+                <div class="ws-section-head"><h3>Giao hàng &amp; nghiệm thu</h3><button class="btn btn-sm btn-outline" type="button" data-flow-delivery>${icon('box')} Ghi nhận giao hàng</button></div>
+                ${table([{ label: 'Phiếu' }, { label: 'Ngày giao' }, { label: 'Hình thức' }, { label: 'SL', num: true }, { label: 'Người nhận' }, { label: 'Nghiệm thu' }, { label: '' }], deliveries, { empty: 'Chưa có đợt giao hàng.' })}
+                <div class="ws-section-head"><h3>Đổi trả &amp; bảo hành</h3><button class="btn btn-sm btn-outline" type="button" data-flow-aftersales>${icon('wrench')} Ghi nhận sau bán</button></div>
+                ${table([{ label: 'Mã' }, { label: 'Loại' }, { label: 'Phản ánh' }, { label: 'Tiếp nhận' }, { label: 'Hạn xử lý' }, { label: 'Trạng thái' }], afterSales, { empty: 'Chưa có hồ sơ sau bán.' })}`,
+            footer,
+        });
+        const wrap = modalState.wrap;
+        $('[data-flow-complexity]', wrap)?.addEventListener('click', () => openFlowComplexity(d));
+        $('[data-flow-stage]', wrap)?.addEventListener('click', () => openFlowStage(d));
+        $('[data-flow-handover]', wrap)?.addEventListener('click', () => openFlowHandover(d));
+        $('[data-flow-payment]', wrap)?.addEventListener('click', () => openFlowPayment(d));
+        $('[data-flow-delivery]', wrap)?.addEventListener('click', () => openFlowDelivery(d));
+        $('[data-flow-aftersales]', wrap)?.addEventListener('click', () => openFlowAfterSales(d));
+        $$('[data-flow-gate]', wrap).forEach((btn) => btn.addEventListener('click', () => openFlowGate(d, btn.dataset.flowGate)));
+        $$('[data-flow-decision]', wrap).forEach((btn) => btn.addEventListener('click', () => openFlowDecision(d, Number(btn.dataset.flowDecision))));
+        $$('[data-flow-reserve]', wrap).forEach((btn) => btn.addEventListener('click', () => openFlowReserve(d, Number(btn.dataset.flowReserve))));
+        $$('[data-flow-respond]', wrap).forEach((btn) => btn.addEventListener('click', () => openFlowHandoverResponse(d, Number(btn.dataset.flowRespond))));
+        $$('[data-flow-payment-ok]', wrap).forEach((btn) => btn.addEventListener('click', () => confirmFlowPayment(Number(btn.dataset.flowPaymentOk), true)));
+        $$('[data-flow-payment-no]', wrap).forEach((btn) => btn.addEventListener('click', () => confirmFlowPayment(Number(btn.dataset.flowPaymentNo), false)));
+        $$('[data-flow-accept]', wrap).forEach((btn) => btn.addEventListener('click', () => openFlowAcceptance(d, Number(btn.dataset.flowAccept))));
+        $$('[data-flow-release]', wrap).forEach((btn) => btn.addEventListener('click', () => releaseFlowHold(Number(btn.dataset.flowRelease))));
+    }
+
+    function flowGateDataText(gate) {
+        const data = gate.du_lieu || {};
+        if (gate.ma_cg === 'CG02') {
+            const ability = data.kha_nang_dap_ung === 'CO' ? 'Có thể đáp ứng' : data.kha_nang_dap_ung === 'MOT_PHAN' ? 'Đáp ứng một phần' : '';
+            return [ability, data.ghi_chu || gate.ghi_chu].filter(Boolean).join(' · ');
+        }
+        if (gate.ma_cg === 'CG06' && data.xac_nhan) {
+            return [data.ghi_chu || gate.ghi_chu, 'Đã xác nhận không còn phát sinh ảnh hưởng cam kết.'].filter(Boolean).join(' · ');
+        }
+        return [gate.ghi_chu, data.ghi_chu].filter(Boolean).join(' · ');
+    }
+
+    async function flowRefreshDetail(orderId) {
+        try { await loadOrdFlow(); } catch (error) { /* keep detail usable */ }
+        await openOrderFlow(orderId);
+    }
+
+    function openFlowGate(d, code) {
+        const gate = (d.gates || []).find((g) => g.ma_cg === code);
+        if (!gate) return;
+        const fields = [];
+        if (code === 'CG02') {
+            fields.push({ name: 'kha_nang_dap_ung', label: 'Khả năng đáp ứng', type: 'select', required: true, value: gate.du_lieu?.kha_nang_dap_ung || 'CO', options: { CO: 'Có thể đáp ứng', MOT_PHAN: 'Đáp ứng một phần' } });
+        }
+        if (code === 'CG06') {
+            fields.push({ name: 'xac_nhan', label: 'Đơn không còn phát sinh ảnh hưởng cam kết', type: 'checkbox', value: gate.du_lieu?.xac_nhan || 0 });
+        }
+        fields.push({ name: 'ghi_chu', label: 'Ghi chú xác nhận', type: 'textarea', full: true, value: gate.du_lieu?.ghi_chu || gate.ghi_chu || '' });
+        formModal({
+            title: `Xác nhận ${code}`,
+            eyebrow: 'Cổng kiểm soát · TO-BE V3.3',
+            intro: `${gate.ten}. Điều kiện: ${gate.dieu_kien}`,
+            submitText: 'Xác nhận đạt',
+            fields,
+            onSubmit: async (payload) => {
+                const data = {};
+                if (code === 'CG02') data.kha_nang_dap_ung = payload.kha_nang_dap_ung;
+                if (code === 'CG06') data.xac_nhan = Number(payload.xac_nhan) ? 1 : 0;
+                if (payload.ghi_chu) data.ghi_chu = payload.ghi_chu;
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/cong`, {
+                    method: 'POST',
+                    body: { ma_cg: code, trang_thai: 'DA_DAT', du_lieu: data, ghi_chu: payload.ghi_chu || null },
+                });
+                toast(res.message || `Đã xác nhận ${code}.`);
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowComplexity(d) {
+        formModal({
+            title: 'Kịch bản vận hành đơn hàng',
+            eyebrow: 'Quy trình · Mức độ phức tạp',
+            intro: 'Kịch bản quyết định các cổng bắt buộc. Đơn giản bỏ qua CG04–CG06; phức tạp yêu cầu đủ 8 cổng.',
+            submitText: 'Cập nhật kịch bản',
+            fields: [
+                { name: 'muc_do_phuc_tap', label: 'Kịch bản', type: 'select', required: true, value: d.order.muc_do_phuc_tap, options: flowComplexityOptions() },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/muc-do-phuc-tap`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã cập nhật kịch bản.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowStage(d) {
+        formModal({
+            title: 'Chuyển giai đoạn đơn hàng',
+            eyebrow: 'Quy trình · 9 bước',
+            intro: 'Tiến lên chỉ khi các cổng bắt buộc của giai đoạn trước đã đạt. Lùi giai đoạn bắt buộc ghi lý do.',
+            submitText: 'Chuyển giai đoạn',
+            fields: [
+                { name: 'giai_doan', label: 'Giai đoạn đích', type: 'select', required: true, value: d.order.giai_doan, options: Object.fromEntries(Object.entries(flowStages()).map(([key, meta]) => [key, `B${key} · ${meta.ten}`])) },
+                { name: 'ly_do', label: 'Lý do (khi lùi bước)', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/giai-doan`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã chuyển giai đoạn.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowDecision(d, lineId) {
+        const line = (d.lines || []).find((item) => Number(item.id) === Number(lineId));
+        if (!line) return;
+        const decision = line.quyet_dinh || {};
+        const criteria = [
+            ['gia_von', 'Giá vốn'], ['thoi_gian', 'Thời gian'], ['nang_luc', 'Năng lực'],
+            ['chat_luong', 'Chất lượng'], ['von_luu_dong', 'Vốn lưu động'], ['rui_ro', 'Rủi ro'],
+        ];
+        const fields = [
+            { name: 'phuong_an', label: 'Phương án cung ứng', type: 'select', required: true, value: line.phuong_an_cung_ung || 'MAKE', options: { MAKE: 'Tự sản xuất (Make)', BUY: 'Thu mua (Buy)', HYBRID: 'Kết hợp Make + Buy' } },
+            { name: 'nha_cung_cap_id', label: 'Nhà cung cấp (nếu Buy)', type: 'select', value: line.nha_cung_cap_id || '', options: { '': '— Không chọn —', ...flowSupplierOptions() } },
+            { name: 'chi_phi_ke_hoach', label: 'Chi phí kế hoạch (đ)', type: 'number', value: line.chi_phi_ke_hoach || 0 },
+            { name: 'ngay_cam_ket', label: 'Ngày cam kết hoàn thành', type: 'date', value: line.ngay_cam_ket || d.order.ngay_hen_giao || '' },
+        ];
+        criteria.forEach(([key, label]) => {
+            fields.push({ name: `diem_${key}_make`, label: `${label} · Make (0–10)`, type: 'number', min: 0, value: decision[`diem_${key}_make`] ?? 0 });
+            fields.push({ name: `diem_${key}_buy`, label: `${label} · Buy (0–10)`, type: 'number', min: 0, value: decision[`diem_${key}_buy`] ?? 0 });
+        });
+        fields.push({ name: 'ly_do', label: 'Lý do / căn cứ quyết định', type: 'textarea', full: true, value: decision.ly_do || '' });
+        formModal({
+            title: `Phương án cung ứng · Dòng #${line.id}`,
+            eyebrow: 'Make / Buy / Hybrid · 6 tiêu chí',
+            intro: 'Chấm điểm 0–10 cho từng tiêu chí của Make và Buy. Hệ thống lưu điểm trung bình cùng quyết định đã duyệt.',
+            submitText: 'Lưu quyết định',
+            wide: true,
+            fields,
+            onSubmit: async (payload) => {
+                const diem = {};
+                criteria.forEach(([key]) => {
+                    diem[`${key}_make`] = Number(payload[`diem_${key}_make`] || 0);
+                    diem[`${key}_buy`] = Number(payload[`diem_${key}_buy`] || 0);
+                });
+                const body = {
+                    phuong_an: payload.phuong_an,
+                    nha_cung_cap_id: payload.nha_cung_cap_id || null,
+                    chi_phi_ke_hoach: payload.chi_phi_ke_hoach || 0,
+                    ngay_cam_ket: payload.ngay_cam_ket || null,
+                    ly_do: payload.ly_do,
+                    diem,
+                };
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/dong/${line.id}/cung-ung`, { method: 'POST', body });
+                toast(res.message || 'Đã lưu phương án cung ứng.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowReserve(d, lineId) {
+        const line = (d.lines || []).find((item) => Number(item.id) === Number(lineId));
+        if (!line) return;
+        const stock = (ordState.flow.lookups?.stock || [])
+            .filter((row) => Number(row.san_pham_id) === Number(line.san_pham_id) && Number(row.kha_dung) > 0);
+        if (!stock.length) {
+            toast('Chưa có tồn thành phẩm khả dụng cho sản phẩm này.', 'error');
+            return;
+        }
+        const defaultQty = Math.min(Number(line.so_luong_con_lai) || 0, Number(line.ton_kha_dung) || 0);
+        const stockOptions = Object.fromEntries(stock.map((row) => [row.id, `${row.ma_vi_tri || 'Kho'} · ${row.phien_ban_ma || 'Không phiên bản'} · còn ${formatNumber(row.kha_dung, 2)}`]));
+        formModal({
+            title: `Giữ hàng · Dòng #${line.id}`,
+            eyebrow: 'Tồn thành phẩm · Giữ hàng',
+            intro: `Còn cần ${formatNumber(line.so_luong_con_lai, 2)} · Tồn khả dụng ${formatNumber(line.ton_kha_dung, 2)}. Hệ thống tự phân bổ theo lô nếu không chọn vị trí.`,
+            submitText: 'Giữ hàng',
+            fields: [
+                { name: 'so_luong', label: 'Số lượng giữ', type: 'number', required: true, step: '0.001', value: defaultQty > 0 ? defaultQty : '' },
+                { name: 'ton_thanh_pham_id', label: 'Vị trí / lô tồn', type: 'select', options: { '': '— Tự phân bổ —', ...stockOptions } },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/dong/${line.id}/giu-hang`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã giữ hàng.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowHandover(d) {
+        formModal({
+            title: `Tạo bàn giao · ${d.order.ma}`,
+            eyebrow: 'Sales – Supply · TH1–TH5',
+            intro: 'Bàn giao TH2 có checklist bắt buộc. Thời hạn phản hồi mặc định 4 giờ làm việc.',
+            submitText: 'Tạo bàn giao',
+            wide: true,
+            fields: [
+                { name: 'nhom_th', label: 'Nhóm bàn giao', type: 'select', required: true, value: 'TH2', options: flowGroupOptions() },
+                { name: 'nguoi_tiep_nhan_id', label: 'Người tiếp nhận', type: 'select', options: { '': '— Chưa gán —', ...flowEmployeeOptions() } },
+                { name: 'hinh_anh', label: 'Hình ảnh / bản vẽ (TH2)', type: 'text', placeholder: 'Đường dẫn hoặc tên tệp' },
+                { name: 'yeu_cau_dac_biet', label: 'Yêu cầu đặc biệt', type: 'text', value: 'Không' },
+                { name: 'khong_co_hinh_anh', label: 'Chưa có ảnh – Sales sẽ bổ sung', type: 'checkbox', value: 0 },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const body = {
+                    nhom_th: payload.nhom_th,
+                    nguoi_tiep_nhan_id: payload.nguoi_tiep_nhan_id || null,
+                    yeu_cau_dac_biet: payload.yeu_cau_dac_biet,
+                    khong_co_hinh_anh: Number(payload.khong_co_hinh_anh) ? 1 : 0,
+                    noi_dung: { hinh_anh: payload.hinh_anh || '' },
+                    ghi_chu: payload.ghi_chu,
+                };
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/ban-giao`, { method: 'POST', body });
+                toast(res.message || 'Đã tạo bàn giao.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowHandoverResponse(d, handoverId) {
+        const handover = (d.handovers || []).find((h) => Number(h.id) === Number(handoverId));
+        if (!handover) return;
+        formModal({
+            title: `Phản hồi bàn giao ${handover.ma}`,
+            eyebrow: `Sales – Supply · ${handover.nhom_th}`,
+            intro: handover.tieu_de || '',
+            submitText: 'Ghi nhận phản hồi',
+            fields: [
+                { name: 'hanh_dong', label: 'Kết quả xử lý', type: 'select', required: true, value: 'tiep_nhan', options: { tiep_nhan: 'Tiếp nhận hồ sơ', bo_sung: 'Yêu cầu bổ sung', tu_choi: 'Từ chối', dong: 'Đóng bàn giao' } },
+                { name: 'phan_hoi', label: 'Nội dung phản hồi', type: 'textarea', full: true, required: true },
+                { name: 'ghi_chu', label: 'Ghi chú nội bộ', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/ban-giao/${handover.id}/phan-hoi`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã phản hồi bàn giao.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowPayment(d) {
+        const totals = d.totals || {};
+        const depositLeft = Math.max(0, Number(totals.tien_coc_yeu_cau || 0) - Number(totals.coc_da_xac_nhan || 0));
+        const debt = Math.max(0, Number(totals.cong_no || 0));
+        const type = depositLeft > 0 ? 'COC' : 'THANH_TOAN';
+        formModal({
+            title: `Ghi nhận thanh toán · ${d.order.ma}`,
+            eyebrow: 'Kế toán · Thanh toán',
+            intro: `Cọc còn thiếu ${formatMoney(depositLeft)} · Công nợ ${formatMoney(debt)}. Khoản ghi nhận sẽ chờ Kế toán xác nhận.`,
+            submitText: 'Ghi nhận',
+            fields: [
+                { name: 'loai', label: 'Loại giao dịch', type: 'select', required: true, value: type, options: { COC: 'Tiền cọc', THANH_TOAN: 'Thanh toán', TAT_TOAN: 'Tất toán', HOAN: 'Hoàn tiền' } },
+                { name: 'so_tien', label: 'Số tiền (đ)', type: 'number', required: true, value: depositLeft > 0 ? depositLeft : debt },
+                { name: 'phuong_thuc', label: 'Phương thức', type: 'select', required: true, value: 'CHUYEN_KHOAN', options: { TIEN_MAT: 'Tiền mặt', CHUYEN_KHOAN: 'Chuyển khoản', THE: 'Thẻ', KHAC: 'Khác' } },
+                { name: 'thoi_diem', label: 'Ngày ghi nhận', type: 'date', value: todayStr() },
+                { name: 'minh_chung', label: 'Chứng từ / mã giao dịch', type: 'text' },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+                { name: 'xac_nhan_ngay', label: 'Kế toán xác nhận ngay', type: 'checkbox', value: 0 },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/thanh-toan`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã ghi nhận thanh toán.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    async function confirmFlowPayment(paymentId, approve) {
+        const ok = await confirmAction({
+            title: approve ? 'Xác nhận khoản thanh toán?' : 'Từ chối khoản thanh toán?',
+            text: approve ? 'Khoản đã nhận sẽ được cộng vào số đã thanh toán của đơn hàng.' : 'Khoản ghi nhận sẽ không được tính vào công nợ đã thu.',
+            okText: approve ? 'Xác nhận' : 'Từ chối',
+            danger: !approve,
+        });
+        if (!ok) return;
+        try {
+            const res = await api(`/don-hang/quy-trinh/thanh-toan/${paymentId}/xac-nhan`, { method: 'POST', body: { dong_y: approve } });
+            toast(res.message || 'Đã xử lý thanh toán.');
+            if (ordState.flow.currentId) await flowRefreshDetail(ordState.flow.currentId);
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    async function releaseFlowHold(holdId) {
+        const ok = await confirmAction({ title: 'Nhả giữ hàng?', text: 'Số lượng giữ sẽ trả lại tồn khả dụng của sản phẩm.', okText: 'Nhả giữ' });
+        if (!ok) return;
+        try {
+            const res = await api(`/don-hang/quy-trinh/giu-hang/${holdId}/nha`, { method: 'POST', body: {} });
+            toast(res.message || 'Đã nhả giữ hàng.');
+            if (ordState.flow.currentId) await flowRefreshDetail(ordState.flow.currentId);
+        } catch (error) {
+            toast(error.message, 'error');
+        }
+    }
+
+    function openFlowDelivery(d) {
+        const openLines = (d.lines || []).filter((line) => Number(line.so_luong_con_lai) > 0);
+        if (!openLines.length) {
+            toast('Các dòng đơn đã giao đủ số lượng.', 'error');
+            return;
+        }
+        const fields = [
+            { name: 'ngay_giao', label: 'Ngày giao', type: 'date', required: true, value: todayStr() },
+            { name: 'hinh_thuc', label: 'Hình thức giao', type: 'select', required: true, value: 'XE_CONG_TY', options: { KHACH_TU_NHAN: 'Khách tự nhận', SALES_GIAO: 'Sales trực tiếp giao', XE_CONG_TY: 'Xe công ty giao / lắp đặt', THUE_NGOAI: 'Thuê vận tải', NCC_GIAO_THANG: 'NCC giao thẳng' } },
+            { name: 'nguoi_nhan', label: 'Người nhận', type: 'text' },
+            { name: 'minh_chung', label: 'Biên bản / chứng từ', type: 'text' },
+            { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+        ];
+        openLines.forEach((line) => {
+            fields.push({
+                name: `line_${line.id}`,
+                label: `${line.san_pham_ma || line.san_pham_ten || 'Dòng #' + line.id} · còn ${formatNumber(line.so_luong_con_lai, 2)}`,
+                type: 'number',
+                min: 0,
+                value: 0,
+            });
+        });
+        formModal({
+            title: `Giao hàng · ${d.order.ma}`,
+            eyebrow: 'Giao hàng · Nhiều đợt',
+            intro: 'Nhập số lượng cho từng dòng cần giao trong đợt này. Hệ thống trừ giữ hàng thành phẩm theo FIFO.',
+            submitText: 'Ghi nhận giao hàng',
+            wide: true,
+            fields,
+            onSubmit: async (payload) => {
+                const items = openLines
+                    .map((line) => ({ don_hang_san_pham_id: line.id, so_luong: Number(payload[`line_${line.id}`] || 0) }))
+                    .filter((item) => item.so_luong > 0);
+                if (!items.length) throw new Error('Cần nhập số lượng giao cho ít nhất một dòng.');
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/giao-hang`, {
+                    method: 'POST',
+                    body: { ngay_giao: payload.ngay_giao, hinh_thuc: payload.hinh_thuc, nguoi_nhan: payload.nguoi_nhan, minh_chung: payload.minh_chung, ghi_chu: payload.ghi_chu, items },
+                });
+                toast(res.message || 'Đã ghi nhận giao hàng.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowAcceptance(d, deliveryId) {
+        const delivery = (d.deliveries || []).find((g) => Number(g.id) === Number(deliveryId));
+        if (!delivery) return;
+        formModal({
+            title: `Nghiệm thu ${delivery.ma}`,
+            eyebrow: `Giao hàng · Đợt ${delivery.dot}`,
+            intro: `Ngày giao ${formatDate(delivery.ngay_giao)} · ${formatNumber(delivery.so_luong, 2)} sản phẩm.`,
+            submitText: 'Ghi nhận nghiệm thu',
+            fields: [
+                { name: 'ket_qua', label: 'Kết quả nghiệm thu', type: 'select', required: true, value: 'DAT', options: { DAT: 'Đạt', KHONG_DAT: 'Không đạt' } },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'textarea', full: true },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/giao-hang/${delivery.id}/nghiem-thu`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã ghi nhận nghiệm thu.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
+    }
+
+    function openFlowAfterSales(d) {
+        const productOptions = Object.fromEntries((d.lines || [])
+            .filter((line) => line.san_pham_id)
+            .map((line) => [line.san_pham_id, `${line.san_pham_ma || ''} · ${line.san_pham_ten || ''}`]));
+        formModal({
+            title: `Ghi nhận sau bán · ${d.order.ma}`,
+            eyebrow: 'Đổi trả & bảo hành · Phân loại nguyên nhân',
+            intro: 'Hồ sơ được gắn đơn hàng, khách hàng và đầu mối xử lý theo nguyên nhân.',
+            submitText: 'Tạo hồ sơ',
+            wide: true,
+            fields: [
+                { name: 'loai', label: 'Loại hồ sơ', type: 'select', required: true, value: 'BAO_HANH', options: { BAO_HANH: 'Bảo hành', DOI_TRA: 'Đổi trả' } },
+                { name: 'nhom_nguyen_nhan', label: 'Nhóm nguyên nhân', type: 'select', required: true, value: 'LOI_SAN_XUAT', options: flowCauseOptions() },
+                { name: 'san_pham_id', label: 'Sản phẩm', type: 'select', options: { '': '— Không gắn sản phẩm —', ...productOptions } },
+                { name: 'muc_do', label: 'Mức độ', type: 'select', value: 'TRUNG_BINH', options: { THAP: 'Thấp', TRUNG_BINH: 'Trung bình', CAO: 'Cao' } },
+                { name: 'tieu_de', label: 'Tiêu đề phản ánh', type: 'text', required: true },
+                { name: 'ngay_tiep_nhan', label: 'Ngày tiếp nhận', type: 'date', value: todayStr() },
+                { name: 'han_xu_ly', label: 'Hạn xử lý', type: 'date', value: addDays(todayStr(), 7) },
+                { name: 'chi_phi_uoc_tinh', label: 'Chi phí ước tính (đ)', type: 'number', value: 0 },
+                { name: 'mo_ta', label: 'Mô tả phản ánh', type: 'textarea', full: true },
+                { name: 'hien_trang', label: 'Hiện trạng', type: 'textarea', full: true },
+                { name: 'bang_chung', label: 'Bằng chứng', type: 'text' },
+                { name: 'ket_luan', label: 'Kết luận / hướng xử lý', type: 'textarea', full: true },
+                { name: 'ghi_chu', label: 'Ghi chú', type: 'text' },
+            ],
+            onSubmit: async (payload) => {
+                const res = await api(`/don-hang/quy-trinh/${d.order.id}/sau-ban`, { method: 'POST', body: payload });
+                toast(res.message || 'Đã tạo hồ sơ sau bán.');
+                await flowRefreshDetail(d.order.id);
+            },
+        });
     }
 
     /* ---------------------------------------------------------------------
