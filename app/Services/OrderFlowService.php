@@ -17,7 +17,7 @@ class OrderFlowService
 
     public function stats(): array
     {
-        $orders = DB::table('don_hang')->where('deleted', 0);
+        $orders = DB::table('don_hang')->where('deleted', 0)->where('phien_ban_quy_trinh','<>','XUONG');
         $open = (clone $orders)->whereNotIn('trang_thai', ['DA_GIAO', 'HUY'])->count();
         $late = (clone $orders)->whereNotIn('trang_thai', ['DA_GIAO', 'HUY'])
             ->whereNotNull('ngay_hen_giao')->whereDate('ngay_hen_giao', '<', now()->toDateString())->count();
@@ -37,6 +37,7 @@ class OrderFlowService
     public function board(array $filters = []): array
     {
         $query = DB::table('don_hang as d')
+            ->where('d.phien_ban_quy_trinh','<>','XUONG')
             ->leftJoin('khach_hang as k', 'k.id', '=', 'd.khach_hang_id')
             ->leftJoin('nhan_vien as nv', 'nv.id', '=', 'd.nguoi_phu_trach_id')
             ->leftJoin('yeu_cau as y', 'y.id', '=', 'd.yeu_cau_id')
@@ -134,6 +135,7 @@ class OrderFlowService
 
     public function detail(int $id): array
     {
+        app(OrderService::class)->guardWorkshop($id);
         $order = DB::table('don_hang as d')
             ->leftJoin('khach_hang as k', 'k.id', '=', 'd.khach_hang_id')
             ->leftJoin('nhan_vien as nv', 'nv.id', '=', 'd.nguoi_phu_trach_id')
@@ -1304,6 +1306,7 @@ class OrderFlowService
         if (! $delivery) {
             throw ValidationException::withMessages(['id' => 'Phiếu giao hàng không tồn tại.']);
         }
+        app(OrderService::class)->guardWorkshop((int) $delivery->don_hang_id);
         DB::table('giao_hang_don_hang')->where('id', $deliveryId)->update([
             'ket_qua_nghiem_thu' => $result,
             'ghi_chu' => $data['ghi_chu'] ?? $delivery->ghi_chu,
@@ -1389,7 +1392,7 @@ class OrderFlowService
                 'mo_ta' => $data['mo_ta'] ?? null,
                 'hien_trang' => $data['hien_trang'] ?? null,
                 'bang_chung' => $data['bang_chung'] ?? null,
-                'ben_yeu_cau' => $data['ben_yeu_cau'] ?? 'Khách hàng',
+                'ben_yeu_cau' => $data['ben_yeu_cau'] ?? 'KHACH_HANG',
                 'ngay_tiep_nhan' => $received,
                 'han_xu_ly' => $due,
                 'trang_thai' => 'MOI',
@@ -1710,6 +1713,7 @@ class OrderFlowService
 
     protected function orderOrFail(int $id, bool $lock = false): array
     {
+        app(OrderService::class)->guardWorkshop($id);
         $query = DB::table('don_hang')->where('id', $id)->where('deleted', 0);
         if ($lock) {
             $query->lockForUpdate();

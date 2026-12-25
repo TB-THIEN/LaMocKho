@@ -108,7 +108,7 @@ class IntakeService
 
             return ['id' => $id, 'message' => 'Đã cập nhật chính sách tiếp nhận.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('TN-CS-', 'tiep_nhan_chinh_sach');
+        $ma = $this->nextCode('TN-CS-', 'tiep_nhan_chinh_sach');
         if (DB::table('tiep_nhan_chinh_sach')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã chính sách đã tồn tại.']);
         }
@@ -233,7 +233,7 @@ class IntakeService
             return ['id' => $id, 'message' => 'Đã cập nhật hồ sơ tiếp nhận và tính lại biên lợi nhuận.'];
         }
 
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('TN-HS-', 'tiep_nhan_ho_so');
+        $ma = $this->nextCode('TN-HS-', 'tiep_nhan_ho_so');
         if (DB::table('tiep_nhan_ho_so')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã hồ sơ đã tồn tại.']);
         }
@@ -497,7 +497,7 @@ class IntakeService
             return ['id' => $id, 'message' => 'Đã ghi nhận thay đổi cam kết và mở đánh giá lại hồ sơ.'];
         }
 
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('TN-CK-', 'tiep_nhan_cam_ket');
+        $ma = $this->nextCode('TN-CK-', 'tiep_nhan_cam_ket');
         if (DB::table('tiep_nhan_cam_ket')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã cam kết đã tồn tại.']);
         }

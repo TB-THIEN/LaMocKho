@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Support\Lamoc;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 
@@ -34,6 +35,7 @@ class ResourceValidator
                 $rule[] = 'min:6';
                 $rules[$name] = $rule;
                 $attributes[$name] = $resource['labels'][$name] ?? Lamoc::label($name);
+
                 continue;
             }
 
@@ -74,6 +76,10 @@ class ResourceValidator
         }
 
         $validated = Validator::make($data, $rules, $this->messages(), $attributes)->validate();
+        if ($table === 'tai_khoan') {
+            $current = $id ? (array) DB::table($table)->find($id, ['vai_tro_chinh', 'nhan_vien_id']) : [];
+            $validated['nhan_vien_id'] = AdminService::workerLink($validated + $current);
+        }
 
         if (isset($validated['mat_khau']) && $validated['mat_khau'] === '') {
             unset($validated['mat_khau']);

@@ -112,6 +112,19 @@ class ResourceController extends Controller
         return response()->json(['data' => $row]);
     }
 
+    private function guardWorkshop(string $table, array $row): void
+    {
+        if ($table === 'lich_su_gia' && ($row['doi_tuong'] ?? null) === 'DON_HANG') {
+            $this->orders->guardWorkshop((int) ($row['doi_tuong_id'] ?? 0));
+        }
+        if (in_array($table, ['lenh_nhu_cau','lenh_cong','lenh_nvl','nhat_ky_cong','kiem_tra','ban_giao','giu_vat_tu'], true) && !empty($row['lenh_id'])) {
+            abort_if(DB::table('xuong_dong')->where('lenh_id', $row['lenh_id'])->exists(), 422, 'Chỉ cập nhật lệnh đặt làm tại chi tiết đơn xưởng.');
+        }
+        if (in_array($table,['don_hang','don_hang_san_pham','lenh','giao_hang_don_hang'],true)) {
+            $this->orders->guardWorkshop((int) ($row[$table === 'don_hang' ? 'id' : 'don_hang_id'] ?? 0));
+        }
+    }
+
     public function store(Request $request, string $key): JsonResponse
     {
         $resource = $this->resourceOrFail($key);
@@ -121,6 +134,7 @@ class ResourceController extends Controller
         $this->guardPdmWrite($resource['table'], $request->filled('phien_ban_id') ? (int) $request->input('phien_ban_id') : null);
 
         $data = $this->validator->validate($resource, $request->all(), null, true);
+        $this->guardWorkshop($resource['table'], $data);
         $row = $this->service->create($resource, $data, auth()->user());
 
         if ($resource['table'] === 'don_hang_san_pham') {
@@ -157,6 +171,8 @@ class ResourceController extends Controller
         }
 
         $data = $this->validator->validate($resource, $request->all(), $id, false);
+        $this->guardWorkshop($resource['table'], $existing);
+        $this->guardWorkshop($resource['table'], $data + $existing);
         $row = $this->service->update($resource, $id, $data, $user);
 
         if ($resource['table'] === 'don_hang_san_pham') {
@@ -197,6 +213,7 @@ class ResourceController extends Controller
             $this->guardPdmWrite($resource['table'], (int) ($existing['phien_ban_id'] ?? 0));
         }
 
+        $this->guardWorkshop($resource['table'], $existing);
         $ok = $this->service->delete($resource, $id, $user);
         abort_if(! $ok, 500, 'Không thể xóa bản ghi.');
 

@@ -280,7 +280,7 @@ class PricingService
                 $quoteId = $id;
                 $message = 'Đã cập nhật báo giá.';
             } else {
-                $payload['ma'] = $data['ma'] ?? $this->nextCode('bao_gia', 'ma', 'BG');
+                $payload['ma'] = $this->nextCode('bao_gia', 'ma', 'BG');
                 $payload['trang_thai'] = 'NHAP';
                 $payload['phien_ban_so'] = 1;
                 $payload['deleted'] = 0;

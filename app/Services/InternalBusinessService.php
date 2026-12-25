@@ -287,10 +287,7 @@ class InternalBusinessService
                 return ['id' => $id, 'message' => 'Đã cập nhật giá nội bộ.'];
             }
 
-            $ma = trim((string) ($data['ma'] ?? ''));
-            if ($ma === '') {
-                $ma = $this->nextCode('NB-GIA-', 'noi_bo_gia');
-            }
+            $ma = $this->nextCode('NB-GIA-', 'noi_bo_gia');
             if (DB::table('noi_bo_gia')->where('ma', $ma)->exists()) {
                 throw ValidationException::withMessages(['ma' => 'Mã giá nội bộ đã tồn tại.']);
             }
@@ -517,7 +514,7 @@ class InternalBusinessService
                 throw ValidationException::withMessages(['gia_ap_dung' => 'Giá áp dụng phải bằng giá đã duyệt.']);
             }
 
-            $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-NT-', 'noi_bo_nghiem_thu');
+            $ma = $this->nextCode('NB-NT-', 'noi_bo_nghiem_thu');
             if (DB::table('noi_bo_nghiem_thu')->where('ma', $ma)->exists()) {
                 throw ValidationException::withMessages(['ma' => 'Mã nghiệm thu đã tồn tại.']);
             }
@@ -627,7 +624,7 @@ class InternalBusinessService
             return ['id' => $id, 'message' => 'Đã cập nhật chi phí.'];
         }
 
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-CP-', 'noi_bo_chi_phi');
+        $ma = $this->nextCode('NB-CP-', 'noi_bo_chi_phi');
         if (DB::table('noi_bo_chi_phi')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã chi phí đã tồn tại.']);
         }
@@ -738,7 +735,7 @@ class InternalBusinessService
 
             return ['id' => $id, 'message' => 'Đã cập nhật tham chiếu thương mại.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-TM-', 'noi_bo_tham_chieu');
+        $ma = $this->nextCode('NB-TM-', 'noi_bo_tham_chieu');
         if (DB::table('noi_bo_tham_chieu')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã tham chiếu đã tồn tại.']);
         }
@@ -769,7 +766,7 @@ class InternalBusinessService
     public function saveCategory(array $data, object $user, ?int $id = null): array
     {
         $this->assertFinance($user);
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-NHOM-', 'co_cau_danh_muc');
+        $ma = $this->nextCode('NB-NHOM-', 'co_cau_danh_muc');
         $ten = trim((string) ($data['ten'] ?? ''));
         if ($ten === '') {
             throw ValidationException::withMessages(['ten' => 'Bắt buộc nhập tên nhóm chi phí.']);
@@ -861,7 +858,7 @@ class InternalBusinessService
 
             return ['id' => $id, 'message' => 'Đã cập nhật dòng dự toán.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-DT-', 'co_cau_du_toan');
+        $ma = $this->nextCode('NB-DT-', 'co_cau_du_toan');
         if (DB::table('co_cau_du_toan')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã dự toán đã tồn tại.']);
         }
@@ -928,7 +925,7 @@ class InternalBusinessService
 
             return ['id' => $id, 'message' => 'Đã cập nhật chính sách biên lợi nhuận.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('NB-CS-', 'bien_loi_nhuan_chinh_sach');
+        $ma = $this->nextCode('NB-CS-', 'bien_loi_nhuan_chinh_sach');
         if (DB::table('bien_loi_nhuan_chinh_sach')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã chính sách đã tồn tại.']);
         }

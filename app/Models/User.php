@@ -12,6 +12,10 @@ class User extends Authenticatable
 
     protected $table = 'tai_khoan';
 
+    public const CREATED_AT = 'created_date';
+
+    public const UPDATED_AT = 'updated_date';
+
     protected $fillable = [
         'ten_dang_nhap',
         'mat_khau',

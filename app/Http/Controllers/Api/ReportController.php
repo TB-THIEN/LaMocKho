@@ -28,7 +28,6 @@ class ReportController extends Controller
                 UNION SELECT YEAR(ngay_gd) FROM giao_dich_kho WHERE deleted = 0 AND ngay_gd IS NOT NULL
                 UNION SELECT YEAR(ngay_bat_dau) FROM lenh WHERE deleted = 0 AND ngay_bat_dau IS NOT NULL
                 UNION SELECT YEAR(ngay_ban_giao) FROM ban_giao WHERE deleted = 0 AND ngay_ban_giao IS NOT NULL
-                UNION SELECT YEAR(ngay_du_lieu) FROM kpi_snapshot WHERE deleted = 0 AND ngay_du_lieu IS NOT NULL
                 UNION SELECT YEAR(ngay_dat) FROM don_hang WHERE deleted = 0 AND ngay_dat IS NOT NULL
                 UNION SELECT YEAR(ngay_hen_giao) FROM don_hang WHERE deleted = 0 AND ngay_hen_giao IS NOT NULL
             ) AS x
@@ -55,7 +54,6 @@ class ReportController extends Controller
             'ton-kho' => $this->stockBySpec(),
             'tien-do-lenh' => $this->workOrderProgress(),
             'ban-giao-thang' => $this->deliveryByMonth($from, $to),
-            'hieu-qua-kpi' => $this->kpiEffectiveness(),
             'rui-ro-giao-hang' => $this->deliveryRisk(),
             default => [[], []],
         };
@@ -206,50 +204,6 @@ class ReportController extends Controller
                 $row['tien_do'] = (float) $row['phan_bo'] > 0
                     ? min(100, round((float) $row['da_nhan'] / (float) $row['phan_bo'] * 100, 1))
                     : 0;
-
-                return $row;
-            })->all();
-
-        return [$columns, $rows];
-    }
-
-    protected function kpiEffectiveness(): array
-    {
-        $columns = [
-            ['name' => 'ky', 'label' => 'Kỳ', 'type' => 'text'],
-            ['name' => 'chi_so', 'label' => 'Chỉ số', 'type' => 'text'],
-            ['name' => 'doi_tuong', 'label' => 'Đối tượng', 'type' => 'text'],
-            ['name' => 'ket_qua', 'label' => 'Giá trị', 'type' => 'decimal'],
-            ['name' => 'don_vi', 'label' => 'Đơn vị', 'type' => 'text'],
-            ['name' => 'trang_thai', 'label' => 'Nguồn dữ liệu', 'type' => 'text'],
-            ['name' => 'ngay_du_lieu', 'label' => 'Ngày dữ liệu', 'type' => 'date'],
-        ];
-
-        $scopes = Lamoc::config('option_sets.kpi_scope', []);
-        $states = Lamoc::config('option_sets.kpi_data_state', []);
-
-        $latest = DB::table('kpi_snapshot')
-            ->where('deleted', 0)
-            ->groupBy('kpi_definition_id', 'ky', 'doi_tuong')
-            ->selectRaw('MAX(id) as id');
-
-        $rows = DB::table('kpi_snapshot as s')
-            ->joinSub($latest, 'x', fn ($join) => $join->on('x.id', '=', 's.id'))
-            ->join('kpi_definition as d', function ($join) {
-                $join->on('d.id', '=', 's.kpi_definition_id')->where('d.deleted', 0);
-            })
-            ->orderByDesc('s.ngay_du_lieu')
-            ->orderByDesc('s.id')
-            ->limit(500)
-            ->get([
-                's.ky', 's.doi_tuong', 's.doi_tuong_ten', 's.gia_tri as ket_qua',
-                's.trang_thai_du_lieu', 's.ngay_du_lieu', 'd.ten as chi_so', 'd.don_vi',
-            ])
-            ->map(function ($row) use ($scopes, $states) {
-                $row = (array) $row;
-                $scope = $scopes[$row['doi_tuong']] ?? $row['doi_tuong'];
-                $row['doi_tuong'] = $row['doi_tuong_ten'] ? $scope.' · '.$row['doi_tuong_ten'] : $scope;
-                $row['trang_thai'] = $states[$row['trang_thai_du_lieu']] ?? $row['trang_thai_du_lieu'];
 
                 return $row;
             })->all();

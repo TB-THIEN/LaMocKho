@@ -917,12 +917,22 @@
         }
 
         let control = '';
-        if (field.type === 'select') {
+        if (field.dependent_ref) {
+            const current = value === null || value === undefined ? '' : String(value);
+            const parent = field.dependent_ref.field;
+            control = `<select id="${id}" name="${field.name}" data-dependent-ref="${esc(parent)}" data-dep-map="${esc(JSON.stringify(field.dependent_ref.map || {}))}" data-value="${esc(current)}" ${required ? 'required' : ''} disabled>
+                <option value="">— Chọn đối tượng trước —</option>
+            </select>`;
+        } else if (field.type === 'select') {
             const current = value === null || value === undefined ? '' : String(value);
             if (field.options) {
+                const entries = Object.entries(field.options);
+                const hasCurrent = current === '' || entries.some(([optionValue]) => String(optionValue) === current);
+                const currentOption = hasCurrent ? '' : `<option value="${esc(current)}" selected>${esc(current)} (giá trị hiện tại)</option>`;
                 control = `<select id="${id}" name="${field.name}" ${required ? 'required' : ''}>
                     <option value="">— Chọn —</option>
-                    ${Object.entries(field.options).map(([optionValue, label]) => `<option value="${esc(optionValue)}" ${String(optionValue) === current ? 'selected' : ''}>${esc(label)}</option>`).join('')}
+                    ${currentOption}
+                    ${entries.map(([optionValue, label]) => `<option value="${esc(optionValue)}" ${String(optionValue) === current ? 'selected' : ''}>${esc(label)}</option>`).join('')}
                 </select>`;
             } else {
                 control = `<select id="${id}" name="${field.name}" data-ref="${field.name}" data-value="${esc(current)}" ${required ? 'required' : ''} disabled>
@@ -1049,6 +1059,44 @@
                 select.disabled = false;
                 toast(error.message, 'error');
             }
+        });
+
+        $$('select[data-dependent-ref]', form).forEach((select) => {
+            const parentName = select.dataset.dependentRef;
+            const map = JSON.parse(select.dataset.depMap || '{}');
+            const parent = form.elements[parentName];
+            const current = select.dataset.value || '';
+            let token = 0;
+            const load = async () => {
+                const refField = map[parent ? parent.value : ''] || '';
+                const my = ++token;
+                if (!refField) {
+                    select.innerHTML = '<option value="">— Chọn đối tượng để tải danh sách —</option>';
+                    select.disabled = true;
+                    return;
+                }
+                select.disabled = true;
+                select.innerHTML = '<option value="">— Đang tải —</option>';
+                try {
+                    const data = await api(`/resources/${encodeURIComponent(resourceState.key)}/options/${encodeURIComponent(refField)}`);
+                    if (my !== token) return;
+                    select.innerHTML = '<option value="">— Chọn —</option>' + (data.options || []).map((option) => {
+                        const label = option.code ? `${option.code} · ${option.label}` : option.label;
+                        return `<option value="${esc(option.id)}">${esc(label)}</option>`;
+                    }).join('');
+                    select.value = select.dataset.value || '';
+                    select.disabled = false;
+                } catch (error) {
+                    if (my !== token) return;
+                    select.innerHTML = '<option value="">Không tải được danh sách</option>';
+                    select.disabled = false;
+                }
+            };
+            parent?.addEventListener('change', () => {
+                select.dataset.value = '';
+                load();
+            });
+            load();
         });
     }
 
@@ -1478,11 +1526,11 @@
 
     /* Ô tìm kiếm lọc nhanh bảng trên từng trang (trang bảng dữ liệu đã có ô riêng). */
     function initPageSearch() {
-        if ($('#resource-search') || $('#page-search')) return;
+        if ($('#resource-search') || $('#page-search') || $('#workshop')) return;
 
         // Các workspace đã có ô tìm riêng trong bảng: bỏ ô đó, chỉ giữ ô tìm phía trên.
         const stripRoots = [
-            '#evaluation-root', '#warehouse-root', '#hr-root', '#aps-root',
+            '#warehouse-root', '#hr-root', '#aps-root',
             '#orders-root', '#pricing-root', '#quality-root', '#warranty-root',
             '#internal-root', '#intake-root', '#finance-root', '#admin-root',
         ];
@@ -1607,6 +1655,7 @@
         if ($('#resource-root')) initResource();
         initPageSearch();
         if ($('#dashboard-root')) initDashboard();
+        document.addEventListener('workshop:updated', initDashboard);
         if ($('#reports-root')) initReports();
     });
 })();

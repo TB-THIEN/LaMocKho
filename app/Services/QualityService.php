@@ -148,6 +148,10 @@ class QualityService
     {
         return DB::transaction(function () use ($data, $user, $id) {
             $lenhId = (int) ($data['lenh_id'] ?? 0);
+            $previous = $id ? DB::table('kiem_tra')->where('id', $id)->value('lenh_id') : null;
+            if (DB::table('xuong_dong')->whereIn('lenh_id', [$lenhId, $previous])->exists()) {
+                throw ValidationException::withMessages(['lenh_id' => 'Ghi QC tại chi tiết đơn xưởng để cập nhật sản lượng và trả sửa.']);
+            }
             $work = DB::table('lenh')->where('id', $lenhId)->where('deleted', 0)->first();
             if (! $work) {
                 throw ValidationException::withMessages(['lenh_id' => 'Lệnh sản xuất không tồn tại.']);
@@ -218,7 +222,7 @@ class QualityService
                 $inspectionId = $id;
                 $message = 'Đã cập nhật phiếu kiểm tra.';
             } else {
-                $payload['ma'] = $data['ma'] ?? $this->nextCode('kiem_tra', 'ma', 'KT');
+                $payload['ma'] = $this->nextCode('kiem_tra', 'ma', 'KT');
                 $payload['deleted'] = 0;
                 $payload['created_date'] = now();
                 $payload['created_user'] = $user->id;
@@ -241,6 +245,9 @@ class QualityService
     {
         return DB::transaction(function () use ($inspectionId, $data, $user) {
             $inspection = DB::table('kiem_tra')->where('id', $inspectionId)->where('deleted', 0)->lockForUpdate()->first();
+            if ($inspection && DB::table('xuong_dong')->where('lenh_id', $inspection->lenh_id)->exists()) {
+                throw ValidationException::withMessages(['id' => 'Ghi lỗi tại phần trả sửa của đơn xưởng.']);
+            }
             if (! $inspection) {
                 throw ValidationException::withMessages(['id' => 'Phiếu kiểm tra không tồn tại.']);
             }
@@ -255,7 +262,7 @@ class QualityService
 
             $id = DB::table('loi_chat_luong')->insertGetId([
                 'kiem_tra_id' => $inspectionId,
-                'ma_loi' => $data['ma_loi'] ?? $this->nextCode('loi_chat_luong', 'ma_loi', 'L'),
+                'ma_loi' => $this->nextCode('loi_chat_luong', 'ma_loi', 'L'),
                 'mo_ta' => $data['mo_ta'] ?? 'Lỗi chất lượng',
                 'nguyen_nhan' => $data['nguyen_nhan'] ?? null,
                 'so_luong' => round($qty, 3),
@@ -363,6 +370,9 @@ class QualityService
     {
         return DB::transaction(function () use ($data, $user) {
             $lenhId = (int) ($data['lenh_id'] ?? 0);
+            if (DB::table('xuong_dong')->where('lenh_id', $lenhId)->exists()) {
+                throw ValidationException::withMessages(['lenh_id' => 'Bàn giao tại chi tiết đơn xưởng.']);
+            }
             $work = DB::table('lenh')->where('id', $lenhId)->where('deleted', 0)->lockForUpdate()->first();
             if (! $work) {
                 throw ValidationException::withMessages(['lenh_id' => 'Lệnh sản xuất không tồn tại.']);
@@ -396,7 +406,7 @@ class QualityService
             }
 
             $id = DB::table('ban_giao')->insertGetId([
-                'ma' => $data['ma'] ?? $this->nextCode('ban_giao', 'ma', 'BG'),
+                'ma' => $this->nextCode('ban_giao', 'ma', 'BG'),
                 'lenh_id' => $lenhId,
                 'kiem_tra_id' => $inspectionId,
                 'so_thu_tu' => ! empty($data['so_thu_tu']) ? (int) $data['so_thu_tu'] : null,
@@ -677,7 +687,7 @@ class QualityService
                 $incidentId = $id;
                 $message = 'Đã cập nhật phát sinh.';
             } else {
-                $payload['ma'] = $data['ma'] ?? $this->nextCode('phat_sinh', 'ma', 'PS');
+                $payload['ma'] = $this->nextCode('phat_sinh', 'ma', 'PS');
                 $payload['trang_thai'] = 'MO';
                 $payload['deleted'] = 0;
                 $payload['created_date'] = now();
