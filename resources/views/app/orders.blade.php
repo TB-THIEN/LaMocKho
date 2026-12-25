@@ -12,6 +12,10 @@
                 <p>Từ yêu cầu → đơn hàng → lệnh sản xuất: phân bổ sản lượng, bung nhu cầu vật tư và giờ công theo BOM đã duyệt.</p>
             </div>
             <div class="page-actions">
+                @if(in_array(auth()->user()->vai_tro_chinh,['ADMIN','QUAN_LY','SALE']))
+                    <a class="btn btn-primary" href="{{ route('dashboard') }}#tao-don">Tạo đơn đặt làm</a>
+                @endif
+                <a class="btn btn-outline" href="{{ route('dashboard') }}">Tiến độ xưởng</a>
                 <a class="btn btn-ghost btn-data-table" href="{{ route('module', ['module' => 'don-hang', 'resource' => 'yeu-cau']) }}">Bảng dữ liệu</a>
             </div>
         </div>
@@ -19,7 +23,7 @@
         <nav class="tabs ws-tabs" id="orders-tabs">
             <button type="button" class="tab is-active" data-tab="requests">Yêu cầu</button>
             <button type="button" class="tab" data-tab="orders">Đơn hàng</button>
-            <button type="button" class="tab" data-tab="flow">Quy trình 9 bước</button>
+            <button type="button" class="tab" data-tab="flow">Quy trình cũ · 9 bước</button>
             <button type="button" class="tab" data-tab="work">Lệnh sản xuất</button>
             <button type="button" class="tab" data-tab="customers">Khách hàng</button>
         </nav>

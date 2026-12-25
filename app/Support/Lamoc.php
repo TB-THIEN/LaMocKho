@@ -36,6 +36,9 @@ class Lamoc
         if (! $user) {
             return false;
         }
+        if ($user->vai_tro_chinh === 'XUONG') {
+            return $moduleKey === 'dashboard';
+        }
         if (($user->vai_tro_chinh ?? null) === 'ADMIN') {
             return true;
         }

@@ -128,6 +128,7 @@ class ResourceService
     {
         $table = $resource['table'];
         $values = $this->normalize($table, $resource, $data, true);
+        $values = $this->autoCodes($table, $values);
 
         $values['deleted'] = 0;
         $values['created_date'] = now();
@@ -213,6 +214,49 @@ class ResourceService
         }
 
         return $values;
+    }
+
+    protected function autoCodes(string $table, array $values): array
+    {
+        if ($table === 'ky_ke_toan') {
+            $date = \Illuminate\Support\Carbon::parse($values['ngay_bat_dau'] ?? now());
+            $values['ma'] = match ($values['loai_ky'] ?? 'THANG') {
+                'NAM' => $date->format('Y'), 'QUY' => $date->format('Y').'-Q'.$date->quarter,
+                default => $date->format('Y-m'),
+            };
+            if (DB::table($table)->where('ma', $values['ma'])->exists()) {
+                throw \Illuminate\Validation\ValidationException::withMessages(['ngay_bat_dau' => 'Kỳ kế toán đã tồn tại.']);
+            }
+        }
+        $columns = $this->schema->tableColumns($table);
+        foreach (['ma', 'ma_lo', 'ma_loi', 'ma_gd'] as $codeColumn) {
+            if (in_array($codeColumn, $columns, true) && empty($values[$codeColumn])) {
+                $values[$codeColumn] = $this->nextAutoCode($table, $codeColumn);
+            }
+        }
+
+        return $values;
+    }
+
+    protected function nextAutoCode(string $table, string $column): string
+    {
+        $overrides = [
+            'lenh' => 'LX', 'lo_vat_tu' => 'LO', 'don_hang' => 'DH', 'yeu_cau' => 'YC',
+            'nhan_vien' => 'NV', 'khach_hang' => 'KH', 'nha_cung_cap' => 'NCC',
+            'san_pham' => 'SP', 'bien_the' => 'BT', 'phien_ban' => 'PB', 'loi_chat_luong' => 'L',
+        ];
+        $prefix = $overrides[$table] ?? strtoupper(substr(implode('', array_map(
+            fn ($part) => mb_substr($part, 0, 1), explode('_', $table)
+        )), 0, 4));
+
+        $base = $prefix . '-' . now()->format('ymd') . '-';
+        $n = DB::table($table)->where($column, 'like', $base . '%')->count() + 1;
+        do {
+            $code = $base . str_pad((string) $n, 3, '0', STR_PAD_LEFT);
+            $n++;
+        } while (DB::table($table)->where($column, $code)->exists());
+
+        return $code;
     }
 
     protected function safeLogPayload(array $resource, array $values): array

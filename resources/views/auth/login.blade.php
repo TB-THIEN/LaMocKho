@@ -4,9 +4,7 @@
 
 @section('content')
     <div class="auth-head">
-        <span class="eyebrow">Chào mừng trở lại</span>
         <h2>Đăng nhập xưởng</h2>
-        <p>Dùng tên đăng nhập nội bộ do quản trị viên cấp.</p>
     </div>
 
     @if(session('status'))
@@ -55,5 +53,4 @@
         </button>
     </form>
 
-    <p class="auth-switch">Cần cấp lại quyền truy cập? Liên hệ quản trị viên hệ thống.</p>
 @endsection

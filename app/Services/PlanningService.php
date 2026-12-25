@@ -250,6 +250,7 @@ class PlanningService
     public function createWorklog(array $data, object $user): array
     {
         $payload = $this->validateWorklog($data);
+        $this->guardBatchHours($payload['lenh_id'] ?? null);
         $payload['deleted'] = 0;
         $payload['created_date'] = now();
         $payload['created_user'] = $user->id;
@@ -268,6 +269,7 @@ class PlanningService
             throw ValidationException::withMessages(['id' => 'Không tìm thấy dòng nhật ký công.']);
         }
         $payload = $this->validateWorklog($data, $row);
+        $this->guardBatchHours($row->lenh_id, $payload['lenh_id'] ?? null);
         $payload['updated_date'] = now();
         $payload['updated_user'] = $user->id;
         DB::table('nhat_ky_cong')->where('id', $id)->update($payload);
@@ -278,6 +280,7 @@ class PlanningService
 
     public function deleteWorklog(int $id, object $user): array
     {
+        $this->guardBatchHours(DB::table('nhat_ky_cong')->where('id', $id)->value('lenh_id'));
         DB::table('nhat_ky_cong')->where('id', $id)->update([
             'deleted' => 1,
             'updated_date' => now(),
@@ -286,6 +289,13 @@ class PlanningService
         Lamoc::log($user, 'XOA_CONG', 'nhat_ky_cong', $id);
 
         return ['message' => 'Đã xóa dòng nhật ký công.'];
+    }
+
+    private function guardBatchHours(...$jobs): void
+    {
+        if (DB::table('xuong_dong')->whereIn('lenh_id', $jobs)->exists()) {
+            throw ValidationException::withMessages(['lenh_id' => 'Giờ thực làm của lệnh xưởng được ghi theo đợt bàn giao.']);
+        }
     }
 
     public function lookups(): array

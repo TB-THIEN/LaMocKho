@@ -10,6 +10,14 @@
 @endphp
 
 @section('content')
+    @if(in_array(auth()->user()->vai_tro_chinh,['ADMIN','QUAN_LY','SALE','XUONG','KHO','KE_TOAN']))
+        <div id="workshop" data-base="{{ url('xuong') }}" aria-live="polite">Đang tải tiến độ xưởng…</div>
+        <dialog id="work-modal" aria-labelledby="work-title"></dialog>
+        @push('scripts')
+            <script src="{{ asset('assets/workshop.js') }}?v={{ filemtime(public_path('assets/workshop.js')) }}" defer></script>
+        @endpush
+    @endif
+    @if(auth()->user()->vai_tro_chinh!=='XUONG')
     <div id="dashboard-root">
         <div class="page-head dashboard-head">
             <div class="page-head-copy">
@@ -18,8 +26,8 @@
                 <p>Nhịp vận hành xưởng hôm nay: đơn hàng, lệnh sản xuất, vật tư và chất lượng.</p>
             </div>
             <div class="quick-actions">
-                @if(isset($modules['don-hang']))
-                    <a class="btn btn-primary" href="{{ route('module', ['module' => 'don-hang', 'resource' => 'don-hang']) }}">
+                @if(in_array(auth()->user()->vai_tro_chinh,['ADMIN','QUAN_LY','SALE']))
+                    <a class="btn btn-primary" href="#tao-don">
                         @include('partials.icon', ['name' => 'plus']) Tạo đơn hàng
                     </a>
                 @endif
@@ -65,6 +73,64 @@
         </div>
 
         <div class="dash-grid">
+            <section class="panel panel-wide">
+                <header class="panel-head">
+                    <div><h2>Tiến độ theo công đoạn</h2><p>Lượng đạt trên lượng giao việc theo nhóm Chính · Phụ · Sơn (MES)</p></div>
+                    @if(isset($modules['dieu-do']))
+                        <a class="text-link" href="{{ route('aps') }}">Điều độ APS/MES →</a>
+                    @endif
+                </header>
+                <div class="panel-body">
+                    @if(collect($stageProgress)->sum('giao') > 0)
+                        @foreach($stageProgress as $stage)
+                            <div class="stage-row">
+                                <span class="stage-name"><span class="stage-dot {{ $stage['class'] }}"></span>{{ $stage['label'] }}</span>
+                                <div class="stage-track"><div class="stage-fill {{ $stage['class'] }}" style="width: {{ $stage['pct'] }}%"></div></div>
+                                <span class="stage-meta"><b>{{ rtrim(rtrim(number_format($stage['dat'], 1), '0'), '.') }}</b> / {{ rtrim(rtrim(number_format($stage['giao'], 1), '0'), '.') }} · {{ $stage['pct'] }}%</span>
+                            </div>
+                        @endforeach
+                    @else
+                        <div class="empty-note">Chưa có nhiệm vụ MES/lệnh công nào để tính tiến độ. Khi giao việc theo nhóm Chính–Phụ–Sơn, biểu đồ này sẽ chạy theo lượng đạt.</div>
+                    @endif
+                    @if(!empty($groupLoad))
+                        <p class="muted" style="margin-top:10px;font-size:11.5px">Tải 7 ngày tới:
+                            @foreach($groupLoad as $nhom => $gio)
+                                <b>{{ $nhom }}</b> {{ rtrim(rtrim(number_format((float) $gio, 1), '0'), '.') }}h{{ $loop->last ? '' : ' · ' }}
+                            @endforeach
+                        </p>
+                    @endif
+                </div>
+            </section>
+
+            <section class="panel panel-wide">
+                <header class="panel-head">
+                    <div><h2>Lệnh cần chú ý</h2><p>Quá hoặc sắp tới mốc cam kết trong 7 ngày</p></div>
+                    @if(isset($modules['don-hang']))
+                        <a class="text-link" href="{{ route('module', ['module' => 'don-hang', 'resource' => 'lenh']) }}">Tất cả lệnh →</a>
+                    @endif
+                </header>
+                <div class="panel-body">
+                    @if(!empty($attentionOrders))
+                        <table class="data-table attn-table">
+                            <thead><tr><th>Lệnh</th><th>Mục đích</th><th>Cam kết</th><th>Tiến độ</th><th>Ưu tiên</th></tr></thead>
+                            <tbody>
+                            @foreach($attentionOrders as $lenh)
+                                <tr>
+                                    <td><b>{{ $lenh['ma'] }}</b></td>
+                                    <td>{{ $lenh['muc_dich'] ?: '—' }}</td>
+                                    <td class="{{ $lenh['qua_han'] ? 'attn-overdue' : 'attn-soon' }}">{{ \Illuminate\Support\Carbon::parse($lenh['ngay_cam_ket'])->format('d/m/Y') }}{{ $lenh['qua_han'] ? ' (quá hạn)' : '' }}</td>
+                                    <td>{{ $lenh['pct'] }}% ({{ rtrim(rtrim(number_format($lenh['dat'], 1), '0'), '.') }}/{{ rtrim(rtrim(number_format($lenh['giao'], 1), '0'), '.') }})</td>
+                                    <td>{{ $lenh['uu_tien'] ?: '—' }}</td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
+                    @else
+                        <div class="empty-note">Không có lệnh nào quá hoặc sắp tới mốc cam kết trong 7 ngày.</div>
+                    @endif
+                </div>
+            </section>
+
             <section class="panel chart-panel">
                 <header class="panel-head">
                     <div><h2>Giá trị đơn hàng 6 tháng</h2><p>Xu hướng đơn đặt theo tháng</p></div>
@@ -104,4 +170,5 @@
             </section>
         </div>
     </div>
+    @endif
 @endsection

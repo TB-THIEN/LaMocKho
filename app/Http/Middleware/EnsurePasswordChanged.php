@@ -30,6 +30,10 @@ class EnsurePasswordChanged
             return redirect()->route('password.change');
         }
 
+        if ($user?->vai_tro_chinh === 'XUONG') {
+            abort_unless($request->routeIs('dashboard', 'session.token') || $request->is('xuong/*'), 403);
+        }
+
         return $next($request);
     }
 }

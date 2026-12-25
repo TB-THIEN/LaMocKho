@@ -18,6 +18,18 @@ class AdminService
 {
     public function __construct(protected TokenService $tokens) {}
 
+    public static function workerLink(array $data): ?int
+    {
+        if (($data['vai_tro_chinh'] ?? null) !== 'XUONG') {
+            return null;
+        }
+        $id = filter_var($data['nhan_vien_id'] ?? null, FILTER_VALIDATE_INT);
+        if (! $id || ! DB::table('nhan_vien')->where('id', $id)->where('deleted', 0)->where('trang_thai', 'HOAT_DONG')->exists()) {
+            throw ValidationException::withMessages(['nhan_vien_id' => 'Chọn nhân viên đang làm việc cho tài khoản xưởng.']);
+        }
+        return $id;
+    }
+
     public function stats(): array
     {
         $today = now()->toDateString();
@@ -65,7 +77,7 @@ class AdminService
         $query = DB::table('tai_khoan as u')
             ->where('u.deleted', 0)
             ->select('u.id', 'u.ten_dang_nhap', 'u.ho_ten', 'u.email', 'u.so_dien_thoai',
-                'u.vai_tro_chinh', 'u.trang_thai', 'u.lan_dang_nhap_cuoi', 'u.created_date')
+                'u.vai_tro_chinh', 'u.nhan_vien_id', 'u.trang_thai', 'u.lan_dang_nhap_cuoi', 'u.created_date')
             ->selectSub(
                 DB::table('tai_khoan_vai_tro')->selectRaw('count(*)')->whereColumn('tai_khoan_vai_tro.tai_khoan_id', 'u.id')->where('tai_khoan_vai_tro.deleted', 0),
                 'so_vai_tro_them'
@@ -94,13 +106,13 @@ class AdminService
             $row['vai_tro_ten'] = Lamoc::config('option_sets.role_assign.'.$row['vai_tro_chinh'], $row['vai_tro_chinh']);
 
             return $row;
-        })->all()];
+        })->all(), 'workers' => DB::table('nhan_vien')->where('deleted', 0)->where('trang_thai', 'HOAT_DONG')->orderBy('ten')->get(['id', 'ma', 'ten'])];
     }
 
     public function accountDetail(int $id): array
     {
         $account = DB::table('tai_khoan')->where('id', $id)->where('deleted', 0)
-            ->select('id', 'ten_dang_nhap', 'ho_ten', 'email', 'so_dien_thoai', 'vai_tro_chinh', 'trang_thai', 'lan_dang_nhap_cuoi', 'created_date', 'updated_date')
+            ->select('id', 'ten_dang_nhap', 'ho_ten', 'email', 'so_dien_thoai', 'vai_tro_chinh', 'nhan_vien_id', 'trang_thai', 'lan_dang_nhap_cuoi', 'created_date', 'updated_date')
             ->first();
         if (! $account) {
             throw ValidationException::withMessages(['id' => 'Tài khoản không tồn tại.']);
@@ -145,6 +157,7 @@ class AdminService
                 throw ValidationException::withMessages(['ho_ten' => 'Cần nhập họ tên.']);
             }
             $role = $data['vai_tro_chinh'] ?? 'SALE';
+            $employee = self::workerLink($data);
             if (! array_key_exists($role, Lamoc::config('option_sets.role_assign', []))) {
                 throw ValidationException::withMessages(['vai_tro_chinh' => 'Vai trò chính không hợp lệ.']);
             }
@@ -195,6 +208,7 @@ class AdminService
                     'email' => $email !== '' ? $email : null,
                     'so_dien_thoai' => $data['so_dien_thoai'] ?? null,
                     'vai_tro_chinh' => $role,
+                    'nhan_vien_id' => $employee,
                     'trang_thai' => $status,
                     'updated_date' => now(),
                     'updated_user' => $actor->id,
@@ -226,6 +240,7 @@ class AdminService
                     'email' => $email !== '' ? $email : null,
                     'so_dien_thoai' => $data['so_dien_thoai'] ?? null,
                     'vai_tro_chinh' => $role,
+                    'nhan_vien_id' => $employee,
                     'trang_thai' => $status,
                     'deleted' => 0,
                     'created_date' => now(),
@@ -428,10 +443,24 @@ class AdminService
         ];
     }
 
+    protected function nextCode(string $table, string $prefix): string
+    {
+        $base = $prefix . now()->format('ymd') . '_';
+        $n = DB::table($table)->where('ma', 'like', $base . '%')->count() + 1;
+        do {
+            $code = $base . str_pad((string) $n, 3, '0', STR_PAD_LEFT);
+            $n++;
+        } while (DB::table($table)->where('ma', $code)->exists());
+
+        return $code;
+    }
+
     public function saveRole(array $data, object $actor, ?int $id = null): array
     {
         return DB::transaction(function () use ($data, $actor, $id) {
-            $code = strtoupper(trim((string) ($data['ma'] ?? '')));
+            $code = $id
+                    ? (string) DB::table('vai_tro')->where('id', $id)->value('ma')
+                    : $this->nextCode('vai_tro', 'VT_');
             if ($code === '' || ! preg_match('/^[A-Z0-9_]{2,40}$/', $code)) {
                 throw ValidationException::withMessages(['ma' => 'Mã vai trò 2-40 ký tự, chỉ gồm chữ in hoa, số, gạch dưới.']);
             }
@@ -587,7 +616,9 @@ class AdminService
     public function savePermission(array $data, object $actor, ?int $id = null): array
     {
         return DB::transaction(function () use ($data, $actor, $id) {
-            $code = strtoupper(trim((string) ($data['ma'] ?? '')));
+            $code = $id
+                    ? (string) DB::table('quyen')->where('id', $id)->value('ma')
+                    : $this->nextCode('quyen', 'Q_');
             if ($code === '' || ! preg_match('/^[A-Z0-9_.]{2,60}$/', $code)) {
                 throw ValidationException::withMessages(['ma' => 'Mã quyền 2-60 ký tự, chỉ gồm chữ in hoa, số, gạch dưới, dấu chấm.']);
             }

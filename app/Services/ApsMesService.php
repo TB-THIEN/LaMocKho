@@ -123,7 +123,7 @@ class ApsMesService
 
             return ['id' => $id, 'message' => 'Đã cập nhật ràng buộc công đoạn.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('APS-RT-', 'aps_routing');
+        $ma = $this->nextCode('APS-RT-', 'aps_routing');
         if (DB::table('aps_routing')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã ràng buộc đã tồn tại.']);
         }
@@ -187,7 +187,7 @@ class ApsMesService
 
             return ['id' => $id, 'message' => 'Đã cập nhật bộ ưu tiên.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('APS-UT-', 'aps_uu_tien');
+        $ma = $this->nextCode('APS-UT-', 'aps_uu_tien');
         if (DB::table('aps_uu_tien')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã bộ ưu tiên đã tồn tại.']);
         }
@@ -367,7 +367,7 @@ class ApsMesService
             $capacity[$group] = ['can' => round($hours, 2), 'co' => round($cap, 2)];
         }
 
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('APS-L-', 'aps_lich');
+        $ma = $this->nextCode('APS-L-', 'aps_lich');
         if (DB::table('aps_lich')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã lịch đã tồn tại.']);
         }
@@ -577,7 +577,7 @@ class ApsMesService
             return ['id' => $id, 'message' => 'Đã đề xuất mốc cam kết mới; cần phê duyệt mới có hiệu lực.'];
         }
 
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('APS-CK-', 'aps_cam_ket');
+        $ma = $this->nextCode('APS-CK-', 'aps_cam_ket');
         if (DB::table('aps_cam_ket')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã cam kết đã tồn tại.']);
         }
@@ -700,7 +700,7 @@ class ApsMesService
 
             return ['id' => $id, 'message' => 'Đã cập nhật nhiệm vụ.'];
         }
-        $ma = trim((string) ($data['ma'] ?? '')) ?: $this->nextCode('MES-NV-', 'mes_nhiem_vu');
+        $ma = $this->nextCode('MES-NV-', 'mes_nhiem_vu');
         if (DB::table('mes_nhiem_vu')->where('ma', $ma)->exists()) {
             throw ValidationException::withMessages(['ma' => 'Mã nhiệm vụ đã tồn tại.']);
         }

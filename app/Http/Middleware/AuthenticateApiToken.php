@@ -34,6 +34,10 @@ class AuthenticateApiToken
             ], 403);
         }
 
+        if ($resolved['user']->vai_tro_chinh === 'XUONG') {
+            abort_unless($request->is('api/auth/me', 'api/auth/logout'), 403);
+        }
+
         $request->attributes->set('api_user', $resolved['user']);
         $request->attributes->set('api_token_id', $resolved['token_id']);
         auth()->setUser($resolved['user']);

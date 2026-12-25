@@ -50,7 +50,8 @@ class SchemaMeta
         $editable = [];
 
         foreach ($this->columns($table) as $name => $column) {
-            if (in_array($name, $this->systemColumns, true) || $name === 'token_hash') {
+            if ($table === 'don_hang' && $name === 'phien_ban_quy_trinh') continue;
+            if (in_array($name, $this->systemColumns, true) || in_array($name, ['token_hash', 'ma', 'ma_lo', 'ma_loi', 'ma_gd'], true)) {
                 continue;
             }
             if (in_array($name, $resource['read_only_columns'] ?? [], true)) {
@@ -104,6 +105,15 @@ class SchemaMeta
             }
             if ($options) {
                 $field['options'] = $options;
+            }
+            if ($name === 'doi_tuong_id' && ! empty($resource['dependent_refs']['doi_tuong'])) {
+                $field['type'] = 'select';
+                $field['required'] = false;
+                $field['required_create'] = false;
+                $field['dependent_ref'] = [
+                    'field' => 'doi_tuong',
+                    'map' => $resource['dependent_refs']['doi_tuong'],
+                ];
             }
             if ($name === 'mat_khau') {
                 $field['help'] = 'Tối thiểu 6 ký tự. Để trống khi sửa nếu không đổi mật khẩu.';

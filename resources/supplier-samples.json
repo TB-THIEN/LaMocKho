@@ -1,0 +1,5798 @@
+{
+  "DCS-1-4": {
+    "id": "DCS-1-4",
+    "ma_hang": "G.TG.101",
+    "ten_hang": "GHẾ CABIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "39*40*83cm",
+    "cells": "G: 190 · H: 200"
+  },
+  "DCS-1-5": {
+    "id": "DCS-1-5",
+    "ma_hang": "G.TG.102",
+    "ten_hang": "GHẾ PANDA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 5",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "46*45*84cm",
+    "cells": "G: 180 · H: 195"
+  },
+  "DCS-1-6": {
+    "id": "DCS-1-6",
+    "ma_hang": "G.TG.103",
+    "ten_hang": "GHẾ PANDA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 6",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 190 · H: 210"
+  },
+  "DCS-1-7": {
+    "id": "DCS-1-7",
+    "ma_hang": "G.TG.104",
+    "ten_hang": "GHẾ MANGO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "38*49*77cm",
+    "cells": "G: 250 · H: 290"
+  },
+  "DCS-1-8": {
+    "id": "DCS-1-8",
+    "ma_hang": "G.TG.105",
+    "ten_hang": "GHẾ PINNSTON 7 NAN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*44*83cm",
+    "cells": "G: 270 · H: 290"
+  },
+  "DCS-1-9": {
+    "id": "DCS-1-9",
+    "ma_hang": "G.TG.106",
+    "ten_hang": "GHẾ CHERRY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "42*46*78cm",
+    "cells": "G: 330 · H: 360"
+  },
+  "DCS-1-10": {
+    "id": "DCS-1-10",
+    "ma_hang": "G.TG.107",
+    "ten_hang": "GHẾ LYLA 9 NAN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*44*82cm",
+    "cells": "G: 350 · H: 390"
+  },
+  "DCS-1-16": {
+    "id": "DCS-1-16",
+    "ma_hang": "G.TG.114",
+    "ten_hang": "GHẾ WINDSOR lõm",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 16",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*42*90cm",
+    "cells": "G: 410 · H: 450"
+  },
+  "DCS-1-17": {
+    "id": "DCS-1-17",
+    "ma_hang": "G.TG.115",
+    "ten_hang": "GHẾ BENLA (NORD)",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 17",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "44*50*76cm",
+    "cells": "G: 400 · H: 440"
+  },
+  "DCS-1-18": {
+    "id": "DCS-1-18",
+    "ma_hang": "G.TG.116",
+    "ten_hang": "GHẾ OBAMA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 18",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*45*83cm",
+    "cells": "G: 400 · H: 440"
+  },
+  "DCS-1-19": {
+    "id": "DCS-1-19",
+    "ma_hang": "G.TG.117",
+    "ten_hang": "GHẾ BINGO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*45*78cm",
+    "cells": "G: 400 · H: 440"
+  },
+  "DCS-1-20": {
+    "id": "DCS-1-20",
+    "ma_hang": "G.TG.118",
+    "ten_hang": "GHẾ ĂN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*40*90cm",
+    "cells": "G: 420 · H: 460"
+  },
+  "DCS-1-21": {
+    "id": "DCS-1-21",
+    "ma_hang": "G.TG.119",
+    "ten_hang": "GHẾ REQUIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 21",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "47*52*79cm",
+    "cells": "G: 430 · H: 470"
+  },
+  "DCS-1-22": {
+    "id": "DCS-1-22",
+    "ma_hang": "G.TG.120",
+    "ten_hang": "GHẾ BULL VUÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "58*50*75cm",
+    "cells": "G: 430 · H: 470"
+  },
+  "DCS-1-23": {
+    "id": "DCS-1-23",
+    "ma_hang": "G.TG.121",
+    "ten_hang": "GHẾ BULL VUÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 540 · H: 600"
+  },
+  "DCS-1-24": {
+    "id": "DCS-1-24",
+    "ma_hang": "G.TG.124",
+    "ten_hang": "GHẾ BABIE",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 24",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*53*61cm",
+    "cells": "G: 490 · H: 540"
+  },
+  "DCS-1-25": {
+    "id": "DCS-1-25",
+    "ma_hang": "G.TG.123",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 25",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "59*55*70cm",
+    "cells": "G: 440 · H: 485"
+  },
+  "DCS-1-26": {
+    "id": "DCS-1-26",
+    "ma_hang": "G.TG.202",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 26",
+    "chat_lieu": "CAO SU\nTỰA VÁN\nMẶT NỆM",
+    "quy_cach": "57*51*76cm",
+    "cells": "G: 530 · H: 585"
+  },
+  "DCS-1-27": {
+    "id": "DCS-1-27",
+    "ma_hang": "G.TG.205",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 27",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "H: 760"
+  },
+  "DCS-1-28": {
+    "id": "DCS-1-28",
+    "ma_hang": "G.TG.301",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 28",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "57*51*76cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-29": {
+    "id": "DCS-1-29",
+    "ma_hang": "G.TG.125",
+    "ten_hang": "GHẾ KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 29",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "51*62*74cm",
+    "cells": "G: 500 · H: 550"
+  },
+  "DCS-1-30": {
+    "id": "DCS-1-30",
+    "ma_hang": "G.TG.207",
+    "ten_hang": "GHẾ KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 0 · H: 0"
+  },
+  "DCS-1-31": {
+    "id": "DCS-1-31",
+    "ma_hang": "G.TG.126",
+    "ten_hang": "GHẾ ELBOW (BULL CHÉO)",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 31",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*46*74cm",
+    "cells": "G: 450 · H: 495"
+  },
+  "DCS-1-32": {
+    "id": "DCS-1-32",
+    "ma_hang": "G.TG.208",
+    "ten_hang": "GHẾ ELBOW (BULL CHÉO)",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-33": {
+    "id": "DCS-1-33",
+    "ma_hang": "G.TG.128",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 33",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "48*50*89cm",
+    "cells": "G: 450 · H: 495"
+  },
+  "DCS-1-34": {
+    "id": "DCS-1-34",
+    "ma_hang": "G.TG.209",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 34",
+    "chat_lieu": "CAO SU\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 470 · H: 470"
+  },
+  "DCS-1-35": {
+    "id": "DCS-1-35",
+    "ma_hang": "G.TG.210",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 35",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-1-36": {
+    "id": "DCS-1-36",
+    "ma_hang": "G.TG.211",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 36",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 710 · H: 780"
+  },
+  "DCS-1-37": {
+    "id": "DCS-1-37",
+    "ma_hang": "G.TG.129",
+    "ten_hang": "GHẾ GRACE không tay",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 37",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*54*82cm",
+    "cells": "G: 460 · H: 500"
+  },
+  "DCS-1-38": {
+    "id": "DCS-1-38",
+    "ma_hang": "G.TG.212",
+    "ten_hang": "GHẾ GRACE không tay",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-39": {
+    "id": "DCS-1-39",
+    "ma_hang": "G.TG.213",
+    "ten_hang": "GHẾ GRACE có tay",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 39",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*54*82cm",
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-40": {
+    "id": "DCS-1-40",
+    "ma_hang": "G.TG.214",
+    "ten_hang": "GHẾ GRACE có tay",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 40",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 660 · H: 725"
+  },
+  "DCS-1-41": {
+    "id": "DCS-1-41",
+    "ma_hang": "G.TG.130",
+    "ten_hang": "GHẾ 4 NAN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 41",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*40*82cm",
+    "cells": "G: 340 · H: 375"
+  },
+  "DCS-1-42": {
+    "id": "DCS-1-42",
+    "ma_hang": "G.TG.131",
+    "ten_hang": "GHẾ ASHLEY (SALA)",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 42",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*57*80cm",
+    "cells": "G: 490 · H: 540"
+  },
+  "DCS-1-43": {
+    "id": "DCS-1-43",
+    "ma_hang": "G.TG.132",
+    "ten_hang": "GHẾ CIVIL",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 43",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "51*53*92cm",
+    "cells": "G: 490 · H: 540"
+  },
+  "DCS-1-44": {
+    "id": "DCS-1-44",
+    "ma_hang": "G.TG.220",
+    "ten_hang": "GHÊ NAN TRE",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 44",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*52*88cm",
+    "cells": "G: 390 · H: 430"
+  },
+  "DCS-1-45": {
+    "id": "DCS-1-45",
+    "ma_hang": "G.TG.133",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 45",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "48*54*78cm",
+    "cells": "G: 490 · H: 510"
+  },
+  "DCS-1-46": {
+    "id": "DCS-1-46",
+    "ma_hang": "G.TG.215",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 46",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 620 · H: 680"
+  },
+  "DCS-1-47": {
+    "id": "DCS-1-47",
+    "ma_hang": "G.TG.216",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 47",
+    "chat_lieu": "CAO SU \nMẶT GỖ",
+    "quy_cach": "48*54*78cm",
+    "cells": "G: 510 · H: 560"
+  },
+  "DCS-1-48": {
+    "id": "DCS-1-48",
+    "ma_hang": "G.TG.217",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 48",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 680 · H: 750"
+  },
+  "DCS-1-49": {
+    "id": "DCS-1-49",
+    "ma_hang": "G.TG.218",
+    "ten_hang": "GHẾ NAPOLEON",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 49",
+    "chat_lieu": "CAO SU\nMẶT VÁN",
+    "quy_cach": "47*52*93cm",
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-50": {
+    "id": "DCS-1-50",
+    "ma_hang": "G.TG.219",
+    "ten_hang": "GHẾ NAPOLEON",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 50",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "46*43*93cm",
+    "cells": "G: 500 · H: 550"
+  },
+  "DCS-1-51": {
+    "id": "DCS-1-51",
+    "ma_hang": "G.TG.225",
+    "ten_hang": "GHẾ KAI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 51",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*50*74cm",
+    "cells": "G: 540 · H: 595"
+  },
+  "DCS-1-52": {
+    "id": "DCS-1-52",
+    "ma_hang": "G.TG.221",
+    "ten_hang": "GHẾ WISHBONE mặt nệm",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 52",
+    "chat_lieu": "CAO SU\nMẶT NỆM ",
+    "quy_cach": "54*52*76cm",
+    "cells": "G: 520 · H: 570"
+  },
+  "DCS-1-53": {
+    "id": "DCS-1-53",
+    "ma_hang": "G.TG.222",
+    "ten_hang": "GHẾ WISHBONE mặt nệm",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 53",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 790 · H: 870"
+  },
+  "DCS-1-54": {
+    "id": "DCS-1-54",
+    "ma_hang": "G.TG.223",
+    "ten_hang": "GHẾ WISHBONE đan mây",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 54",
+    "chat_lieu": "CAO SU\nĐAN DÂY",
+    "quy_cach": "54*52*76cm",
+    "cells": "G: 820 · H: 900"
+  },
+  "DCS-1-55": {
+    "id": "DCS-1-55",
+    "ma_hang": "G.TG.224",
+    "ten_hang": "GHẾ WISHBONE đan mây",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 55",
+    "chat_lieu": "ASH\nĐAN DÂY",
+    "quy_cach": null,
+    "cells": "G: 960 · H: 1050"
+  },
+  "DCS-1-56": {
+    "id": "DCS-1-56",
+    "ma_hang": "G.TG.226",
+    "ten_hang": "GHẾ TỰA CONG CHÂN TIỆN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 56",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*50*78cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-57": {
+    "id": "DCS-1-57",
+    "ma_hang": "G.TG.227",
+    "ten_hang": "GHẾ VEGA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 57",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*51*85cm",
+    "cells": "G: 460 · H: 500"
+  },
+  "DCS-1-58": {
+    "id": "DCS-1-58",
+    "ma_hang": "G.TG.228",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 58",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "54*58*78cm",
+    "cells": "G: 620 · H: 680"
+  },
+  "DCS-1-59": {
+    "id": "DCS-1-59",
+    "ma_hang": "G.TG.229",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 59",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 780 · H: 860"
+  },
+  "DCS-1-60": {
+    "id": "DCS-1-60",
+    "ma_hang": "G.TG.230",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 60",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-61": {
+    "id": "DCS-1-61",
+    "ma_hang": "G.TG.231",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 61",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "45*49*76cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-62": {
+    "id": "DCS-1-62",
+    "ma_hang": "G.TG.302",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 62",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 820 · H: 900"
+  },
+  "DCS-1-63": {
+    "id": "DCS-1-63",
+    "ma_hang": "G.TG.232",
+    "ten_hang": "GHẾ TIỆN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 63",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "47*53*96cm",
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-1-64": {
+    "id": "DCS-1-64",
+    "ma_hang": "G.TG.233",
+    "ten_hang": "GHẾ TIỆN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 64",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-65": {
+    "id": "DCS-1-65",
+    "ma_hang": "G.TG.234",
+    "ten_hang": "GHẾ KENNEDY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 65",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "640*550*750",
+    "cells": "G: 640 · H: 700"
+  },
+  "DCS-1-66": {
+    "id": "DCS-1-66",
+    "ma_hang": "G.TG.235",
+    "ten_hang": "GHẾ KENNEDY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 66",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 940 · H: 1035"
+  },
+  "DCS-1-67": {
+    "id": "DCS-1-67",
+    "ma_hang": "G.TG.236",
+    "ten_hang": "GHẾ SPIRIT",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 67",
+    "chat_lieu": "ASH",
+    "quy_cach": "59*55*76cm",
+    "cells": "G: 670 · H: 740"
+  },
+  "DCS-1-68": {
+    "id": "DCS-1-68",
+    "ma_hang": "G.TG.239",
+    "ten_hang": "GHẾ VENTURA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 68",
+    "chat_lieu": "ASH",
+    "quy_cach": "39*45*58cm",
+    "cells": "G: 800 · H: 880"
+  },
+  "DCS-1-69": {
+    "id": "DCS-1-69",
+    "ma_hang": "G.TG.238",
+    "ten_hang": "GHẾ BAKER",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 69",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*58*90cm",
+    "cells": "G: 860 · H: 945"
+  },
+  "DCS-1-70": {
+    "id": "DCS-1-70",
+    "ma_hang": "G.TG.304",
+    "ten_hang": "GHẾ BAKER",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 70",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-71": {
+    "id": "DCS-1-71",
+    "ma_hang": "G.TG.240",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 71",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*50*94cm",
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-72": {
+    "id": "DCS-1-72",
+    "ma_hang": "G.TG.241",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 72",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 720 · H: 790"
+  },
+  "DCS-1-73": {
+    "id": "DCS-1-73",
+    "ma_hang": "G.TG.305",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 73",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-74": {
+    "id": "DCS-1-74",
+    "ma_hang": "G.TG.242",
+    "ten_hang": "GHẾ NEW FRAME",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 74",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*52*78cm",
+    "cells": "G: 840 · H: 925"
+  },
+  "DCS-1-75": {
+    "id": "DCS-1-75",
+    "ma_hang": "G.TG.243",
+    "ten_hang": "GHẾ ĂN CHARLY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 75",
+    "chat_lieu": "ASH\nTỰA MÂY\nMẶT MÂY",
+    "quy_cach": "46*51*85cm",
+    "cells": "G: 850 · H: 935"
+  },
+  "DCS-1-76": {
+    "id": "DCS-1-76",
+    "ma_hang": "G.TG.244",
+    "ten_hang": "GHẾ ĂN CHARLY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 76",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 780 · H: 860"
+  },
+  "DCS-1-77": {
+    "id": "DCS-1-77",
+    "ma_hang": "G.TG.245",
+    "ten_hang": "GHẾ BONAVISTA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 77",
+    "chat_lieu": "ASH\n( mặt ngồi polywood dán veneer)",
+    "quy_cach": "50*57*89cm",
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-1-78": {
+    "id": "DCS-1-78",
+    "ma_hang": "G.TG.246",
+    "ten_hang": "GHẾ VC003",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 78",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*36*80cm",
+    "cells": "G: 880 · H: 970"
+  },
+  "DCS-1-79": {
+    "id": "DCS-1-79",
+    "ma_hang": "G.TG.247",
+    "ten_hang": "GHẾ LUCKY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 79",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "44*53*89cm",
+    "cells": "G: 960 · H: 1050"
+  },
+  "DCS-1-80": {
+    "id": "DCS-1-80",
+    "ma_hang": "G.TG.248",
+    "ten_hang": "GHẾ CANAGE",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 80",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*48*83cm",
+    "cells": "G: 720 · H: 790"
+  },
+  "DCS-1-81": {
+    "id": "DCS-1-81",
+    "ma_hang": "G.TG.249",
+    "ten_hang": "GHẾ SYNDEY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 81",
+    "chat_lieu": "ASH",
+    "quy_cach": "46*47*76cm ",
+    "cells": "G: 760 · H: 835"
+  },
+  "DCS-1-82": {
+    "id": "DCS-1-82",
+    "ma_hang": "G.TG.250",
+    "ten_hang": "GHẾ KANGAROO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 82",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": "55*47*60cm",
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-1-83": {
+    "id": "DCS-1-83",
+    "ma_hang": "G.TG.307",
+    "ten_hang": "GHẾ KANGAROO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 83",
+    "chat_lieu": "ASH\nMẶT NAN GỖ",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1520"
+  },
+  "DCS-1-84": {
+    "id": "DCS-1-84",
+    "ma_hang": "G.TG.251",
+    "ten_hang": "GHẾ OLEANDRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 84",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*50*80cm",
+    "cells": "G: 820 · H: 800"
+  },
+  "DCS-1-85": {
+    "id": "DCS-1-85",
+    "ma_hang": "G.TG.252",
+    "ten_hang": "GHẾ VETVET",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 85",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*55*81cm",
+    "cells": "G: 840 · H: 925"
+  },
+  "DCS-1-86": {
+    "id": "DCS-1-86",
+    "ma_hang": "G.TG.253",
+    "ten_hang": "GHẾ CH301",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 86",
+    "chat_lieu": "ASH\nKHÔNG NỆM",
+    "quy_cach": "46*55*84cm",
+    "cells": "G: 740 · H: 815"
+  },
+  "DCS-1-87": {
+    "id": "DCS-1-87",
+    "ma_hang": "G.TG.308",
+    "ten_hang": "GHẾ CH301",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 87",
+    "chat_lieu": "ASH\nCÓ NỆM -2 TẦNG",
+    "quy_cach": null,
+    "cells": "G: 720 · H: 790"
+  },
+  "DCS-1-88": {
+    "id": "DCS-1-88",
+    "ma_hang": "G.TG.237",
+    "ten_hang": "GHẾ MINOTTI ASTON",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 88",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*56*82cm",
+    "cells": "G: 820 · H: 900"
+  },
+  "DCS-1-89": {
+    "id": "DCS-1-89",
+    "ma_hang": "G.TG.303",
+    "ten_hang": "GHẾ MINOTTI ASTON",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 89",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-90": {
+    "id": "DCS-1-90",
+    "ma_hang": "G.TG.257",
+    "ten_hang": "GHẾ SIENNA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 90",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*46*86cm",
+    "cells": "G: 680 · H: 750"
+  },
+  "DCS-1-91": {
+    "id": "DCS-1-91",
+    "ma_hang": "G.TG.258",
+    "ten_hang": "GHẾ HELEN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 91",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": "49*44*94cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-92": {
+    "id": "DCS-1-92",
+    "ma_hang": "G.TG.306",
+    "ten_hang": "GHẾ HT08",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 92",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*48*76cm",
+    "cells": "G: 1150 · H: 1265"
+  },
+  "DCS-1-93": {
+    "id": "DCS-1-93",
+    "ma_hang": "G.TG.259",
+    "ten_hang": "GHẾ KARO QUẢ TRÁM",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 93",
+    "chat_lieu": "NỆM SIMILI",
+    "quy_cach": "52*60*88cm",
+    "cells": "G: 1180 · H: 1300"
+  },
+  "DCS-1-94": {
+    "id": "DCS-1-94",
+    "ma_hang": "G.TG.325",
+    "ten_hang": "GHẾ CH303",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 94",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "45*51*80cm",
+    "cells": "G: 820 · H: 900"
+  },
+  "DCS-1-95": {
+    "id": "DCS-1-95",
+    "ma_hang": "G.TG.326",
+    "ten_hang": "GHẾ CH303",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 95",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "46*51*80cm",
+    "cells": "G: 780 · H: 860"
+  },
+  "DCS-1-96": {
+    "id": "DCS-1-96",
+    "ma_hang": "G.TG.264",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 96",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "54*47*80cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-97": {
+    "id": "DCS-1-97",
+    "ma_hang": "G.TG.309",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 97",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": null,
+    "cells": "G: 1050 · H: 1150"
+  },
+  "DCS-1-98": {
+    "id": "DCS-1-98",
+    "ma_hang": "G.TG.310",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 98",
+    "chat_lieu": "ASH\nMẶT NAN GỖ",
+    "quy_cach": null,
+    "cells": "G: 1100 · H: 1200"
+  },
+  "DCS-1-99": {
+    "id": "DCS-1-99",
+    "ma_hang": "G.TG.336",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 99",
+    "chat_lieu": "ASH",
+    "quy_cach": "120*40*45cm",
+    "cells": "G: 1250 · H: 1375"
+  },
+  "DCS-1-100": {
+    "id": "DCS-1-100",
+    "ma_hang": "G.TG.337",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 100",
+    "chat_lieu": "ASH",
+    "quy_cach": "140*40*45cm",
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-1-101": {
+    "id": "DCS-1-101",
+    "ma_hang": "G.TG.338",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 101",
+    "chat_lieu": "ASH",
+    "quy_cach": "160*40*45cm",
+    "cells": "G: 1450 · H: 1595"
+  },
+  "DCS-1-102": {
+    "id": "DCS-1-102",
+    "ma_hang": "G.TG.255",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 102",
+    "chat_lieu": "CAO SU\nKHÔNG TAY",
+    "quy_cach": "56*62*98cm",
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-103": {
+    "id": "DCS-1-103",
+    "ma_hang": "G.TG.312",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 103",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1120 · H: 1230"
+  },
+  "DCS-1-104": {
+    "id": "DCS-1-104",
+    "ma_hang": "G.TG.313",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 104",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*44*94cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-105": {
+    "id": "DCS-1-105",
+    "ma_hang": "G.TG.401",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 105",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "H: 0"
+  },
+  "DCS-1-106": {
+    "id": "DCS-1-106",
+    "ma_hang": "G.TG.402",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 106",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "H: 0"
+  },
+  "DCS-1-107": {
+    "id": "DCS-1-107",
+    "ma_hang": "G.TG.256",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 107",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*62*98cm",
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-108": {
+    "id": "DCS-1-108",
+    "ma_hang": "G.TG.314",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 108",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1180 · H: 1300"
+  },
+  "DCS-1-109": {
+    "id": "DCS-1-109",
+    "ma_hang": "G.TG.315",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 109",
+    "chat_lieu": "CAO SU\nNỆM",
+    "quy_cach": null,
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-110": {
+    "id": "DCS-1-110",
+    "ma_hang": "G.TG.316",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 110",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 960 · H: 1060"
+  },
+  "DCS-1-111": {
+    "id": "DCS-1-111",
+    "ma_hang": "G.TG.317",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 111",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1240 · H: 1365"
+  },
+  "DCS-1-112": {
+    "id": "DCS-1-112",
+    "ma_hang": "G.TG.260",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 112",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "41*52*82cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-113": {
+    "id": "DCS-1-113",
+    "ma_hang": "G.TG.318",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 113",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1150 · H: 1265"
+  },
+  "DCS-1-114": {
+    "id": "DCS-1-114",
+    "ma_hang": "G.TG.261",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 114",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "40*52*82cm",
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-1-115": {
+    "id": "DCS-1-115",
+    "ma_hang": "G.TG.319",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 115",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1390 · H: 1530"
+  },
+  "DCS-1-116": {
+    "id": "DCS-1-116",
+    "ma_hang": "G.TG.320",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 116",
+    "chat_lieu": "ASH",
+    "quy_cach": "37*38*91cm",
+    "cells": "G: 960 · H: 1050"
+  },
+  "DCS-1-117": {
+    "id": "DCS-1-117",
+    "ma_hang": "G.TG.262",
+    "ten_hang": "GHẾ THONET 56",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 117",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*48*89cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-118": {
+    "id": "DCS-1-118",
+    "ma_hang": "G.TG.321",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 118",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "41*46*91cm",
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-119": {
+    "id": "DCS-1-119",
+    "ma_hang": "G.TG.322",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 119",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1050 · H: 1150"
+  },
+  "DCS-1-120": {
+    "id": "DCS-1-120",
+    "ma_hang": "G.TG.323",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 120",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1500 · H: 1650"
+  },
+  "DCS-1-121": {
+    "id": "DCS-1-121",
+    "ma_hang": "G.TG.324",
+    "ten_hang": "GHẾ THONET TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 121",
+    "chat_lieu": "ASH",
+    "quy_cach": "34*43*90cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-1-122": {
+    "id": "DCS-1-122",
+    "ma_hang": "G.TG.330",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 122",
+    "chat_lieu": "CHÂN SẮT BỌC ĐỒNG",
+    "quy_cach": "48*56*91cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-123": {
+    "id": "DCS-1-123",
+    "ma_hang": "G.TG.331",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 123",
+    "chat_lieu": "CHÂN CAO SU BỌC ĐỒNG",
+    "quy_cach": null,
+    "cells": "H: 0"
+  },
+  "DCS-1-124": {
+    "id": "DCS-1-124",
+    "ma_hang": "G.TG.263",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 124",
+    "chat_lieu": "CHÂN CAO SU",
+    "quy_cach": null,
+    "cells": "H: 0"
+  },
+  "DCS-1-125": {
+    "id": "DCS-1-125",
+    "ma_hang": "G.TG.332",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 125",
+    "chat_lieu": "CHÂN ASH BỌC ĐỒNG ",
+    "quy_cach": null,
+    "cells": "G: 820 · H: 900"
+  },
+  "DCS-1-126": {
+    "id": "DCS-1-126",
+    "ma_hang": "G.TG.264",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 126",
+    "chat_lieu": "CHÂN ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1010"
+  },
+  "DCS-1-127": {
+    "id": "DCS-1-127",
+    "ma_hang": "G.TG.327",
+    "ten_hang": "GHẾ KOR",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 127",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*56*82cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-128": {
+    "id": "DCS-1-128",
+    "ma_hang": "G.TG.328",
+    "ten_hang": "GHẾ RETRO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 128",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*48*89cm",
+    "cells": "G: 880 · H: 970"
+  },
+  "DCS-1-129": {
+    "id": "DCS-1-129",
+    "ma_hang": "G.TG.329",
+    "ten_hang": "GHÊ HOLLAND",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 129",
+    "chat_lieu": "ASH",
+    "quy_cach": "47*44*80cm",
+    "cells": "G: 1280 · H: 1400"
+  },
+  "DCS-1-130": {
+    "id": "DCS-1-130",
+    "ma_hang": "G.TG.333",
+    "ten_hang": "GHẾ CHÂN TIỆN ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 130",
+    "chat_lieu": "ASH",
+    "quy_cach": "52*44*82cm",
+    "cells": "G: 780 · H: 860"
+  },
+  "DCS-1-131": {
+    "id": "DCS-1-131",
+    "ma_hang": "G.TG.334",
+    "ten_hang": "GHẾ NAN QUẠT",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 131",
+    "chat_lieu": "ASH",
+    "quy_cach": "51*48*84cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-132": {
+    "id": "DCS-1-132",
+    "ma_hang": "G.TG.335",
+    "ten_hang": "GHẾ MOLET CHÂN GỖ",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 132",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "54*64*82cm",
+    "cells": "G: 1050 · H: 1150"
+  },
+  "DCS-1-133": {
+    "id": "DCS-1-133",
+    "ma_hang": "G.TG.339",
+    "ten_hang": "GHẾ VC-069",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 133",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*62*85cm",
+    "cells": "G: X · H: #VALUE!"
+  },
+  "DCS-1-134": {
+    "id": "DCS-1-134",
+    "ma_hang": "G.TG.340",
+    "ten_hang": "GHẾ BAMBOO",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 134",
+    "chat_lieu": "ASH",
+    "quy_cach": "46*49*97cm",
+    "cells": "H: 0"
+  },
+  "DCS-1-135": {
+    "id": "DCS-1-135",
+    "ma_hang": "G.TG.341",
+    "ten_hang": "GHẾ KALOTA",
+    "ten_ncc": "Chị Thơm · DCS · 1-GHẾ TỰA · dòng 135",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*60*96cm",
+    "cells": "G: 1700 · H: 1870"
+  },
+  "DCS-2-5": {
+    "id": "DCS-2-5",
+    "ma_hang": "G.BG.101",
+    "ten_hang": "GHẾ BAR VUÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*46*84cm",
+    "cells": "G: 360 · H: 430"
+  },
+  "DCS-2-6": {
+    "id": "DCS-2-6",
+    "ma_hang": "G.BG.102",
+    "ten_hang": "GHẾ BAR",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 6",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*40*73cm",
+    "cells": "G: 420 · H: 460"
+  },
+  "DCS-2-7": {
+    "id": "DCS-2-7",
+    "ma_hang": "G.BG.201",
+    "ten_hang": "GHẾ BAR YÊN NGỰA",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*42*71cm",
+    "cells": "G: 460 · H: 500"
+  },
+  "DCS-2-8": {
+    "id": "DCS-2-8",
+    "ma_hang": "G.BG.202",
+    "ten_hang": "GHẾ BAR MẶT LÕM",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*45*75cm",
+    "cells": "G: 480 · H: 530"
+  },
+  "DCS-2-9": {
+    "id": "DCS-2-9",
+    "ma_hang": "G.BG.203",
+    "ten_hang": "GHÊ BAR NERD",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*42*90cm",
+    "cells": "H: 580"
+  },
+  "DCS-2-10": {
+    "id": "DCS-2-10",
+    "ma_hang": "G.BG.204",
+    "ten_hang": "GHẾ BAR M04",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "41*40*89cm",
+    "cells": "G: 360 · H: 500"
+  },
+  "DCS-2-11": {
+    "id": "DCS-2-11",
+    "ma_hang": "G.BG.205",
+    "ten_hang": "GHÊ BAR CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*48*70cm",
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-2-12": {
+    "id": "DCS-2-12",
+    "ma_hang": "G.BG.206",
+    "ten_hang": "GHẾ BAR ROUD",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "31*37*75cm",
+    "cells": "G: 460 · H: 500"
+  },
+  "DCS-2-13": {
+    "id": "DCS-2-13",
+    "ma_hang": "G.BG.207",
+    "ten_hang": "GHẾ BULL BAR",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 13",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*40*107cm",
+    "cells": "G: 760 · H: 835"
+  },
+  "DCS-2-14": {
+    "id": "DCS-2-14",
+    "ma_hang": "G.BG.208",
+    "ten_hang": "GHẾ BAR BOBBY",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 14",
+    "chat_lieu": "ASH(GỖ)",
+    "quy_cach": "44*38*85cm",
+    "cells": "G: 760 · H: 835"
+  },
+  "DCS-2-15": {
+    "id": "DCS-2-15",
+    "ma_hang": "G.BG.209",
+    "ten_hang": "GHẾ BAR BOBBY",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 15",
+    "chat_lieu": "ASH\n(NỆM)",
+    "quy_cach": "44*38*86cm",
+    "cells": "G: 760 · H: 835"
+  },
+  "DCS-2-16": {
+    "id": "DCS-2-16",
+    "ma_hang": "G.BG.210",
+    "ten_hang": "GHẾ BAR MARCEL",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 16",
+    "chat_lieu": "ASH\nNỆM",
+    "quy_cach": "45*52*102cm",
+    "cells": "G: 850 · H: 935"
+  },
+  "DCS-2-17": {
+    "id": "DCS-2-17",
+    "ma_hang": "G.BG.211",
+    "ten_hang": "GHẾ BAR SIMONINI",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 17",
+    "chat_lieu": "ASH",
+    "quy_cach": "49*41*102cm",
+    "cells": "G: 880 · H: 970"
+  },
+  "DCS-2-18": {
+    "id": "DCS-2-18",
+    "ma_hang": "G.BG.212",
+    "ten_hang": "GHẾ BAR PROTIS",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "44*51*105cm",
+    "cells": "G: 960 · H: 1055"
+  },
+  "DCS-2-19": {
+    "id": "DCS-2-19",
+    "ma_hang": "G.BG.213",
+    "ten_hang": "GHẾ BAR VENUS",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 560 · H: 615"
+  },
+  "DCS-2-20": {
+    "id": "DCS-2-20",
+    "ma_hang": "G.BG.301",
+    "ten_hang": "GHẾ BAR LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*44*119cm",
+    "cells": "G: 1360 · H: 1495"
+  },
+  "DCS-2-21": {
+    "id": "DCS-2-21",
+    "ma_hang": "G.BG.302",
+    "ten_hang": "GHẾ BAR BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 21",
+    "chat_lieu": "ASH \nMẶT NỆM",
+    "quy_cach": "58*49*119cm",
+    "cells": "H: 1050"
+  },
+  "DCS-2-22": {
+    "id": "DCS-2-22",
+    "ma_hang": "G.BG.303",
+    "ten_hang": "GHẾ BAR BISTRO",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 22",
+    "chat_lieu": "ASH\nMẶT VÁN",
+    "quy_cach": null,
+    "cells": "H: 1200"
+  },
+  "DCS-2-23": {
+    "id": "DCS-2-23",
+    "ma_hang": "G.BG.304",
+    "ten_hang": "GHẾ BAR TỰA MÂY",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*45*107cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-2-24": {
+    "id": "DCS-2-24",
+    "ma_hang": "G.BG.305",
+    "ten_hang": "GHẾ BAR M02",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 24",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*51*102cm",
+    "cells": "G: 960 · H: 1055"
+  },
+  "DCS-2-25": {
+    "id": "DCS-2-25",
+    "ma_hang": "G.BG.306",
+    "ten_hang": "GHẾ BAR OLEANDRO",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": "43*75*112cm",
+    "cells": "G: 1030 · H: 1130"
+  },
+  "DCS-2-26": {
+    "id": "DCS-2-26",
+    "ma_hang": "G.BG.307",
+    "ten_hang": "GHẾ BAR N003",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 26",
+    "chat_lieu": "ASH ",
+    "quy_cach": "40*39*77cm",
+    "cells": "H: 1150"
+  },
+  "DCS-2-27": {
+    "id": "DCS-2-27",
+    "ma_hang": "G.BG.308",
+    "ten_hang": "GHẾ BAR NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 27",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "36*26*100cm",
+    "cells": "H: 1160"
+  },
+  "DCS-2-28": {
+    "id": "DCS-2-28",
+    "ma_hang": "G.BG.309",
+    "ten_hang": "GHẾ BAR NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 28",
+    "chat_lieu": "ASH \nMẶT VÁN",
+    "quy_cach": "36*26*100cm",
+    "cells": "H: 1300"
+  },
+  "DCS-2-29": {
+    "id": "DCS-2-29",
+    "ma_hang": "G.BG.310",
+    "ten_hang": "GHẾ BAR CH303",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "45.5*48*101cm",
+    "cells": "G: 960 · H: 1055"
+  },
+  "DCS-2-30": {
+    "id": "DCS-2-30",
+    "ma_hang": "G.BG.311",
+    "ten_hang": "GHẾ BAR SIENNA",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": "43*49*101cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-2-31": {
+    "id": "DCS-2-31",
+    "ma_hang": "G.BG.312",
+    "ten_hang": "GHẾ BAR VLEG",
+    "ten_ncc": "Chị Thơm · DCS · 2-GHẾ BAR · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": "51*46*100cm",
+    "cells": "G: 1460 · H: 1600"
+  },
+  "DCS-3-5": {
+    "id": "DCS-3-5",
+    "ma_hang": "G.SG.201",
+    "ten_hang": "GHẾ GENNY 12 NAN",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*51*78cm",
+    "cells": "H: 570 · I: 625"
+  },
+  "DCS-3-6": {
+    "id": "DCS-3-6",
+    "ma_hang": "G.SG.202",
+    "ten_hang": "GHẾ GENNY 12 NAN",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 6",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*51*78cm",
+    "cells": "H: 710 · I: 780"
+  },
+  "DCS-3-7": {
+    "id": "DCS-3-7",
+    "ma_hang": "G.SG.203",
+    "ten_hang": "SOFA TAY DẸP",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "62*60*61cm",
+    "cells": "H: 600 · I: 660"
+  },
+  "DCS-3-8": {
+    "id": "DCS-3-8",
+    "ma_hang": "G.SG.205",
+    "ten_hang": "SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*66*70cm",
+    "cells": "H: 720 · I: 780"
+  },
+  "DCS-3-9": {
+    "id": "DCS-3-9",
+    "ma_hang": "G.SG.206",
+    "ten_hang": "GHẾ KHÁCH SẠN",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "70*61*75cm",
+    "cells": "I: 0"
+  },
+  "DCS-3-10": {
+    "id": "DCS-3-10",
+    "ma_hang": "G.SG.208",
+    "ten_hang": "GHẾ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "65*65*74cm",
+    "cells": "H: 860 · I: 860"
+  },
+  "DCS-3-11": {
+    "id": "DCS-3-11",
+    "ma_hang": "G.SG.207",
+    "ten_hang": "SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*62*70cm",
+    "cells": "I: 750"
+  },
+  "DCS-3-13": {
+    "id": "DCS-3-13",
+    "ma_hang": "G.SG.302",
+    "ten_hang": "SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 13",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*57*83cm",
+    "cells": "I: 1150"
+  },
+  "DCS-3-14": {
+    "id": "DCS-3-14",
+    "ma_hang": "G.SG.303",
+    "ten_hang": "SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 14",
+    "chat_lieu": "THÔNG",
+    "quy_cach": "71*74*76cm",
+    "cells": "I: 950"
+  },
+  "DCS-3-15": {
+    "id": "DCS-3-15",
+    "ma_hang": "G.SG.304",
+    "ten_hang": "SOFA PLANK",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 15",
+    "chat_lieu": "ASH",
+    "quy_cach": "71*74*76cm",
+    "cells": "I: 1130"
+  },
+  "DCS-3-16": {
+    "id": "DCS-3-16",
+    "ma_hang": "G.SG.305",
+    "ten_hang": "GHẾ MOLINA",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 16",
+    "chat_lieu": "ASH",
+    "quy_cach": "54*55*79cm",
+    "cells": "I: 1350"
+  },
+  "DCS-3-17": {
+    "id": "DCS-3-17",
+    "ma_hang": "G.SG.306",
+    "ten_hang": "GHẾ SOFA Z",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 17",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*82cm",
+    "cells": "H: 1160 · I: 1275"
+  },
+  "DCS-3-18": {
+    "id": "DCS-3-18",
+    "ma_hang": "G.SG.307",
+    "ten_hang": "GHẾ SOFA STABUCK",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*70cm",
+    "cells": "H: 1350 · I: 1485"
+  },
+  "DCS-3-19": {
+    "id": "DCS-3-19",
+    "ma_hang": "G.SG.308",
+    "ten_hang": "GHẾ WOMLY",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 19",
+    "chat_lieu": "ASH",
+    "quy_cach": "62*61*82cm",
+    "cells": "H: 1450 · I: 1595"
+  },
+  "DCS-3-20": {
+    "id": "DCS-3-20",
+    "ma_hang": "G.SG.309",
+    "ten_hang": "GHẾ WOMLY",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 20",
+    "chat_lieu": "ASH\nCHÂN ĐỒNG",
+    "quy_cach": null,
+    "cells": "H: 1550 · I: 1705"
+  },
+  "DCS-3-21": {
+    "id": "DCS-3-21",
+    "ma_hang": "G.SG.310",
+    "ten_hang": "GHẾ SOFA PORADA",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 21",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*70cm",
+    "cells": "H: 1280 · I: 1410"
+  },
+  "DCS-3-22": {
+    "id": "DCS-3-22",
+    "ma_hang": "G.SG.311",
+    "ten_hang": "GHẾ SOFA VC 360",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 22",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*70*82cm",
+    "cells": "H: 1380 · I: 1520"
+  },
+  "DCS-3-23": {
+    "id": "DCS-3-23",
+    "ma_hang": "G.SG.312",
+    "ten_hang": "GHẾ CASEY ARM CHAIR",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*63*77cm",
+    "cells": "H: 1160 · I: 1275"
+  },
+  "DCS-3-24": {
+    "id": "DCS-3-24",
+    "ma_hang": "G.SG.313",
+    "ten_hang": "GHẾ CASEY ARM CHAIR",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 24",
+    "chat_lieu": "ASH\nMẶT DÁN VENER",
+    "quy_cach": null,
+    "cells": "H: 1260 · I: 1385"
+  },
+  "DCS-3-25": {
+    "id": "DCS-3-25",
+    "ma_hang": "G.SG.314",
+    "ten_hang": "GHẾ SOFA ALBA",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": "66*56*72cm",
+    "cells": "H: 1350 · I: 1485"
+  },
+  "DCS-3-26": {
+    "id": "DCS-3-26",
+    "ma_hang": "G.SG.315",
+    "ten_hang": "GHẾ SOFA PROBBER",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 26",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*50*78cm",
+    "cells": "H: 1350 · I: 1485"
+  },
+  "DCS-3-27": {
+    "id": "DCS-3-27",
+    "ma_hang": "G.SG.316",
+    "ten_hang": "GHẾ SOFA VC042",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": "57*62*71cm",
+    "cells": "H: 1650 · I: 1815"
+  },
+  "DCS-3-28": {
+    "id": "DCS-3-28",
+    "ma_hang": "G.SG.317",
+    "ten_hang": "GHẾ CAVALLO",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 28",
+    "chat_lieu": "GỖ ASH\nCHÂN ĐỒNG",
+    "quy_cach": "56*60*82cm",
+    "cells": "H: 1530 · I: 1685"
+  },
+  "DCS-3-29": {
+    "id": "DCS-3-29",
+    "ma_hang": "G.SG.318",
+    "ten_hang": "GHẾ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*83cm",
+    "cells": "H: 2600 · I: 2860"
+  },
+  "DCS-3-30": {
+    "id": "DCS-3-30",
+    "ma_hang": "G.SG.319",
+    "ten_hang": "GHẾ SOFA ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": "67*67*73cm",
+    "cells": "H: 2350 · I: 2585"
+  },
+  "DCS-3-31": {
+    "id": "DCS-3-31",
+    "ma_hang": "G.SG.401",
+    "ten_hang": "GHẾ SOFA ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 1850 · I: 2035"
+  },
+  "DCS-3-32": {
+    "id": "DCS-3-32",
+    "ma_hang": "G.SG.402",
+    "ten_hang": "GHẾ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "H: 2900 · I: 3190"
+  },
+  "DCS-3-33": {
+    "id": "DCS-3-33",
+    "ma_hang": "G.SG.403",
+    "ten_hang": "GHẾ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 33",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "H: 2900 · I: 3190"
+  },
+  "DCS-3-34": {
+    "id": "DCS-3-34",
+    "ma_hang": "G.SG.404",
+    "ten_hang": "GHẾ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 34",
+    "chat_lieu": "ASH",
+    "quy_cach": "69*79*80cm",
+    "cells": "H: 2850 · I: 3135"
+  },
+  "DCS-3-35": {
+    "id": "DCS-3-35",
+    "ma_hang": "G.SG.405",
+    "ten_hang": "GHÊ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 35",
+    "chat_lieu": "ASH",
+    "quy_cach": "75*75*74",
+    "cells": "H: 4900 · I: 5390"
+  },
+  "DCS-3-36": {
+    "id": "DCS-3-36",
+    "ma_hang": "G.SG.407",
+    "ten_hang": "GHÊ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 36",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 2550 · I: 2805"
+  },
+  "DCS-3-37": {
+    "id": "DCS-3-37",
+    "ma_hang": "G.SG.406",
+    "ten_hang": "GHẾ SOFA CLUB",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 4850 · I: 5335"
+  },
+  "DCS-3-38": {
+    "id": "DCS-3-38",
+    "ma_hang": "G.SG.408",
+    "ten_hang": "GHẾ SOFA CHAWOO(K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 3-SOFA ĐƠN · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*85*77cm",
+    "cells": "H: 5350 · I: 5885"
+  },
+  "DCS-4-4": {
+    "id": "DCS-4-4",
+    "ma_hang": "G.SG.101",
+    "ten_hang": "GHẾ ĐÔN SOFA",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "35*35*42cm",
+    "cells": "G: 460 · H: 500"
+  },
+  "DCS-4-5": {
+    "id": "DCS-4-5",
+    "ma_hang": "G.SG.201",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*51*78cm",
+    "cells": "G: 570 · H: 625"
+  },
+  "DCS-4-6": {
+    "id": "DCS-4-6",
+    "ma_hang": "G.SG.202",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 6",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*51*78cm",
+    "cells": "G: 710 · H: 780"
+  },
+  "DCS-4-7": {
+    "id": "DCS-4-7",
+    "ma_hang": "G.SG.301",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1100 · H: 1210"
+  },
+  "DCS-4-8": {
+    "id": "DCS-4-8",
+    "ma_hang": "G.SG.205",
+    "ten_hang": "BỘ SOFA TAY DẸT",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "58*60*80cm",
+    "cells": "G: 600 · H: 660"
+  },
+  "DCS-4-9": {
+    "id": "DCS-4-9",
+    "ma_hang": "G.SG.302",
+    "ten_hang": "BỘ SOFA TAY DẸT",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 900 · H: 990"
+  },
+  "DCS-4-10": {
+    "id": "DCS-4-10",
+    "ma_hang": "G.SG.206",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*66*70cm",
+    "cells": "G: 780 · H: 780"
+  },
+  "DCS-4-11": {
+    "id": "DCS-4-11",
+    "ma_hang": "G.SG.303",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1180 · H: 1180"
+  },
+  "DCS-4-12": {
+    "id": "DCS-4-12",
+    "ma_hang": "G.SG.401",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1800 · H: 1980"
+  },
+  "DCS-4-13": {
+    "id": "DCS-4-13",
+    "ma_hang": "G.SG.208",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 13",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "65*65*74cm",
+    "cells": "G: 860 · H: 860"
+  },
+  "DCS-4-14": {
+    "id": "DCS-4-14",
+    "ma_hang": "G.SG.305",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 14",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-4-15": {
+    "id": "DCS-4-15",
+    "ma_hang": "G.SG.402",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 15",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1850 · H: 2035"
+  },
+  "DCS-4-17": {
+    "id": "DCS-4-17",
+    "ma_hang": "G.SG.306",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 17",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1200 · H: 1320"
+  },
+  "DCS-4-18": {
+    "id": "DCS-4-18",
+    "ma_hang": "G.SG.210",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "65*65*72cm",
+    "cells": "G: 960 · H: 1055"
+  },
+  "DCS-4-19": {
+    "id": "DCS-4-19",
+    "ma_hang": "G.SG.307",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 19",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1520"
+  },
+  "DCS-4-20": {
+    "id": "DCS-4-20",
+    "ma_hang": "G.SG.403",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 20",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2150 · H: 2365"
+  },
+  "DCS-4-21": {
+    "id": "DCS-4-21",
+    "ma_hang": "G.SG.311",
+    "ten_hang": "BỘ SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 21",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*57*83cm",
+    "cells": "G: 1180 · H: 1300"
+  },
+  "DCS-4-22": {
+    "id": "DCS-4-22",
+    "ma_hang": "G.SG.312",
+    "ten_hang": "BỘ SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 22",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1850 · H: 2035"
+  },
+  "DCS-4-23": {
+    "id": "DCS-4-23",
+    "ma_hang": "G.SG.211",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 23",
+    "chat_lieu": "THÔNG",
+    "quy_cach": "71*74*76cm",
+    "cells": "G: 860 · H: 945"
+  },
+  "DCS-4-24": {
+    "id": "DCS-4-24",
+    "ma_hang": "G.SG.308",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 24",
+    "chat_lieu": "THÔNG",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1520"
+  },
+  "DCS-4-25": {
+    "id": "DCS-4-25",
+    "ma_hang": "G.SG.404",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 25",
+    "chat_lieu": "THÔNG",
+    "quy_cach": null,
+    "cells": "G: 1860 · H: 2045"
+  },
+  "DCS-4-26": {
+    "id": "DCS-4-26",
+    "ma_hang": "G.SG.309",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 26",
+    "chat_lieu": "ASH",
+    "quy_cach": "71*74*76cm",
+    "cells": "G: 1480 · H: 1630"
+  },
+  "DCS-4-27": {
+    "id": "DCS-4-27",
+    "ma_hang": "G.SG.310",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2250 · H: 2475"
+  },
+  "DCS-4-28": {
+    "id": "DCS-4-28",
+    "ma_hang": "G.SG.405",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 28",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2950 · H: 3245"
+  },
+  "DCS-4-29": {
+    "id": "DCS-4-29",
+    "ma_hang": "G.TG.313",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*82cm",
+    "cells": "G: 1160 · H: 1275"
+  },
+  "DCS-4-30": {
+    "id": "DCS-4-30",
+    "ma_hang": "G.TG.314",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2250 · H: 2475"
+  },
+  "DCS-4-31": {
+    "id": "DCS-4-31",
+    "ma_hang": "G.TG.406",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2850 · H: 3135"
+  },
+  "DCS-4-32": {
+    "id": "DCS-4-32",
+    "ma_hang": "G.TG.407",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 3360 · H: 3695"
+  },
+  "DCS-4-33": {
+    "id": "DCS-4-33",
+    "ma_hang": "G.TG.409",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 33",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "G: 3200 · H: 3520"
+  },
+  "DCS-4-34": {
+    "id": "DCS-4-34",
+    "ma_hang": "G.TG.410",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 34",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 4900 · H: 5390"
+  },
+  "DCS-4-35": {
+    "id": "DCS-4-35",
+    "ma_hang": "G.TG.411",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 35",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5450 · H: 5995"
+  },
+  "DCS-4-36": {
+    "id": "DCS-4-36",
+    "ma_hang": "G.TG.412",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 36",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5900 · H: 6490"
+  },
+  "DCS-4-37": {
+    "id": "DCS-4-37",
+    "ma_hang": "G.TG.326",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*45*35cm",
+    "cells": "G: 1150 · H: 1265"
+  },
+  "DCS-4-38": {
+    "id": "DCS-4-38",
+    "ma_hang": "G.TG.413",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "G: 2900 · H: 3190"
+  },
+  "DCS-4-39": {
+    "id": "DCS-4-39",
+    "ma_hang": "G.TG.414",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 39",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 3900 · H: 4290"
+  },
+  "DCS-4-40": {
+    "id": "DCS-4-40",
+    "ma_hang": "G.TG.415",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 40",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 4200 · H: 4620"
+  },
+  "DCS-4-41": {
+    "id": "DCS-4-41",
+    "ma_hang": "G.TG.416",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 41",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5200 · H: 5720"
+  },
+  "DCS-4-42": {
+    "id": "DCS-4-42",
+    "ma_hang": "G.TG.417",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 42",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5950"
+  },
+  "DCS-4-43": {
+    "id": "DCS-4-43",
+    "ma_hang": "G.TG.325",
+    "ten_hang": "BỘ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 43",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*83cm",
+    "cells": "H: 1700"
+  },
+  "DCS-4-44": {
+    "id": "DCS-4-44",
+    "ma_hang": "G.TG.408",
+    "ten_hang": "BỘ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 44",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2350 · H: 2585"
+  },
+  "DCS-4-45": {
+    "id": "DCS-4-45",
+    "ma_hang": "G.TG.419",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 45",
+    "chat_lieu": "ASH",
+    "quy_cach": "69*79*80cm",
+    "cells": "G: 3600 · H: 3960"
+  },
+  "DCS-4-46": {
+    "id": "DCS-4-46",
+    "ma_hang": "G.TG.420",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 46",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 4670"
+  },
+  "DCS-4-47": {
+    "id": "DCS-4-47",
+    "ma_hang": "G.TG.421",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 47",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5300"
+  },
+  "DCS-4-48": {
+    "id": "DCS-4-48",
+    "ma_hang": "G.TG.422",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 48",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5980"
+  },
+  "DCS-4-49": {
+    "id": "DCS-4-49",
+    "ma_hang": "G.TG.423",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 49",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 6600"
+  },
+  "DCS-4-50": {
+    "id": "DCS-4-50",
+    "ma_hang": "G.TG.424",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 50",
+    "chat_lieu": "ASH",
+    "quy_cach": "75*75*74",
+    "cells": "H: 3900"
+  },
+  "DCS-4-51": {
+    "id": "DCS-4-51",
+    "ma_hang": "G.TG.425",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 51",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7180"
+  },
+  "DCS-4-52": {
+    "id": "DCS-4-52",
+    "ma_hang": "G.TG.426",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 52",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7850"
+  },
+  "DCS-4-53": {
+    "id": "DCS-4-53",
+    "ma_hang": "G.TG.427",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 53",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8300"
+  },
+  "DCS-4-54": {
+    "id": "DCS-4-54",
+    "ma_hang": "G.TG.428",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 54",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 4100"
+  },
+  "DCS-4-55": {
+    "id": "DCS-4-55",
+    "ma_hang": "G.TG.429",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 55",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 6320"
+  },
+  "DCS-4-56": {
+    "id": "DCS-4-56",
+    "ma_hang": "G.TG.430",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 56",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7620"
+  },
+  "DCS-4-57": {
+    "id": "DCS-4-57",
+    "ma_hang": "G.TG.431",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 57",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8100"
+  },
+  "DCS-4-58": {
+    "id": "DCS-4-58",
+    "ma_hang": "G.TG.432",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 58",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8600"
+  },
+  "DCS-4-59": {
+    "id": "DCS-4-59",
+    "ma_hang": "G.TG.434",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 59",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*85*77cm",
+    "cells": "H: 5340"
+  },
+  "DCS-4-60": {
+    "id": "DCS-4-60",
+    "ma_hang": "G.TG.435",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 60",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 9020"
+  },
+  "DCS-4-61": {
+    "id": "DCS-4-61",
+    "ma_hang": "G.TG.436",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 61",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 9590"
+  },
+  "DCS-4-62": {
+    "id": "DCS-4-62",
+    "ma_hang": "G.TG.437",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 62",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 10450"
+  },
+  "DCS-4-63": {
+    "id": "DCS-4-63",
+    "ma_hang": "G.TG.438",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · DCS · 4-SOFA BỘ · dòng 63",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 10980"
+  },
+  "DCS-5-5": {
+    "id": "DCS-5-5",
+    "ma_hang": "B.SF.GG.101",
+    "ten_hang": "BÀN 3 CHÂN SOFA",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 260 · J: 420"
+  },
+  "DCS-5-6": {
+    "id": "DCS-5-6",
+    "ma_hang": "B.CF.GG.101",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 6",
+    "chat_lieu": " CAO SU ",
+    "quy_cach": "60*60*73cm",
+    "cells": "I: 350 · J: 385"
+  },
+  "DCS-5-7": {
+    "id": "DCS-5-7",
+    "ma_hang": "B.CF.GG.102",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 7",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 330 · J: 365"
+  },
+  "DCS-5-8": {
+    "id": "DCS-5-8",
+    "ma_hang": "B.CF.GG.103",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 8",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320 · J: 350"
+  },
+  "DCS-5-9": {
+    "id": "DCS-5-9",
+    "ma_hang": "B.CF.GG.104",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "64*64*75cm",
+    "cells": "I: 350 · J: 385"
+  },
+  "DCS-5-10": {
+    "id": "DCS-5-10",
+    "ma_hang": "B.CF.GG.105",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 10",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 330 · J: 365"
+  },
+  "DCS-5-11": {
+    "id": "DCS-5-11",
+    "ma_hang": "B.CF.GG.106",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 11",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320 · J: 350"
+  },
+  "DCS-5-12": {
+    "id": "DCS-5-12",
+    "ma_hang": "B.CF.GG.107",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*73cm",
+    "cells": "I: 350 · J: 385"
+  },
+  "DCS-5-13": {
+    "id": "DCS-5-13",
+    "ma_hang": "B.CF.GG.108",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 13",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": "J: 0"
+  },
+  "DCS-5-14": {
+    "id": "DCS-5-14",
+    "ma_hang": "B.CF.GG.109",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 14",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320 · J: 350"
+  },
+  "DCS-5-15": {
+    "id": "DCS-5-15",
+    "ma_hang": "B.CF.GG.110",
+    "ten_hang": "BÀN 3 CHÂN DẸP",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 15",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*72cm",
+    "cells": "I: 450 · J: 495"
+  },
+  "DCS-5-16": {
+    "id": "DCS-5-16",
+    "ma_hang": "B.CF.GG.111",
+    "ten_hang": "BÀN TRÒN CHÂN TRỤ",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 16",
+    "chat_lieu": "CAO SU\nTRỤ GỖ",
+    "quy_cach": "60*60*75cm",
+    "cells": "I: 360 · J: 395"
+  },
+  "DCS-5-17": {
+    "id": "DCS-5-17",
+    "ma_hang": "B.CF.GG.201",
+    "ten_hang": "BÀN TRÒN CHÂN TRỤ",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 17",
+    "chat_lieu": "CAO SU\nTRỤ SẮT",
+    "quy_cach": "60*60*75cm",
+    "cells": "I: 850 · J: 935"
+  },
+  "DCS-5-18": {
+    "id": "DCS-5-18",
+    "ma_hang": "B.SF.GG.205",
+    "ten_hang": "BÀN SOFA CHÂN V",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 18",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*80*53cm",
+    "cells": "I: 450 · J: 495"
+  },
+  "DCS-5-19": {
+    "id": "DCS-5-19",
+    "ma_hang": "B.SF.GG.201",
+    "ten_hang": "BÀN SOFA ELIP",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*80*53cm",
+    "cells": "I: 520 · J: 520"
+  },
+  "DCS-5-20": {
+    "id": "DCS-5-20",
+    "ma_hang": "B.SF.GG.202",
+    "ten_hang": "BÀN SOFA CHÂN SAO",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 500 · J: 510"
+  },
+  "DCS-5-21": {
+    "id": "DCS-5-21",
+    "ma_hang": "B.SF.GG.203",
+    "ten_hang": "BÀN SOFA LUNA",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 21",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "90*53*55cm",
+    "cells": "I: 480 · J: 530"
+  },
+  "DCS-5-22": {
+    "id": "DCS-5-22",
+    "ma_hang": "B.SF.GG.204",
+    "ten_hang": "BÀN SOFA CHÂN V600",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 460 · J: 500"
+  },
+  "DCS-5-23": {
+    "id": "DCS-5-23",
+    "ma_hang": "B.SF.GG.201",
+    "ten_hang": "BÀN TRÒN SOFA VT 106",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 23",
+    "chat_lieu": "MẶT CAO SU\nCHÂN ASH",
+    "quy_cach": null,
+    "cells": "I: 520 · J: 570"
+  },
+  "DCS-5-24": {
+    "id": "DCS-5-24",
+    "ma_hang": "B.SF.GG.307",
+    "ten_hang": "BÀN TRÒN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 24",
+    "chat_lieu": "CAO SU\ndán veneer",
+    "quy_cach": "60*75cm",
+    "cells": "I: 660 · J: 760"
+  },
+  "DCS-5-25": {
+    "id": "DCS-5-25",
+    "ma_hang": "B.SF.GG.306",
+    "ten_hang": "BÀN TRÒN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "I: 760 · J: 1160"
+  },
+  "DCS-5-26": {
+    "id": "DCS-5-26",
+    "ma_hang": "B.SF.GG.206",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 26",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "100*50*50cm",
+    "cells": "I: 560 · J: 615"
+  },
+  "DCS-5-27": {
+    "id": "DCS-5-27",
+    "ma_hang": "B.SF.GG.301",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "I: 760 · J: 835"
+  },
+  "DCS-5-28": {
+    "id": "DCS-5-28",
+    "ma_hang": "B.SF.GG.302",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 28",
+    "chat_lieu": "CHÂN GỖ ASH, MẶT ĐÁ NHÂN TẠO",
+    "quy_cach": "120*60*45cm",
+    "cells": "I: 1400 · J: 1540"
+  },
+  "DCS-5-29": {
+    "id": "DCS-5-29",
+    "ma_hang": "B.SF.GG.207",
+    "ten_hang": "BÀN TRÒN 4 CHÂN CONG",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*75cm",
+    "cells": "I: 760 · J: 835"
+  },
+  "DCS-5-30": {
+    "id": "DCS-5-30",
+    "ma_hang": "B.SF.GG.303",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 30",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "60*60*52cm",
+    "cells": "I: 980 · J: 1080"
+  },
+  "DCS-5-31": {
+    "id": "DCS-5-31",
+    "ma_hang": "B.SF.GG.304",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 31",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 960 · J: 1055"
+  },
+  "DCS-5-32": {
+    "id": "DCS-5-32",
+    "ma_hang": "B.SF.GG.305",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 32",
+    "chat_lieu": "ASH\nMẶT ĐÁ VÂN MÂY TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 1050 · J: 1155"
+  },
+  "DCS-5-33": {
+    "id": "DCS-5-33",
+    "ma_hang": "B.SF.GG.308",
+    "ten_hang": "BÀN 2 TÂNG MÂY VUÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 33",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "100*50*50cm",
+    "cells": "I: 2600 · J: 2860"
+  },
+  "DCS-5-34": {
+    "id": "DCS-5-34",
+    "ma_hang": "B.SF.GK.401",
+    "ten_hang": "BÀN 2 TÂNG MÂY VUÔNG",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 34",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 2800 · J: 3080"
+  },
+  "DCS-5-35": {
+    "id": "DCS-5-35",
+    "ma_hang": "B.SF.GG.401",
+    "ten_hang": "BÀN 2 TẦNG MÂY OVAL",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 35",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "110*60*52cm",
+    "cells": "I: 2900 · J: 3190"
+  },
+  "DCS-5-36": {
+    "id": "DCS-5-36",
+    "ma_hang": "B.SF.GK.402",
+    "ten_hang": "BÀN 2 TẦNG MÂY OVAL",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 36",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 2800 · J: 3080"
+  },
+  "DCS-5-37": {
+    "id": "DCS-5-37",
+    "ma_hang": "B.SF.GG.402",
+    "ten_hang": "BÀN SONG TIỆN (CHÂN KO ĐỒNG)",
+    "ten_ncc": "Chị Thơm · DCS · 5-BÀN CAFE · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "110*48*60cm",
+    "cells": "I: 3100 · J: 3410"
+  },
+  "DCS-6-4": {
+    "id": "DCS-6-4",
+    "ma_hang": "B.NH.GG.201",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650 · H: 715"
+  },
+  "DCS-6-5": {
+    "id": "DCS-6-5",
+    "ma_hang": "B.NH.GG.202",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 5",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-6-6": {
+    "id": "DCS-6-6",
+    "ma_hang": "B.NH.GG.203",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 6",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 850 · H: 935"
+  },
+  "DCS-6-7": {
+    "id": "DCS-6-7",
+    "ma_hang": "B.NH.GG.204",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 7",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": ""
+  },
+  "DCS-6-8": {
+    "id": "DCS-6-8",
+    "ma_hang": "B.NH.GG.204",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 660 · H: 725"
+  },
+  "DCS-6-9": {
+    "id": "DCS-6-9",
+    "ma_hang": "B.NH.GG.205",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 9",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 760 · H: 835"
+  },
+  "DCS-6-10": {
+    "id": "DCS-6-10",
+    "ma_hang": "B.NH.GG.206",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 10",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 860 · H: 945"
+  },
+  "DCS-6-11": {
+    "id": "DCS-6-11",
+    "ma_hang": "B.NH.GG.207",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 11",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": "G: 1100 · H: 1210"
+  },
+  "DCS-6-12": {
+    "id": "DCS-6-12",
+    "ma_hang": "B.NH.GG.215",
+    "ten_hang": "BÀN SALA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*74cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-13": {
+    "id": "DCS-6-13",
+    "ma_hang": "B.NH.GG.216",
+    "ten_hang": "BÀN SALA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 13",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160*75*74cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-14": {
+    "id": "DCS-6-14",
+    "ma_hang": "B.NH.GG.217",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 14",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 800 · H: 880"
+  },
+  "DCS-6-15": {
+    "id": "DCS-6-15",
+    "ma_hang": "B.NH.GG.218",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 15",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 1030 · H: 1133"
+  },
+  "DCS-6-16": {
+    "id": "DCS-6-16",
+    "ma_hang": "B.NH.GG.219",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 16",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 1090 · H: 1199"
+  },
+  "DCS-6-17": {
+    "id": "DCS-6-17",
+    "ma_hang": "B.NH.GG.220",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 17",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": ""
+  },
+  "DCS-6-18": {
+    "id": "DCS-6-18",
+    "ma_hang": "B.NH.GG.220",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 18",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-6-19": {
+    "id": "DCS-6-19",
+    "ma_hang": "B.NH.GG.221",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 19",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 880 · H: 968"
+  },
+  "DCS-6-20": {
+    "id": "DCS-6-20",
+    "ma_hang": "B.NH.GG.222",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 20",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-6-21": {
+    "id": "DCS-6-21",
+    "ma_hang": "B.NH.GG.223",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 21",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": ""
+  },
+  "DCS-6-22": {
+    "id": "DCS-6-22",
+    "ma_hang": "B.NH.GG.301",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-6-23": {
+    "id": "DCS-6-23",
+    "ma_hang": "B.NH.GG.302",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 23",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 880 · H: 970"
+  },
+  "DCS-6-24": {
+    "id": "DCS-6-24",
+    "ma_hang": "B.NH.GG.303",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 24",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 980 · H: 1080"
+  },
+  "DCS-6-25": {
+    "id": "DCS-6-25",
+    "ma_hang": "B.NH.GG.304",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 25",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "180*80*75cm",
+    "cells": ""
+  },
+  "DCS-6-26": {
+    "id": "DCS-6-26",
+    "ma_hang": "B.NH.GG.304",
+    "ten_hang": "BÀN HIROSHIMA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 26",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "140*80*75cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-27": {
+    "id": "DCS-6-27",
+    "ma_hang": "B.NH.GG.305",
+    "ten_hang": "BÀN HIROSHIMA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 27",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "180*80*75cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-28": {
+    "id": "DCS-6-28",
+    "ma_hang": "B.NH.GG.401",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 28",
+    "chat_lieu": "ASH",
+    "quy_cach": "120*70*75cm",
+    "cells": "G: 1900 · H: 2090"
+  },
+  "DCS-6-29": {
+    "id": "DCS-6-29",
+    "ma_hang": "B.NH.GG.402",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 29",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 2200 · H: 2420"
+  },
+  "DCS-6-30": {
+    "id": "DCS-6-30",
+    "ma_hang": "B.NH.GG.403",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 30",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 2900 · H: 3190"
+  },
+  "DCS-6-31": {
+    "id": "DCS-6-31",
+    "ma_hang": "B.NH.GG.404",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 31",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": "G: 3250 · H: 3575"
+  },
+  "DCS-6-32": {
+    "id": "DCS-6-32",
+    "ma_hang": "B.NH.GG.208",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 32",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650 · H: 715"
+  },
+  "DCS-6-34": {
+    "id": "DCS-6-34",
+    "ma_hang": "B.NH.GG.209",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 34",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 850 · H: 935"
+  },
+  "DCS-6-35": {
+    "id": "DCS-6-35",
+    "ma_hang": "B.NH.GG.225",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 35",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN V CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650 · H: 715"
+  },
+  "DCS-6-36": {
+    "id": "DCS-6-36",
+    "ma_hang": "B.NH.GG.307",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 36",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 750 · H: 825"
+  },
+  "DCS-6-37": {
+    "id": "DCS-6-37",
+    "ma_hang": "B.NH.GG.308",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 37",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 860 · H: 945"
+  },
+  "DCS-6-38": {
+    "id": "DCS-6-38",
+    "ma_hang": "B.NH.GG.309",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 38",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN CONCORD",
+    "quy_cach": "120*75*75cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-39": {
+    "id": "DCS-6-39",
+    "ma_hang": "B.NH.GG.310",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 39",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-40": {
+    "id": "DCS-6-40",
+    "ma_hang": "B.NH.GG.311",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 40",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-41": {
+    "id": "DCS-6-41",
+    "ma_hang": "CB.G.201",
+    "ten_hang": "CHÂN BÀN SOFA CONCORDE (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 41",
+    "chat_lieu": "ASH",
+    "quy_cach": "100*50*50cm",
+    "cells": "H: 0"
+  },
+  "DCS-6-42": {
+    "id": "DCS-6-42",
+    "ma_hang": "CB.G.202",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 42",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120-140cm",
+    "cells": "G: 850 · H: 935"
+  },
+  "DCS-6-43": {
+    "id": "DCS-6-43",
+    "ma_hang": "CB.G.203",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 43",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160cm",
+    "cells": "G: 950 · H: 1045"
+  },
+  "DCS-6-44": {
+    "id": "DCS-6-44",
+    "ma_hang": "CB.G.301",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 44",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "G: 1250 · H: 1375"
+  },
+  "DCS-6-45": {
+    "id": "DCS-6-45",
+    "ma_hang": "CB.G.302",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 45",
+    "chat_lieu": "ASH",
+    "quy_cach": "160-180cm",
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-6-46": {
+    "id": "DCS-6-46",
+    "ma_hang": "CB.G.303",
+    "ten_hang": "CHÂN BÀN HOWARD (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 46",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "G: 1250 · H: 1375"
+  },
+  "DCS-6-47": {
+    "id": "DCS-6-47",
+    "ma_hang": "CB.G.304",
+    "ten_hang": "CHÂN BÀN HOWARD (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 47",
+    "chat_lieu": "ASH",
+    "quy_cach": "160cm",
+    "cells": "G: 1350 · H: 1485"
+  },
+  "DCS-6-48": {
+    "id": "DCS-6-48",
+    "ma_hang": "CB.G.305",
+    "ten_hang": "CHÂN CHÉO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 48",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "G: 1300 · H: 1430"
+  },
+  "DCS-6-49": {
+    "id": "DCS-6-49",
+    "ma_hang": "CB.G.306",
+    "ten_hang": "CHÂN CHÉO",
+    "ten_ncc": "Chị Thơm · DCS · 6-BÀN ĂN · dòng 49",
+    "chat_lieu": null,
+    "quy_cach": "160-180cm",
+    "cells": "G: 1400 · H: 1540"
+  },
+  "Gốc-1-4": {
+    "id": "Gốc-1-4",
+    "ma_hang": "G.TG.101",
+    "ten_hang": "GHẾ CABIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "39*40*83cm",
+    "cells": "G: 200 (si thường)\n220 (Si theo YC) · H: 250k \n+30k si theo YC"
+  },
+  "Gốc-1-5": {
+    "id": "Gốc-1-5",
+    "ma_hang": "G.TG.102",
+    "ten_hang": "GHẾ PANDA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 5",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "46*45*84cm",
+    "cells": "G: 250"
+  },
+  "Gốc-1-6": {
+    "id": "Gốc-1-6",
+    "ma_hang": "G.TG.103",
+    "ten_hang": "GHẾ PANDA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 6",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 280"
+  },
+  "Gốc-1-7": {
+    "id": "Gốc-1-7",
+    "ma_hang": "G.TG.104",
+    "ten_hang": "GHẾ MANGO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "38*49*77cm",
+    "cells": "G: 300 · H: 330"
+  },
+  "Gốc-1-8": {
+    "id": "Gốc-1-8",
+    "ma_hang": "G.TG.105",
+    "ten_hang": "GHẾ PINNSTON 7 NAN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*44*83cm",
+    "cells": "G: 290 · H: 330"
+  },
+  "Gốc-1-9": {
+    "id": "Gốc-1-9",
+    "ma_hang": "G.TG.106",
+    "ten_hang": "GHẾ CHERRY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "42*46*78cm",
+    "cells": "G: 350"
+  },
+  "Gốc-1-10": {
+    "id": "Gốc-1-10",
+    "ma_hang": "G.TG.107",
+    "ten_hang": "GHẾ LYLA 9 NAN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*44*82cm",
+    "cells": "G: 370 · H: 420"
+  },
+  "Gốc-1-16": {
+    "id": "Gốc-1-16",
+    "ma_hang": "G.TG.114",
+    "ten_hang": "GHẾ WINDSOR lõm",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 16",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*42*90cm",
+    "cells": "G: 430 · H: 435"
+  },
+  "Gốc-1-17": {
+    "id": "Gốc-1-17",
+    "ma_hang": "G.TG.115",
+    "ten_hang": "GHẾ BENLA (NORD)",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 17",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "44*50*76cm",
+    "cells": "G: 440 · H: 500"
+  },
+  "Gốc-1-18": {
+    "id": "Gốc-1-18",
+    "ma_hang": "G.TG.116",
+    "ten_hang": "GHẾ OBAMA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 18",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*45*83cm",
+    "cells": "G: 430 · H: 480"
+  },
+  "Gốc-1-19": {
+    "id": "Gốc-1-19",
+    "ma_hang": "G.TG.117",
+    "ten_hang": "GHẾ BINGO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "43*45*78cm",
+    "cells": "G: 430"
+  },
+  "Gốc-1-20": {
+    "id": "Gốc-1-20",
+    "ma_hang": "G.TG.118",
+    "ten_hang": "GHẾ ĂN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*40*90cm",
+    "cells": "G: 450"
+  },
+  "Gốc-1-21": {
+    "id": "Gốc-1-21",
+    "ma_hang": "G.TG.119",
+    "ten_hang": "GHẾ REQUIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 21",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "47*52*79cm",
+    "cells": "G: 450"
+  },
+  "Gốc-1-22": {
+    "id": "Gốc-1-22",
+    "ma_hang": "G.TG.120",
+    "ten_hang": "GHẾ BULL VUÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "58*50*75cm",
+    "cells": "G: 450 · H: 580"
+  },
+  "Gốc-1-23": {
+    "id": "Gốc-1-23",
+    "ma_hang": "G.TG.121",
+    "ten_hang": "GHẾ BULL VUÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 570 · H: 680"
+  },
+  "Gốc-1-24": {
+    "id": "Gốc-1-24",
+    "ma_hang": "G.TG.124",
+    "ten_hang": "GHẾ BABIE",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 24",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*53*61cm",
+    "cells": "G: 520 · H: 550"
+  },
+  "Gốc-1-25": {
+    "id": "Gốc-1-25",
+    "ma_hang": "G.TG.123",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 25",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "59*55*70cm",
+    "cells": "G: 460 · H: 535"
+  },
+  "Gốc-1-26": {
+    "id": "Gốc-1-26",
+    "ma_hang": "G.TG.202",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 26",
+    "chat_lieu": "CAO SU\nTỰA VÁN\nMẶT NỆM",
+    "quy_cach": "57*51*76cm",
+    "cells": "G: 560 · H: 635"
+  },
+  "Gốc-1-27": {
+    "id": "Gốc-1-27",
+    "ma_hang": "G.TG.205",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 27",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 760 · H: 820"
+  },
+  "Gốc-1-28": {
+    "id": "Gốc-1-28",
+    "ma_hang": "G.TG.301",
+    "ten_hang": "GHẾ HIROSIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 28",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "57*51*76cm",
+    "cells": "G: 860 · H: 1020"
+  },
+  "Gốc-1-29": {
+    "id": "Gốc-1-29",
+    "ma_hang": "G.TG.125",
+    "ten_hang": "GHẾ KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 29",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "51*62*74cm",
+    "cells": "G: 530 · H: 580"
+  },
+  "Gốc-1-30": {
+    "id": "Gốc-1-30",
+    "ma_hang": "G.TG.207",
+    "ten_hang": "GHẾ KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: X · H: 700"
+  },
+  "Gốc-1-31": {
+    "id": "Gốc-1-31",
+    "ma_hang": "G.TG.126",
+    "ten_hang": "GHẾ ELBOW (BULL CHÉO)",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 31",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*46*74cm",
+    "cells": "G: 470 · H: 580"
+  },
+  "Gốc-1-32": {
+    "id": "Gốc-1-32",
+    "ma_hang": "G.TG.208",
+    "ten_hang": "GHẾ ELBOW (BULL CHÉO)",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 580 · H: 680"
+  },
+  "Gốc-1-33": {
+    "id": "Gốc-1-33",
+    "ma_hang": "G.TG.128",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 33",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "48*50*89cm",
+    "cells": "G: 470 · H: 580"
+  },
+  "Gốc-1-34": {
+    "id": "Gốc-1-34",
+    "ma_hang": "G.TG.209",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 34",
+    "chat_lieu": "CAO SU\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 490 · H: 510"
+  },
+  "Gốc-1-35": {
+    "id": "Gốc-1-35",
+    "ma_hang": "G.TG.210",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 35",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 790 · H: 900"
+  },
+  "Gốc-1-36": {
+    "id": "Gốc-1-36",
+    "ma_hang": "G.TG.211",
+    "ten_hang": "GHẾ BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 36",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 750 · H: 820"
+  },
+  "Gốc-1-37": {
+    "id": "Gốc-1-37",
+    "ma_hang": "G.TG.129",
+    "ten_hang": "GHẾ GRACE không tay",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 37",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*54*82cm",
+    "cells": "G: 490 · H: 690"
+  },
+  "Gốc-1-38": {
+    "id": "Gốc-1-38",
+    "ma_hang": "G.TG.212",
+    "ten_hang": "GHẾ GRACE không tay",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 600 · H: 790"
+  },
+  "Gốc-1-39": {
+    "id": "Gốc-1-39",
+    "ma_hang": "G.TG.213",
+    "ten_hang": "GHẾ GRACE có tay",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 39",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*54*82cm",
+    "cells": "G: 600 · H: 800"
+  },
+  "Gốc-1-40": {
+    "id": "Gốc-1-40",
+    "ma_hang": "G.TG.214",
+    "ten_hang": "GHẾ GRACE có tay",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 40",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 700 · H: 900"
+  },
+  "Gốc-1-41": {
+    "id": "Gốc-1-41",
+    "ma_hang": "G.TG.130",
+    "ten_hang": "GHẾ 4 NAN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 41",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*40*82cm",
+    "cells": "G: 370"
+  },
+  "Gốc-1-42": {
+    "id": "Gốc-1-42",
+    "ma_hang": "G.TG.131",
+    "ten_hang": "GHẾ ASHLEY (SALA)",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 42",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*57*80cm",
+    "cells": "G: 530"
+  },
+  "Gốc-1-43": {
+    "id": "Gốc-1-43",
+    "ma_hang": "G.TG.132",
+    "ten_hang": "GHẾ CIVIL",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 43",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "51*53*92cm",
+    "cells": "G: 530"
+  },
+  "Gốc-1-44": {
+    "id": "Gốc-1-44",
+    "ma_hang": "G.TG.220",
+    "ten_hang": "GHÊ NAN TRE",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 44",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*52*88cm",
+    "cells": "G: 420 · H: 520"
+  },
+  "Gốc-1-45": {
+    "id": "Gốc-1-45",
+    "ma_hang": "G.TG.133",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 45",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "48*54*78cm",
+    "cells": "G: 510 · H: 665"
+  },
+  "Gốc-1-46": {
+    "id": "Gốc-1-46",
+    "ma_hang": "G.TG.215",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 46",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 650 · H: 875"
+  },
+  "Gốc-1-47": {
+    "id": "Gốc-1-47",
+    "ma_hang": "G.TG.216",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 47",
+    "chat_lieu": "CAO SU \nMẶT GỖ",
+    "quy_cach": "48*54*78cm",
+    "cells": "G: 530 · H: 590"
+  },
+  "Gốc-1-48": {
+    "id": "Gốc-1-48",
+    "ma_hang": "G.TG.217",
+    "ten_hang": "GHẾ PLC MÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 48",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 700 · H: 800"
+  },
+  "Gốc-1-49": {
+    "id": "Gốc-1-49",
+    "ma_hang": "G.TG.218",
+    "ten_hang": "GHẾ NAPOLEON",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 49",
+    "chat_lieu": "CAO SU\nMẶT VÁN",
+    "quy_cach": "47*52*93cm",
+    "cells": "G: 590 · H: 670"
+  },
+  "Gốc-1-50": {
+    "id": "Gốc-1-50",
+    "ma_hang": "G.TG.219",
+    "ten_hang": "GHẾ NAPOLEON",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 50",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "46*43*93cm",
+    "cells": "G: 530 · H: 600"
+  },
+  "Gốc-1-51": {
+    "id": "Gốc-1-51",
+    "ma_hang": "G.TG.225",
+    "ten_hang": "GHẾ KAI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 51",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*50*74cm",
+    "cells": "G: 570 · H: 630"
+  },
+  "Gốc-1-52": {
+    "id": "Gốc-1-52",
+    "ma_hang": "G.TG.221",
+    "ten_hang": "GHẾ WISHBONE mặt nệm",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 52",
+    "chat_lieu": "CAO SU\nMẶT NỆM ",
+    "quy_cach": "54*52*76cm",
+    "cells": "G: 550 · H: 670"
+  },
+  "Gốc-1-53": {
+    "id": "Gốc-1-53",
+    "ma_hang": "G.TG.222",
+    "ten_hang": "GHẾ WISHBONE mặt nệm",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 53",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 830 · H: 870"
+  },
+  "Gốc-1-54": {
+    "id": "Gốc-1-54",
+    "ma_hang": "G.TG.223",
+    "ten_hang": "GHẾ WISHBONE đan mây",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 54",
+    "chat_lieu": "CAO SU\nĐAN DÂY",
+    "quy_cach": "54*52*76cm",
+    "cells": "G: 850 · H: 900"
+  },
+  "Gốc-1-55": {
+    "id": "Gốc-1-55",
+    "ma_hang": "G.TG.224",
+    "ten_hang": "GHẾ WISHBONE đan mây",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 55",
+    "chat_lieu": "ASH\nĐAN DÂY",
+    "quy_cach": null,
+    "cells": "G: 990 · H: 1150"
+  },
+  "Gốc-1-56": {
+    "id": "Gốc-1-56",
+    "ma_hang": "G.TG.226",
+    "ten_hang": "GHẾ TỰA CONG CHÂN TIỆN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 56",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*50*78cm",
+    "cells": "H: 550"
+  },
+  "Gốc-1-57": {
+    "id": "Gốc-1-57",
+    "ma_hang": "G.TG.227",
+    "ten_hang": "GHẾ VEGA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 57",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*51*85cm",
+    "cells": "G: 490 · H: 570"
+  },
+  "Gốc-1-58": {
+    "id": "Gốc-1-58",
+    "ma_hang": "G.TG.228",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 58",
+    "chat_lieu": "CAO SU\nMẶT NỆM",
+    "quy_cach": "54*58*78cm",
+    "cells": "G: 650 · H: 750"
+  },
+  "Gốc-1-59": {
+    "id": "Gốc-1-59",
+    "ma_hang": "G.TG.229",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 59",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 810 · H: 850"
+  },
+  "Gốc-1-60": {
+    "id": "Gốc-1-60",
+    "ma_hang": "G.TG.230",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 60",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 980 · H: 950"
+  },
+  "Gốc-1-61": {
+    "id": "Gốc-1-61",
+    "ma_hang": "G.TG.231",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 61",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "45*49*76cm",
+    "cells": "G: 980 · H: 930"
+  },
+  "Gốc-1-62": {
+    "id": "Gốc-1-62",
+    "ma_hang": "G.TG.302",
+    "ten_hang": "GHẾ NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 62",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 820 · H: 1030"
+  },
+  "Gốc-1-63": {
+    "id": "Gốc-1-63",
+    "ma_hang": "G.TG.232",
+    "ten_hang": "GHẾ TIỆN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 63",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "47*53*96cm",
+    "cells": "G: 760 · H: 650"
+  },
+  "Gốc-1-64": {
+    "id": "Gốc-1-64",
+    "ma_hang": "G.TG.233",
+    "ten_hang": "GHẾ TIỆN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 64",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 920"
+  },
+  "Gốc-1-65": {
+    "id": "Gốc-1-65",
+    "ma_hang": "G.TG.234",
+    "ten_hang": "GHẾ KENNEDY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 65",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "640*550*750",
+    "cells": "G: 660 · H: 760"
+  },
+  "Gốc-1-66": {
+    "id": "Gốc-1-66",
+    "ma_hang": "G.TG.235",
+    "ten_hang": "GHẾ KENNEDY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 66",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 960 · H: 1200"
+  },
+  "Gốc-1-67": {
+    "id": "Gốc-1-67",
+    "ma_hang": "G.TG.236",
+    "ten_hang": "GHẾ SPIRIT",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 67",
+    "chat_lieu": "ASH",
+    "quy_cach": "59*55*76cm",
+    "cells": "G: 690 · H: 800"
+  },
+  "Gốc-1-68": {
+    "id": "Gốc-1-68",
+    "ma_hang": "G.TG.239",
+    "ten_hang": "GHẾ VENTURA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 68",
+    "chat_lieu": "ASH",
+    "quy_cach": "39*45*58cm",
+    "cells": "G: 800 · H: 890"
+  },
+  "Gốc-1-69": {
+    "id": "Gốc-1-69",
+    "ma_hang": "G.TG.238",
+    "ten_hang": "GHẾ BAKER",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 69",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*58*90cm",
+    "cells": "G: 860 · H: 980"
+  },
+  "Gốc-1-70": {
+    "id": "Gốc-1-70",
+    "ma_hang": "G.TG.304",
+    "ten_hang": "GHẾ BAKER",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 70",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1080"
+  },
+  "Gốc-1-71": {
+    "id": "Gốc-1-71",
+    "ma_hang": "G.TG.240",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 71",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*50*94cm",
+    "cells": "G: 580 · H: 800"
+  },
+  "Gốc-1-72": {
+    "id": "Gốc-1-72",
+    "ma_hang": "G.TG.241",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 72",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 740 · H: 1050"
+  },
+  "Gốc-1-73": {
+    "id": "Gốc-1-73",
+    "ma_hang": "G.TG.305",
+    "ten_hang": "GHẾ MILA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 73",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 940 · H: 1350"
+  },
+  "Gốc-1-74": {
+    "id": "Gốc-1-74",
+    "ma_hang": "G.TG.242",
+    "ten_hang": "GHẾ NEW FRAME",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 74",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*52*78cm",
+    "cells": "G: 860"
+  },
+  "Gốc-1-75": {
+    "id": "Gốc-1-75",
+    "ma_hang": "G.TG.243",
+    "ten_hang": "GHẾ ĂN CHARLY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 75",
+    "chat_lieu": "ASH\nTỰA MÂY\nMẶT MÂY",
+    "quy_cach": "46*51*85cm",
+    "cells": "G: 870 · H: 1050"
+  },
+  "Gốc-1-76": {
+    "id": "Gốc-1-76",
+    "ma_hang": "G.TG.244",
+    "ten_hang": "GHẾ ĂN CHARLY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 76",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": null,
+    "cells": "G: 800 · H: 890"
+  },
+  "Gốc-1-77": {
+    "id": "Gốc-1-77",
+    "ma_hang": "G.TG.245",
+    "ten_hang": "GHẾ BONAVISTA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 77",
+    "chat_lieu": "ASH\n( mặt ngồi polywood dán veneer)",
+    "quy_cach": "50*57*89cm",
+    "cells": "G: 580 · H: 930"
+  },
+  "Gốc-1-78": {
+    "id": "Gốc-1-78",
+    "ma_hang": "G.TG.246",
+    "ten_hang": "GHẾ VC003",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 78",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*36*80cm",
+    "cells": "G: 880 · H: 850"
+  },
+  "Gốc-1-79": {
+    "id": "Gốc-1-79",
+    "ma_hang": "G.TG.247",
+    "ten_hang": "GHẾ LUCKY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 79",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "44*53*89cm",
+    "cells": "G: 960 · H: 1100"
+  },
+  "Gốc-1-80": {
+    "id": "Gốc-1-80",
+    "ma_hang": "G.TG.248",
+    "ten_hang": "GHẾ CANAGE",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 80",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*48*83cm",
+    "cells": "G: 720"
+  },
+  "Gốc-1-81": {
+    "id": "Gốc-1-81",
+    "ma_hang": "G.TG.249",
+    "ten_hang": "GHẾ SYNDEY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 81",
+    "chat_lieu": "ASH",
+    "quy_cach": "46*47*76cm ",
+    "cells": "G: 760"
+  },
+  "Gốc-1-82": {
+    "id": "Gốc-1-82",
+    "ma_hang": "G.TG.250",
+    "ten_hang": "GHẾ KANGAROO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 82",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": "55*47*60cm",
+    "cells": "G: 1350 · H: 950"
+  },
+  "Gốc-1-83": {
+    "id": "Gốc-1-83",
+    "ma_hang": "G.TG.307",
+    "ten_hang": "GHẾ KANGAROO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 83",
+    "chat_lieu": "ASH\nMẶT NAN GỖ",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1100"
+  },
+  "Gốc-1-84": {
+    "id": "Gốc-1-84",
+    "ma_hang": "G.TG.251",
+    "ten_hang": "GHẾ OLEANDRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 84",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*50*80cm",
+    "cells": "G: 820 · H: 900"
+  },
+  "Gốc-1-85": {
+    "id": "Gốc-1-85",
+    "ma_hang": "G.TG.252",
+    "ten_hang": "GHẾ VETVET",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 85",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*55*81cm",
+    "cells": "G: 840"
+  },
+  "Gốc-1-86": {
+    "id": "Gốc-1-86",
+    "ma_hang": "G.TG.253",
+    "ten_hang": "GHẾ CH301",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 86",
+    "chat_lieu": "ASH\nKHÔNG NỆM",
+    "quy_cach": "46*55*84cm",
+    "cells": "G: 740 · H: 1050"
+  },
+  "Gốc-1-87": {
+    "id": "Gốc-1-87",
+    "ma_hang": "G.TG.308",
+    "ten_hang": "GHẾ CH301",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 87",
+    "chat_lieu": "ASH\nCÓ NỆM -2 TẦNG",
+    "quy_cach": null,
+    "cells": "G: 720 · H: 1125"
+  },
+  "Gốc-1-88": {
+    "id": "Gốc-1-88",
+    "ma_hang": "G.TG.237",
+    "ten_hang": "GHẾ MINOTTI ASTON",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 88",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "52*56*82cm",
+    "cells": "G: 820 · H: 1100"
+  },
+  "Gốc-1-89": {
+    "id": "Gốc-1-89",
+    "ma_hang": "G.TG.303",
+    "ten_hang": "GHẾ MINOTTI ASTON",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 89",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 980 · H: 1200"
+  },
+  "Gốc-1-90": {
+    "id": "Gốc-1-90",
+    "ma_hang": "G.TG.257",
+    "ten_hang": "GHẾ SIENNA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 90",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*46*86cm",
+    "cells": "G: 680"
+  },
+  "Gốc-1-91": {
+    "id": "Gốc-1-91",
+    "ma_hang": "G.TG.258",
+    "ten_hang": "GHẾ HELEN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 91",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": "49*44*94cm",
+    "cells": "G: 980"
+  },
+  "Gốc-1-92": {
+    "id": "Gốc-1-92",
+    "ma_hang": "G.TG.306",
+    "ten_hang": "GHẾ HT08",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 92",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*48*76cm",
+    "cells": "G: 1150 · H: 1250"
+  },
+  "Gốc-1-93": {
+    "id": "Gốc-1-93",
+    "ma_hang": "G.TG.259",
+    "ten_hang": "GHẾ KARO QUẢ TRÁM",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 93",
+    "chat_lieu": "NỆM SIMILI",
+    "quy_cach": "52*60*88cm",
+    "cells": "G: 1180"
+  },
+  "Gốc-1-94": {
+    "id": "Gốc-1-94",
+    "ma_hang": "G.TG.325",
+    "ten_hang": "GHẾ CH303",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 94",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "45*51*80cm",
+    "cells": "G: 820 · H: 1050"
+  },
+  "Gốc-1-95": {
+    "id": "Gốc-1-95",
+    "ma_hang": "G.TG.326",
+    "ten_hang": "GHẾ CH303",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 95",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "46*51*80cm",
+    "cells": "G: 780 · H: 1125"
+  },
+  "Gốc-1-96": {
+    "id": "Gốc-1-96",
+    "ma_hang": "G.TG.264",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 96",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "54*47*80cm",
+    "cells": "G: 980 · H: 1150"
+  },
+  "Gốc-1-97": {
+    "id": "Gốc-1-97",
+    "ma_hang": "G.TG.309",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 97",
+    "chat_lieu": "ASH\nMẶT MÂY",
+    "quy_cach": null,
+    "cells": "G: 1050 · H: 1150"
+  },
+  "Gốc-1-98": {
+    "id": "Gốc-1-98",
+    "ma_hang": "G.TG.310",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 98",
+    "chat_lieu": "ASH\nMẶT NAN GỖ",
+    "quy_cach": null,
+    "cells": "G: 1100 · H: 1260"
+  },
+  "Gốc-1-99": {
+    "id": "Gốc-1-99",
+    "ma_hang": "G.TG.336",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 99",
+    "chat_lieu": "ASH",
+    "quy_cach": "120*40*45cm",
+    "cells": "G: 1250 · H: 1260"
+  },
+  "Gốc-1-100": {
+    "id": "Gốc-1-100",
+    "ma_hang": "G.TG.337",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 100",
+    "chat_lieu": "ASH",
+    "quy_cach": "140*40*45cm",
+    "cells": "G: 1350 · H: 1570"
+  },
+  "Gốc-1-101": {
+    "id": "Gốc-1-101",
+    "ma_hang": "G.TG.338",
+    "ten_hang": "GHẾ VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 101",
+    "chat_lieu": "ASH",
+    "quy_cach": "160*40*45cm",
+    "cells": "G: 1450 · H: 1850"
+  },
+  "Gốc-1-102": {
+    "id": "Gốc-1-102",
+    "ma_hang": "G.TG.255",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 102",
+    "chat_lieu": "CAO SU\nKHÔNG TAY",
+    "quy_cach": "56*62*98cm",
+    "cells": "G: 920 · H: 1200"
+  },
+  "Gốc-1-103": {
+    "id": "Gốc-1-103",
+    "ma_hang": "G.TG.312",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 103",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1120 · H: 1360"
+  },
+  "Gốc-1-104": {
+    "id": "Gốc-1-104",
+    "ma_hang": "G.TG.313",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 104",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*44*94cm",
+    "cells": "H: 1900"
+  },
+  "Gốc-1-105": {
+    "id": "Gốc-1-105",
+    "ma_hang": "G.TG.401",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 105",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "H: 2350"
+  },
+  "Gốc-1-106": {
+    "id": "Gốc-1-106",
+    "ma_hang": "G.TG.402",
+    "ten_hang": "GHẾ LOUIS XVI",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 106",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "H: 2450"
+  },
+  "Gốc-1-107": {
+    "id": "Gốc-1-107",
+    "ma_hang": "G.TG.256",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 107",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*62*98cm",
+    "cells": "G: 920 · H: 1150"
+  },
+  "Gốc-1-108": {
+    "id": "Gốc-1-108",
+    "ma_hang": "G.TG.314",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 108",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1180 · H: 1350"
+  },
+  "Gốc-1-109": {
+    "id": "Gốc-1-109",
+    "ma_hang": "G.TG.315",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 109",
+    "chat_lieu": "CAO SU\nNỆM",
+    "quy_cach": null,
+    "cells": "G: 980"
+  },
+  "Gốc-1-110": {
+    "id": "Gốc-1-110",
+    "ma_hang": "G.TG.316",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 110",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 960 · H: 1200"
+  },
+  "Gốc-1-111": {
+    "id": "Gốc-1-111",
+    "ma_hang": "G.TG.317",
+    "ten_hang": "GHẾ LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 111",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1240 · H: 1360"
+  },
+  "Gốc-1-112": {
+    "id": "Gốc-1-112",
+    "ma_hang": "G.TG.260",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 112",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "41*52*82cm",
+    "cells": "G: 980 · H: 1170"
+  },
+  "Gốc-1-113": {
+    "id": "Gốc-1-113",
+    "ma_hang": "G.TG.318",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 113",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1150 · H: 1280"
+  },
+  "Gốc-1-114": {
+    "id": "Gốc-1-114",
+    "ma_hang": "G.TG.261",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 114",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "40*52*82cm",
+    "cells": "G: 1350 · H: 1350"
+  },
+  "Gốc-1-115": {
+    "id": "Gốc-1-115",
+    "ma_hang": "G.TG.319",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 115",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1390 · H: 1450"
+  },
+  "Gốc-1-116": {
+    "id": "Gốc-1-116",
+    "ma_hang": "G.TG.320",
+    "ten_hang": "GHẾ THONET 811",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 116",
+    "chat_lieu": "ASH",
+    "quy_cach": "37*38*91cm",
+    "cells": "G: 960 · H: 1250"
+  },
+  "Gốc-1-117": {
+    "id": "Gốc-1-117",
+    "ma_hang": "G.TG.262",
+    "ten_hang": "GHẾ THONET 56",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 117",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*48*89cm",
+    "cells": ""
+  },
+  "Gốc-1-118": {
+    "id": "Gốc-1-118",
+    "ma_hang": "G.TG.321",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 118",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "41*46*91cm",
+    "cells": "G: 920 · H: 1050"
+  },
+  "Gốc-1-119": {
+    "id": "Gốc-1-119",
+    "ma_hang": "G.TG.322",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 119",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": null,
+    "cells": "G: 1050 · H: 1100"
+  },
+  "Gốc-1-120": {
+    "id": "Gốc-1-120",
+    "ma_hang": "G.TG.323",
+    "ten_hang": "GHẾ THONET 18",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 120",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1500 · H: X"
+  },
+  "Gốc-1-121": {
+    "id": "Gốc-1-121",
+    "ma_hang": "G.TG.324",
+    "ten_hang": "GHẾ THONET TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 121",
+    "chat_lieu": "ASH",
+    "quy_cach": "34*43*90cm",
+    "cells": "G: 980 · H: 1250"
+  },
+  "Gốc-1-122": {
+    "id": "Gốc-1-122",
+    "ma_hang": "G.TG.330",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 122",
+    "chat_lieu": "CHÂN SẮT BỌC ĐỒNG",
+    "quy_cach": "48*56*91cm",
+    "cells": ""
+  },
+  "Gốc-1-123": {
+    "id": "Gốc-1-123",
+    "ma_hang": "G.TG.331",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 123",
+    "chat_lieu": "CHÂN CAO SU BỌC ĐỒNG",
+    "quy_cach": null,
+    "cells": "H: 1200"
+  },
+  "Gốc-1-124": {
+    "id": "Gốc-1-124",
+    "ma_hang": "G.TG.263",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 124",
+    "chat_lieu": "CHÂN CAO SU",
+    "quy_cach": null,
+    "cells": "H: 980"
+  },
+  "Gốc-1-125": {
+    "id": "Gốc-1-125",
+    "ma_hang": "G.TG.332",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 125",
+    "chat_lieu": "CHÂN ASH BỌC ĐỒNG ",
+    "quy_cach": null,
+    "cells": "G: 820 · H: 1300"
+  },
+  "Gốc-1-126": {
+    "id": "Gốc-1-126",
+    "ma_hang": "G.TG.264",
+    "ten_hang": "GHẾ COLLIN",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 126",
+    "chat_lieu": "CHÂN ASH",
+    "quy_cach": null,
+    "cells": "G: 920 · H: 1100"
+  },
+  "Gốc-1-127": {
+    "id": "Gốc-1-127",
+    "ma_hang": "G.TG.327",
+    "ten_hang": "GHẾ KOR",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 127",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*56*82cm",
+    "cells": ""
+  },
+  "Gốc-1-128": {
+    "id": "Gốc-1-128",
+    "ma_hang": "G.TG.328",
+    "ten_hang": "GHẾ RETRO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 128",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*48*89cm",
+    "cells": "G: 880"
+  },
+  "Gốc-1-129": {
+    "id": "Gốc-1-129",
+    "ma_hang": "G.TG.329",
+    "ten_hang": "GHÊ HOLLAND",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 129",
+    "chat_lieu": "ASH",
+    "quy_cach": "47*44*80cm",
+    "cells": "G: 1280 · H: 1100"
+  },
+  "Gốc-1-130": {
+    "id": "Gốc-1-130",
+    "ma_hang": "G.TG.333",
+    "ten_hang": "GHẾ CHÂN TIỆN ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 130",
+    "chat_lieu": "ASH",
+    "quy_cach": "52*44*82cm",
+    "cells": "G: 780 · H: 1190"
+  },
+  "Gốc-1-131": {
+    "id": "Gốc-1-131",
+    "ma_hang": "G.TG.334",
+    "ten_hang": "GHẾ NAN QUẠT",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 131",
+    "chat_lieu": "ASH",
+    "quy_cach": "51*48*84cm",
+    "cells": "H: 1200"
+  },
+  "Gốc-1-132": {
+    "id": "Gốc-1-132",
+    "ma_hang": "G.TG.335",
+    "ten_hang": "GHẾ MOLET CHÂN GỖ",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 132",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "54*64*82cm",
+    "cells": "G: 1050"
+  },
+  "Gốc-1-133": {
+    "id": "Gốc-1-133",
+    "ma_hang": "G.TG.339",
+    "ten_hang": "GHẾ VC-069",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 133",
+    "chat_lieu": "ASH",
+    "quy_cach": "50*62*85cm",
+    "cells": "G: X · H: 1300"
+  },
+  "Gốc-1-134": {
+    "id": "Gốc-1-134",
+    "ma_hang": "G.TG.340",
+    "ten_hang": "GHẾ BAMBOO",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 134",
+    "chat_lieu": "ASH",
+    "quy_cach": "46*49*97cm",
+    "cells": "H: 1500"
+  },
+  "Gốc-1-135": {
+    "id": "Gốc-1-135",
+    "ma_hang": "G.TG.341",
+    "ten_hang": "GHẾ KALOTA",
+    "ten_ncc": "Chị Thơm · Gốc · 1-GHẾ TỰA · dòng 135",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*60*96cm",
+    "cells": "G: 1700"
+  },
+  "Gốc-2-5": {
+    "id": "Gốc-2-5",
+    "ma_hang": "G.BG.101",
+    "ten_hang": "GHẾ BAR VUÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*46*84cm",
+    "cells": "G: 360 · H: 460"
+  },
+  "Gốc-2-6": {
+    "id": "Gốc-2-6",
+    "ma_hang": "G.BG.102",
+    "ten_hang": "GHẾ BAR",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 6",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*40*73cm",
+    "cells": "G: 420 · H: 520"
+  },
+  "Gốc-2-7": {
+    "id": "Gốc-2-7",
+    "ma_hang": "G.BG.201",
+    "ten_hang": "GHẾ BAR YÊN NGỰA",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "45*42*71cm",
+    "cells": "G: 460"
+  },
+  "Gốc-2-8": {
+    "id": "Gốc-2-8",
+    "ma_hang": "G.BG.202",
+    "ten_hang": "GHẾ BAR MẶT LÕM",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*45*75cm",
+    "cells": "G: 480 · H: 550"
+  },
+  "Gốc-2-9": {
+    "id": "Gốc-2-9",
+    "ma_hang": "G.BG.203",
+    "ten_hang": "GHÊ BAR NERD",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "40*42*90cm",
+    "cells": "H: 580"
+  },
+  "Gốc-2-10": {
+    "id": "Gốc-2-10",
+    "ma_hang": "G.BG.204",
+    "ten_hang": "GHẾ BAR M04",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "41*40*89cm",
+    "cells": "G: 360 · H: 590"
+  },
+  "Gốc-2-11": {
+    "id": "Gốc-2-11",
+    "ma_hang": "G.BG.205",
+    "ten_hang": "GHÊ BAR CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "46*48*70cm",
+    "cells": "G: 560 · H: 645"
+  },
+  "Gốc-2-12": {
+    "id": "Gốc-2-12",
+    "ma_hang": "G.BG.206",
+    "ten_hang": "GHẾ BAR ROUD",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "31*37*75cm",
+    "cells": "G: 460"
+  },
+  "Gốc-2-13": {
+    "id": "Gốc-2-13",
+    "ma_hang": "G.BG.207",
+    "ten_hang": "GHẾ BULL BAR",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 13",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*40*107cm",
+    "cells": "G: 760 · H: 810"
+  },
+  "Gốc-2-14": {
+    "id": "Gốc-2-14",
+    "ma_hang": "G.BG.208",
+    "ten_hang": "GHẾ BAR BOBBY",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 14",
+    "chat_lieu": "ASH(GỖ)",
+    "quy_cach": "44*38*85cm",
+    "cells": "G: 760 · H: 800"
+  },
+  "Gốc-2-15": {
+    "id": "Gốc-2-15",
+    "ma_hang": "G.BG.209",
+    "ten_hang": "GHẾ BAR BOBBY",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 15",
+    "chat_lieu": "ASH\n(NỆM)",
+    "quy_cach": "44*38*86cm",
+    "cells": "G: 760 · H: 850"
+  },
+  "Gốc-2-16": {
+    "id": "Gốc-2-16",
+    "ma_hang": "G.BG.210",
+    "ten_hang": "GHẾ BAR MARCEL",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 16",
+    "chat_lieu": "ASH\nNỆM",
+    "quy_cach": "45*52*102cm",
+    "cells": "G: 850"
+  },
+  "Gốc-2-17": {
+    "id": "Gốc-2-17",
+    "ma_hang": "G.BG.211",
+    "ten_hang": "GHẾ BAR SIMONINI",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 17",
+    "chat_lieu": "ASH",
+    "quy_cach": "49*41*102cm",
+    "cells": "G: 880 · H: 1100"
+  },
+  "Gốc-2-18": {
+    "id": "Gốc-2-18",
+    "ma_hang": "G.BG.212",
+    "ten_hang": "GHẾ BAR PROTIS",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "44*51*105cm",
+    "cells": "G: 960 · H: 1150"
+  },
+  "Gốc-2-19": {
+    "id": "Gốc-2-19",
+    "ma_hang": "G.BG.213",
+    "ten_hang": "GHẾ BAR VENUS",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 560 · H: 900"
+  },
+  "Gốc-2-20": {
+    "id": "Gốc-2-20",
+    "ma_hang": "G.BG.301",
+    "ten_hang": "GHẾ BAR LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "48*44*119cm",
+    "cells": "G: 1360 · H: 1360"
+  },
+  "Gốc-2-21": {
+    "id": "Gốc-2-21",
+    "ma_hang": "G.BG.302",
+    "ten_hang": "GHẾ BAR BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 21",
+    "chat_lieu": "ASH \nMẶT NỆM",
+    "quy_cach": "58*49*119cm",
+    "cells": "H: 1050"
+  },
+  "Gốc-2-22": {
+    "id": "Gốc-2-22",
+    "ma_hang": "G.BG.303",
+    "ten_hang": "GHẾ BAR BISTRO",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 22",
+    "chat_lieu": "ASH\nMẶT VÁN",
+    "quy_cach": null,
+    "cells": "H: 1200"
+  },
+  "Gốc-2-23": {
+    "id": "Gốc-2-23",
+    "ma_hang": "G.BG.304",
+    "ten_hang": "GHẾ BAR TỰA MÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": "45*45*107cm",
+    "cells": "G: 980 · H: 1070"
+  },
+  "Gốc-2-24": {
+    "id": "Gốc-2-24",
+    "ma_hang": "G.BG.305",
+    "ten_hang": "GHẾ BAR M02",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 24",
+    "chat_lieu": "ASH",
+    "quy_cach": "42*51*102cm",
+    "cells": "G: 960 · H: 1100"
+  },
+  "Gốc-2-25": {
+    "id": "Gốc-2-25",
+    "ma_hang": "G.BG.306",
+    "ten_hang": "GHẾ BAR OLEANDRO",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": "43*75*112cm",
+    "cells": "G: 1030"
+  },
+  "Gốc-2-26": {
+    "id": "Gốc-2-26",
+    "ma_hang": "G.BG.307",
+    "ten_hang": "GHẾ BAR N003",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 26",
+    "chat_lieu": "ASH ",
+    "quy_cach": "40*39*77cm",
+    "cells": "H: 1150"
+  },
+  "Gốc-2-27": {
+    "id": "Gốc-2-27",
+    "ma_hang": "G.BG.308",
+    "ten_hang": "GHẾ BAR NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 27",
+    "chat_lieu": "ASH\nMẶT NỆM",
+    "quy_cach": "36*26*100cm",
+    "cells": "H: 1160"
+  },
+  "Gốc-2-28": {
+    "id": "Gốc-2-28",
+    "ma_hang": "G.BG.309",
+    "ten_hang": "GHẾ BAR NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 28",
+    "chat_lieu": "ASH \nMẶT VÁN",
+    "quy_cach": "36*26*100cm",
+    "cells": "H: 1300"
+  },
+  "Gốc-2-29": {
+    "id": "Gốc-2-29",
+    "ma_hang": "G.BG.310",
+    "ten_hang": "GHẾ BAR CH303",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "45.5*48*101cm",
+    "cells": "G: 960 · H: 1200"
+  },
+  "Gốc-2-30": {
+    "id": "Gốc-2-30",
+    "ma_hang": "G.BG.311",
+    "ten_hang": "GHẾ BAR SIENNA",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": "43*49*101cm",
+    "cells": "G: 980 · H: 1250"
+  },
+  "Gốc-2-31": {
+    "id": "Gốc-2-31",
+    "ma_hang": "G.BG.312",
+    "ten_hang": "GHẾ BAR VLEG",
+    "ten_ncc": "Chị Thơm · Gốc · 2-GHẾ BAR · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": "51*46*100cm",
+    "cells": "G: 1460 · H: 1300"
+  },
+  "Gốc-3-5": {
+    "id": "Gốc-3-5",
+    "ma_hang": "G.SG.201",
+    "ten_hang": "GHẾ GENNY 12 NAN",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*51*78cm",
+    "cells": "H: 570 · I: 710"
+  },
+  "Gốc-3-6": {
+    "id": "Gốc-3-6",
+    "ma_hang": "G.SG.202",
+    "ten_hang": "GHẾ GENNY 12 NAN",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 6",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*51*78cm",
+    "cells": "H: 710"
+  },
+  "Gốc-3-7": {
+    "id": "Gốc-3-7",
+    "ma_hang": "G.SG.203",
+    "ten_hang": "SOFA TAY DẸP",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "62*60*61cm",
+    "cells": "H: 600 · I: 750"
+  },
+  "Gốc-3-8": {
+    "id": "Gốc-3-8",
+    "ma_hang": "G.SG.205",
+    "ten_hang": "SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*66*70cm",
+    "cells": "H: 720 · I: 850"
+  },
+  "Gốc-3-9": {
+    "id": "Gốc-3-9",
+    "ma_hang": "G.SG.206",
+    "ten_hang": "GHẾ KHÁCH SẠN",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "70*61*75cm",
+    "cells": ""
+  },
+  "Gốc-3-10": {
+    "id": "Gốc-3-10",
+    "ma_hang": "G.SG.208",
+    "ten_hang": "GHẾ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "65*65*74cm",
+    "cells": "H: 860"
+  },
+  "Gốc-3-11": {
+    "id": "Gốc-3-11",
+    "ma_hang": "G.SG.207",
+    "ten_hang": "SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*62*70cm",
+    "cells": "I: 750"
+  },
+  "Gốc-3-13": {
+    "id": "Gốc-3-13",
+    "ma_hang": "G.SG.302",
+    "ten_hang": "SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 13",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*57*83cm",
+    "cells": "I: 1150"
+  },
+  "Gốc-3-14": {
+    "id": "Gốc-3-14",
+    "ma_hang": "G.SG.303",
+    "ten_hang": "SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 14",
+    "chat_lieu": "THÔNG",
+    "quy_cach": "71*74*76cm",
+    "cells": "I: 950"
+  },
+  "Gốc-3-15": {
+    "id": "Gốc-3-15",
+    "ma_hang": "G.SG.304",
+    "ten_hang": "SOFA PLANK",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 15",
+    "chat_lieu": "ASH",
+    "quy_cach": "71*74*76cm",
+    "cells": "I: 1130"
+  },
+  "Gốc-3-16": {
+    "id": "Gốc-3-16",
+    "ma_hang": "G.SG.305",
+    "ten_hang": "GHẾ MOLINA",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 16",
+    "chat_lieu": "ASH",
+    "quy_cach": "54*55*79cm",
+    "cells": "I: 1350"
+  },
+  "Gốc-3-17": {
+    "id": "Gốc-3-17",
+    "ma_hang": "G.SG.306",
+    "ten_hang": "GHẾ SOFA Z",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 17",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*82cm",
+    "cells": "H: 1160"
+  },
+  "Gốc-3-18": {
+    "id": "Gốc-3-18",
+    "ma_hang": "G.SG.307",
+    "ten_hang": "GHẾ SOFA STABUCK",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*70cm",
+    "cells": "H: 1350 · I: 1330"
+  },
+  "Gốc-3-19": {
+    "id": "Gốc-3-19",
+    "ma_hang": "G.SG.308",
+    "ten_hang": "GHẾ WOMLY",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 19",
+    "chat_lieu": "ASH",
+    "quy_cach": "62*61*82cm",
+    "cells": "H: 1450 · I: 1450"
+  },
+  "Gốc-3-20": {
+    "id": "Gốc-3-20",
+    "ma_hang": "G.SG.309",
+    "ten_hang": "GHẾ WOMLY",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 20",
+    "chat_lieu": "ASH\nCHÂN ĐỒNG",
+    "quy_cach": null,
+    "cells": "H: 1550 · I: 1670"
+  },
+  "Gốc-3-21": {
+    "id": "Gốc-3-21",
+    "ma_hang": "G.SG.310",
+    "ten_hang": "GHẾ SOFA PORADA",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 21",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*70cm",
+    "cells": "H: 1280"
+  },
+  "Gốc-3-22": {
+    "id": "Gốc-3-22",
+    "ma_hang": "G.SG.311",
+    "ten_hang": "GHẾ SOFA VC 360",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 22",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*70*82cm",
+    "cells": "H: 1380 · I: 1250"
+  },
+  "Gốc-3-23": {
+    "id": "Gốc-3-23",
+    "ma_hang": "G.SG.312",
+    "ten_hang": "GHẾ CASEY ARM CHAIR",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 23",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*63*77cm",
+    "cells": "H: 1160 · I: 1250"
+  },
+  "Gốc-3-24": {
+    "id": "Gốc-3-24",
+    "ma_hang": "G.SG.313",
+    "ten_hang": "GHẾ CASEY ARM CHAIR",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 24",
+    "chat_lieu": "ASH\nMẶT DÁN VENER",
+    "quy_cach": null,
+    "cells": "H: 1260 · I: 1300"
+  },
+  "Gốc-3-25": {
+    "id": "Gốc-3-25",
+    "ma_hang": "G.SG.314",
+    "ten_hang": "GHẾ SOFA ALBA",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": "66*56*72cm",
+    "cells": "H: 1350 · I: 1330"
+  },
+  "Gốc-3-26": {
+    "id": "Gốc-3-26",
+    "ma_hang": "G.SG.315",
+    "ten_hang": "GHẾ SOFA PROBBER",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 26",
+    "chat_lieu": "ASH",
+    "quy_cach": "48*50*78cm",
+    "cells": "H: 1350 · I: 1600"
+  },
+  "Gốc-3-27": {
+    "id": "Gốc-3-27",
+    "ma_hang": "G.SG.316",
+    "ten_hang": "GHẾ SOFA VC042",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": "57*62*71cm",
+    "cells": "H: 1650 · I: 1700"
+  },
+  "Gốc-3-28": {
+    "id": "Gốc-3-28",
+    "ma_hang": "G.SG.317",
+    "ten_hang": "GHẾ CAVALLO",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 28",
+    "chat_lieu": "GỖ ASH\nCHÂN ĐỒNG",
+    "quy_cach": "56*60*82cm",
+    "cells": "H: 1530 · I: 1700"
+  },
+  "Gốc-3-29": {
+    "id": "Gốc-3-29",
+    "ma_hang": "G.SG.318",
+    "ten_hang": "GHẾ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*83cm",
+    "cells": "H: 2600 · I: 1700"
+  },
+  "Gốc-3-30": {
+    "id": "Gốc-3-30",
+    "ma_hang": "G.SG.319",
+    "ten_hang": "GHẾ SOFA ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": "67*67*73cm",
+    "cells": "H: 2350 · I: 1750"
+  },
+  "Gốc-3-31": {
+    "id": "Gốc-3-31",
+    "ma_hang": "G.SG.401",
+    "ten_hang": "GHẾ SOFA ĐAN DÂY",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 1850 · I: 2500"
+  },
+  "Gốc-3-32": {
+    "id": "Gốc-3-32",
+    "ma_hang": "G.SG.402",
+    "ten_hang": "GHẾ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "H: 2900 · I: 3350"
+  },
+  "Gốc-3-33": {
+    "id": "Gốc-3-33",
+    "ma_hang": "G.SG.403",
+    "ten_hang": "GHẾ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 33",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "H: 2900 · I: 2420"
+  },
+  "Gốc-3-34": {
+    "id": "Gốc-3-34",
+    "ma_hang": "G.SG.404",
+    "ten_hang": "GHẾ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 34",
+    "chat_lieu": "ASH",
+    "quy_cach": "69*79*80cm",
+    "cells": "H: 2850 · I: 3240"
+  },
+  "Gốc-3-35": {
+    "id": "Gốc-3-35",
+    "ma_hang": "G.SG.405",
+    "ten_hang": "GHÊ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 35",
+    "chat_lieu": "ASH",
+    "quy_cach": "75*75*74",
+    "cells": "H: 4900 · I: 3900"
+  },
+  "Gốc-3-36": {
+    "id": "Gốc-3-36",
+    "ma_hang": "G.SG.407",
+    "ten_hang": "GHÊ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 36",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 2550 · I: 4100"
+  },
+  "Gốc-3-37": {
+    "id": "Gốc-3-37",
+    "ma_hang": "G.SG.406",
+    "ten_hang": "GHẾ SOFA CLUB",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 4850 · I: 4700"
+  },
+  "Gốc-3-38": {
+    "id": "Gốc-3-38",
+    "ma_hang": "G.SG.408",
+    "ten_hang": "GHẾ SOFA CHAWOO(K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 3-SOFA ĐƠN · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*85*77cm",
+    "cells": "H: 5350 · I: 5340"
+  },
+  "Gốc-4-4": {
+    "id": "Gốc-4-4",
+    "ma_hang": "G.SG.101",
+    "ten_hang": "GHẾ ĐÔN SOFA",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "35*35*42cm",
+    "cells": "G: 460 · H: 480"
+  },
+  "Gốc-4-5": {
+    "id": "Gốc-4-5",
+    "ma_hang": "G.SG.201",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "55*51*78cm",
+    "cells": "G: 570 · H: 710"
+  },
+  "Gốc-4-6": {
+    "id": "Gốc-4-6",
+    "ma_hang": "G.SG.202",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 6",
+    "chat_lieu": "ASH",
+    "quy_cach": "55*51*78cm",
+    "cells": "G: 710"
+  },
+  "Gốc-4-7": {
+    "id": "Gốc-4-7",
+    "ma_hang": "G.SG.301",
+    "ten_hang": "BỘ SOFA GENNY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1100 · H: 1380"
+  },
+  "Gốc-4-8": {
+    "id": "Gốc-4-8",
+    "ma_hang": "G.SG.205",
+    "ten_hang": "BỘ SOFA TAY DẸT",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 8",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "58*60*80cm",
+    "cells": "G: 600"
+  },
+  "Gốc-4-9": {
+    "id": "Gốc-4-9",
+    "ma_hang": "G.SG.302",
+    "ten_hang": "BỘ SOFA TAY DẸT",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 900"
+  },
+  "Gốc-4-10": {
+    "id": "Gốc-4-10",
+    "ma_hang": "G.SG.206",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 10",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "56*66*70cm",
+    "cells": "G: 780 · H: 850"
+  },
+  "Gốc-4-11": {
+    "id": "Gốc-4-11",
+    "ma_hang": "G.SG.303",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1180 · H: 1350"
+  },
+  "Gốc-4-12": {
+    "id": "Gốc-4-12",
+    "ma_hang": "G.SG.401",
+    "ten_hang": "BỘ SOFA KATAKANA",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1800 · H: 2100"
+  },
+  "Gốc-4-13": {
+    "id": "Gốc-4-13",
+    "ma_hang": "G.SG.208",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 13",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "65*65*74cm",
+    "cells": "G: 860 · H: 970"
+  },
+  "Gốc-4-14": {
+    "id": "Gốc-4-14",
+    "ma_hang": "G.SG.305",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 14",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1350 · H: 1620"
+  },
+  "Gốc-4-15": {
+    "id": "Gốc-4-15",
+    "ma_hang": "G.SG.402",
+    "ten_hang": "BỘ SOFA TAY CONG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 15",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1850 · H: 2400"
+  },
+  "Gốc-4-17": {
+    "id": "Gốc-4-17",
+    "ma_hang": "G.SG.306",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 17",
+    "chat_lieu": "CAO SU",
+    "quy_cach": null,
+    "cells": "G: 1200 · H: 1510"
+  },
+  "Gốc-4-18": {
+    "id": "Gốc-4-18",
+    "ma_hang": "G.SG.210",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 18",
+    "chat_lieu": "ASH",
+    "quy_cach": "65*65*72cm",
+    "cells": "G: 960 · H: 980"
+  },
+  "Gốc-4-19": {
+    "id": "Gốc-4-19",
+    "ma_hang": "G.SG.307",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 19",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1630"
+  },
+  "Gốc-4-20": {
+    "id": "Gốc-4-20",
+    "ma_hang": "G.SG.403",
+    "ten_hang": "BỘ SOFA CIGAR TAY NHỌN",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 20",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2150 · H: 2750"
+  },
+  "Gốc-4-21": {
+    "id": "Gốc-4-21",
+    "ma_hang": "G.SG.311",
+    "ten_hang": "BỘ SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 21",
+    "chat_lieu": "ASH",
+    "quy_cach": "64*57*83cm",
+    "cells": "G: 1180 · H: 1150"
+  },
+  "Gốc-4-22": {
+    "id": "Gốc-4-22",
+    "ma_hang": "G.SG.312",
+    "ten_hang": "BỘ SOFA MÂY TỰA LƯNG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 22",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 1850 · H: 1650"
+  },
+  "Gốc-4-23": {
+    "id": "Gốc-4-23",
+    "ma_hang": "G.SG.211",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 23",
+    "chat_lieu": "THÔNG",
+    "quy_cach": "71*74*76cm",
+    "cells": "G: 860 · H: 950"
+  },
+  "Gốc-4-24": {
+    "id": "Gốc-4-24",
+    "ma_hang": "G.SG.308",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 24",
+    "chat_lieu": "THÔNG",
+    "quy_cach": null,
+    "cells": "G: 1380 · H: 1450"
+  },
+  "Gốc-4-25": {
+    "id": "Gốc-4-25",
+    "ma_hang": "G.SG.404",
+    "ten_hang": "BỘ SOFA NAN GỖ THÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 25",
+    "chat_lieu": "THÔNG",
+    "quy_cach": null,
+    "cells": "G: 1860 · H: 2600"
+  },
+  "Gốc-4-26": {
+    "id": "Gốc-4-26",
+    "ma_hang": "G.SG.309",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 26",
+    "chat_lieu": "ASH",
+    "quy_cach": "71*74*76cm",
+    "cells": "G: 1480 · H: 1130"
+  },
+  "Gốc-4-27": {
+    "id": "Gốc-4-27",
+    "ma_hang": "G.SG.310",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2250 · H: 1790"
+  },
+  "Gốc-4-28": {
+    "id": "Gốc-4-28",
+    "ma_hang": "G.SG.405",
+    "ten_hang": "BỘ SOFA PLANK",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 28",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2950 · H: 2800"
+  },
+  "Gốc-4-29": {
+    "id": "Gốc-4-29",
+    "ma_hang": "G.TG.313",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*82cm",
+    "cells": "G: 1160 · H: 1280"
+  },
+  "Gốc-4-30": {
+    "id": "Gốc-4-30",
+    "ma_hang": "G.TG.314",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 30",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2250 · H: 1980"
+  },
+  "Gốc-4-31": {
+    "id": "Gốc-4-31",
+    "ma_hang": "G.TG.406",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 31",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2850 · H: 2950"
+  },
+  "Gốc-4-32": {
+    "id": "Gốc-4-32",
+    "ma_hang": "G.TG.407",
+    "ten_hang": "BỘ SOFA CHỮ Z",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 32",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 3360"
+  },
+  "Gốc-4-33": {
+    "id": "Gốc-4-33",
+    "ma_hang": "G.TG.409",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 33",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "G: 3200 · H: 3350"
+  },
+  "Gốc-4-34": {
+    "id": "Gốc-4-34",
+    "ma_hang": "G.TG.410",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 34",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 4900 · H: 5800"
+  },
+  "Gốc-4-35": {
+    "id": "Gốc-4-35",
+    "ma_hang": "G.TG.411",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 35",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5450 · H: 6850"
+  },
+  "Gốc-4-36": {
+    "id": "Gốc-4-36",
+    "ma_hang": "G.TG.412",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 36",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5900 · H: 7200"
+  },
+  "Gốc-4-37": {
+    "id": "Gốc-4-37",
+    "ma_hang": "G.TG.326",
+    "ten_hang": "BỘ SOFA KBH",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*45*35cm",
+    "cells": "G: 1150 · H: 1900"
+  },
+  "Gốc-4-38": {
+    "id": "Gốc-4-38",
+    "ma_hang": "G.TG.413",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 38",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*70*85cm",
+    "cells": "G: 2900 · H: 2420"
+  },
+  "Gốc-4-39": {
+    "id": "Gốc-4-39",
+    "ma_hang": "G.TG.414",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 39",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 3900 · H: 3930"
+  },
+  "Gốc-4-40": {
+    "id": "Gốc-4-40",
+    "ma_hang": "G.TG.415",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 40",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 4200 · H: 4610"
+  },
+  "Gốc-4-41": {
+    "id": "Gốc-4-41",
+    "ma_hang": "G.TG.416",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 41",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 5200 · H: 5600"
+  },
+  "Gốc-4-42": {
+    "id": "Gốc-4-42",
+    "ma_hang": "G.TG.417",
+    "ten_hang": "BỘ SOFA FLY",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 42",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5950"
+  },
+  "Gốc-4-43": {
+    "id": "Gốc-4-43",
+    "ma_hang": "G.TG.325",
+    "ten_hang": "BỘ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 43",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*60*83cm",
+    "cells": "H: 1700"
+  },
+  "Gốc-4-44": {
+    "id": "Gốc-4-44",
+    "ma_hang": "G.TG.408",
+    "ten_hang": "BỘ SOFA MONROE",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 44",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "G: 2350 · H: 2780"
+  },
+  "Gốc-4-45": {
+    "id": "Gốc-4-45",
+    "ma_hang": "G.TG.419",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 45",
+    "chat_lieu": "ASH",
+    "quy_cach": "69*79*80cm",
+    "cells": "G: 3600 · H: 3240"
+  },
+  "Gốc-4-46": {
+    "id": "Gốc-4-46",
+    "ma_hang": "G.TG.420",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 46",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 4670"
+  },
+  "Gốc-4-47": {
+    "id": "Gốc-4-47",
+    "ma_hang": "G.TG.421",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 47",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5300"
+  },
+  "Gốc-4-48": {
+    "id": "Gốc-4-48",
+    "ma_hang": "G.TG.422",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 48",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 5980"
+  },
+  "Gốc-4-49": {
+    "id": "Gốc-4-49",
+    "ma_hang": "G.TG.423",
+    "ten_hang": "BỘ SOFA VC-044",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 49",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 6600"
+  },
+  "Gốc-4-50": {
+    "id": "Gốc-4-50",
+    "ma_hang": "G.TG.424",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 50",
+    "chat_lieu": "ASH",
+    "quy_cach": "75*75*74",
+    "cells": "H: 3900"
+  },
+  "Gốc-4-51": {
+    "id": "Gốc-4-51",
+    "ma_hang": "G.TG.425",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 51",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7180"
+  },
+  "Gốc-4-52": {
+    "id": "Gốc-4-52",
+    "ma_hang": "G.TG.426",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 52",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7850"
+  },
+  "Gốc-4-53": {
+    "id": "Gốc-4-53",
+    "ma_hang": "G.TG.427",
+    "ten_hang": "BỘ SOFA KNESS",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 53",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8300"
+  },
+  "Gốc-4-54": {
+    "id": "Gốc-4-54",
+    "ma_hang": "G.TG.428",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 54",
+    "chat_lieu": "ASH",
+    "quy_cach": "70*75*85cm",
+    "cells": "H: 4100"
+  },
+  "Gốc-4-55": {
+    "id": "Gốc-4-55",
+    "ma_hang": "G.TG.429",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 55",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 6320"
+  },
+  "Gốc-4-56": {
+    "id": "Gốc-4-56",
+    "ma_hang": "G.TG.430",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 56",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 7620"
+  },
+  "Gốc-4-57": {
+    "id": "Gốc-4-57",
+    "ma_hang": "G.TG.431",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 57",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8100"
+  },
+  "Gốc-4-58": {
+    "id": "Gốc-4-58",
+    "ma_hang": "G.TG.432",
+    "ten_hang": "BỘ SOFA S11",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 58",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 8600"
+  },
+  "Gốc-4-59": {
+    "id": "Gốc-4-59",
+    "ma_hang": "G.TG.434",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 59",
+    "chat_lieu": "ASH",
+    "quy_cach": "80*85*77cm",
+    "cells": "H: 5340"
+  },
+  "Gốc-4-60": {
+    "id": "Gốc-4-60",
+    "ma_hang": "G.TG.435",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 60",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 9020"
+  },
+  "Gốc-4-61": {
+    "id": "Gốc-4-61",
+    "ma_hang": "G.TG.436",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 61",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 9590"
+  },
+  "Gốc-4-62": {
+    "id": "Gốc-4-62",
+    "ma_hang": "G.TG.437",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 62",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 10450"
+  },
+  "Gốc-4-63": {
+    "id": "Gốc-4-63",
+    "ma_hang": "G.TG.438",
+    "ten_hang": "BỘ SOFA CHAWOO (K.U)",
+    "ten_ncc": "Chị Thơm · Gốc · 4-SOFA BỘ · dòng 63",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "H: 10980"
+  },
+  "Gốc-5-5": {
+    "id": "Gốc-5-5",
+    "ma_hang": "B.SF.GG.101",
+    "ten_hang": "BÀN 3 CHÂN SOFA",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 5",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 420 · J: 490"
+  },
+  "Gốc-5-6": {
+    "id": "Gốc-5-6",
+    "ma_hang": "B.CF.GG.101",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 6",
+    "chat_lieu": " CAO SU ",
+    "quy_cach": "60*60*73cm",
+    "cells": "I: 350 · J: 490"
+  },
+  "Gốc-5-7": {
+    "id": "Gốc-5-7",
+    "ma_hang": "B.CF.GG.102",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 7",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 330"
+  },
+  "Gốc-5-8": {
+    "id": "Gốc-5-8",
+    "ma_hang": "B.CF.GG.103",
+    "ten_hang": "BÀN 3 CHÂN TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 8",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320"
+  },
+  "Gốc-5-9": {
+    "id": "Gốc-5-9",
+    "ma_hang": "B.CF.GG.104",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 9",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "64*64*75cm",
+    "cells": "I: 350"
+  },
+  "Gốc-5-10": {
+    "id": "Gốc-5-10",
+    "ma_hang": "B.CF.GG.105",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 10",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 330"
+  },
+  "Gốc-5-11": {
+    "id": "Gốc-5-11",
+    "ma_hang": "B.CF.GG.106",
+    "ten_hang": "BÀN VALLEY",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 11",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320"
+  },
+  "Gốc-5-12": {
+    "id": "Gốc-5-12",
+    "ma_hang": "B.CF.GG.107",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*73cm",
+    "cells": "I: 350 · J: 470"
+  },
+  "Gốc-5-13": {
+    "id": "Gốc-5-13",
+    "ma_hang": "B.CF.GG.108",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 13",
+    "chat_lieu": "MẶT MDF TRẮNG",
+    "quy_cach": null,
+    "cells": ""
+  },
+  "Gốc-5-14": {
+    "id": "Gốc-5-14",
+    "ma_hang": "B.CF.GG.109",
+    "ten_hang": "BÀN CHỤM",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 14",
+    "chat_lieu": "MẶT GIẢ ĐÁ",
+    "quy_cach": null,
+    "cells": "I: 320"
+  },
+  "Gốc-5-15": {
+    "id": "Gốc-5-15",
+    "ma_hang": "B.CF.GG.110",
+    "ten_hang": "BÀN 3 CHÂN DẸP",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 15",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*72cm",
+    "cells": "I: 450 · J: 490"
+  },
+  "Gốc-5-16": {
+    "id": "Gốc-5-16",
+    "ma_hang": "B.CF.GG.111",
+    "ten_hang": "BÀN TRÒN CHÂN TRỤ",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 16",
+    "chat_lieu": "CAO SU\nTRỤ GỖ",
+    "quy_cach": "60*60*75cm",
+    "cells": "I: 360"
+  },
+  "Gốc-5-17": {
+    "id": "Gốc-5-17",
+    "ma_hang": "B.CF.GG.201",
+    "ten_hang": "BÀN TRÒN CHÂN TRỤ",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 17",
+    "chat_lieu": "CAO SU\nTRỤ SẮT",
+    "quy_cach": "60*60*75cm",
+    "cells": "I: 850 · J: 490"
+  },
+  "Gốc-5-18": {
+    "id": "Gốc-5-18",
+    "ma_hang": "B.SF.GG.205",
+    "ten_hang": "BÀN SOFA CHÂN V",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 18",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*80*53cm",
+    "cells": "I: 450 · J: 620"
+  },
+  "Gốc-5-19": {
+    "id": "Gốc-5-19",
+    "ma_hang": "B.SF.GG.201",
+    "ten_hang": "BÀN SOFA ELIP",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "50*80*53cm",
+    "cells": "I: 520 · J: 620"
+  },
+  "Gốc-5-20": {
+    "id": "Gốc-5-20",
+    "ma_hang": "B.SF.GG.202",
+    "ten_hang": "BÀN SOFA CHÂN SAO",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 500 · J: 620"
+  },
+  "Gốc-5-21": {
+    "id": "Gốc-5-21",
+    "ma_hang": "B.SF.GG.203",
+    "ten_hang": "BÀN SOFA LUNA",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 21",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "90*53*55cm",
+    "cells": "I: 480 · J: 620"
+  },
+  "Gốc-5-22": {
+    "id": "Gốc-5-22",
+    "ma_hang": "B.SF.GG.204",
+    "ten_hang": "BÀN SOFA CHÂN V600",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "60*60*55cm",
+    "cells": "I: 460 · J: 620"
+  },
+  "Gốc-5-23": {
+    "id": "Gốc-5-23",
+    "ma_hang": "B.SF.GG.201",
+    "ten_hang": "BÀN TRÒN SOFA VT 106",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 23",
+    "chat_lieu": "MẶT CAO SU\nCHÂN ASH",
+    "quy_cach": null,
+    "cells": "I: 520 · J: 880"
+  },
+  "Gốc-5-24": {
+    "id": "Gốc-5-24",
+    "ma_hang": "B.SF.GG.307",
+    "ten_hang": "BÀN TRÒN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 24",
+    "chat_lieu": "CAO SU\ndán veneer",
+    "quy_cach": "60*75cm",
+    "cells": "I: 660 · J: 1160"
+  },
+  "Gốc-5-25": {
+    "id": "Gốc-5-25",
+    "ma_hang": "B.SF.GG.306",
+    "ten_hang": "BÀN TRÒN CỔ ĐIỂN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 25",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "I: 760 · J: 1570"
+  },
+  "Gốc-5-26": {
+    "id": "Gốc-5-26",
+    "ma_hang": "B.SF.GG.206",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 26",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "100*50*50cm",
+    "cells": "I: 560 · J: 950"
+  },
+  "Gốc-5-27": {
+    "id": "Gốc-5-27",
+    "ma_hang": "B.SF.GG.301",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 27",
+    "chat_lieu": "ASH",
+    "quy_cach": null,
+    "cells": "I: 760 · J: 1400"
+  },
+  "Gốc-5-28": {
+    "id": "Gốc-5-28",
+    "ma_hang": "B.SF.GG.302",
+    "ten_hang": "BÀN SOFA CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 28",
+    "chat_lieu": "CHÂN GỖ ASH, MẶT ĐÁ NHÂN TẠO",
+    "quy_cach": "120*60*45cm",
+    "cells": "I: 1400 · J: 500"
+  },
+  "Gốc-5-29": {
+    "id": "Gốc-5-29",
+    "ma_hang": "B.SF.GG.207",
+    "ten_hang": "BÀN TRÒN 4 CHÂN CONG",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 29",
+    "chat_lieu": "ASH",
+    "quy_cach": "60*75cm",
+    "cells": "I: 760 · J: 980"
+  },
+  "Gốc-5-30": {
+    "id": "Gốc-5-30",
+    "ma_hang": "B.SF.GG.303",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 30",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "60*60*52cm",
+    "cells": "I: 980 · J: 1400"
+  },
+  "Gốc-5-31": {
+    "id": "Gốc-5-31",
+    "ma_hang": "B.SF.GG.304",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 31",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 960 · J: 1500"
+  },
+  "Gốc-5-32": {
+    "id": "Gốc-5-32",
+    "ma_hang": "B.SF.GG.305",
+    "ten_hang": "BÀN 2 TẦNG MÂY TRÒN",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 32",
+    "chat_lieu": "ASH\nMẶT ĐÁ VÂN MÂY TRẮNG",
+    "quy_cach": null,
+    "cells": "I: 1050 · J: 1850"
+  },
+  "Gốc-5-33": {
+    "id": "Gốc-5-33",
+    "ma_hang": "B.SF.GG.308",
+    "ten_hang": "BÀN 2 TÂNG MÂY VUÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 33",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "100*50*50cm",
+    "cells": "I: 2600 · J: 1950"
+  },
+  "Gốc-5-34": {
+    "id": "Gốc-5-34",
+    "ma_hang": "B.SF.GK.401",
+    "ten_hang": "BÀN 2 TÂNG MÂY VUÔNG",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 34",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 2800 · J: 3150"
+  },
+  "Gốc-5-35": {
+    "id": "Gốc-5-35",
+    "ma_hang": "B.SF.GG.401",
+    "ten_hang": "BÀN 2 TẦNG MÂY OVAL",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 35",
+    "chat_lieu": "ASH\nMẶT GỖ",
+    "quy_cach": "110*60*52cm",
+    "cells": "I: 2900 · J: 2160"
+  },
+  "Gốc-5-36": {
+    "id": "Gốc-5-36",
+    "ma_hang": "B.SF.GK.402",
+    "ten_hang": "BÀN 2 TẦNG MÂY OVAL",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 36",
+    "chat_lieu": "ASH\nMẶT KÍNH",
+    "quy_cach": null,
+    "cells": "I: 2800 · J: 2310"
+  },
+  "Gốc-5-37": {
+    "id": "Gốc-5-37",
+    "ma_hang": "B.SF.GG.402",
+    "ten_hang": "BÀN SONG TIỆN (CHÂN KO ĐỒNG)",
+    "ten_ncc": "Chị Thơm · Gốc · 5-BÀN CAFE · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "110*48*60cm",
+    "cells": "I: 3100 · J: 3600"
+  },
+  "Gốc-6-4": {
+    "id": "Gốc-6-4",
+    "ma_hang": "B.NH.GG.201",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 4",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650 · H: 770"
+  },
+  "Gốc-6-5": {
+    "id": "Gốc-6-5",
+    "ma_hang": "B.NH.GG.202",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 5",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 750 · H: 100"
+  },
+  "Gốc-6-6": {
+    "id": "Gốc-6-6",
+    "ma_hang": "B.NH.GG.203",
+    "ten_hang": "BÀN CABIN",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 6",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 850 · H: 1060"
+  },
+  "Gốc-6-7": {
+    "id": "Gốc-6-7",
+    "ma_hang": "B.NH.GG.204",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 7",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 660 · H: 770"
+  },
+  "Gốc-6-8": {
+    "id": "Gốc-6-8",
+    "ma_hang": "B.NH.GG.205",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 8",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 760 · H: 1000"
+  },
+  "Gốc-6-9": {
+    "id": "Gốc-6-9",
+    "ma_hang": "B.NH.GG.206",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 9",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 860 · H: 1060"
+  },
+  "Gốc-6-10": {
+    "id": "Gốc-6-10",
+    "ma_hang": "B.NH.GG.207",
+    "ten_hang": "BÀN MANGO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 10",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": "G: 1100"
+  },
+  "Gốc-6-11": {
+    "id": "Gốc-6-11",
+    "ma_hang": "B.NH.GG.215",
+    "ten_hang": "BÀN SALA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 11",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*74cm",
+    "cells": ""
+  },
+  "Gốc-6-12": {
+    "id": "Gốc-6-12",
+    "ma_hang": "B.NH.GG.216",
+    "ten_hang": "BÀN SALA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 12",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160*75*74cm",
+    "cells": ""
+  },
+  "Gốc-6-13": {
+    "id": "Gốc-6-13",
+    "ma_hang": "B.NH.GG.217",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 13",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "H: 800"
+  },
+  "Gốc-6-14": {
+    "id": "Gốc-6-14",
+    "ma_hang": "B.NH.GG.218",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 14",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "H: 1030"
+  },
+  "Gốc-6-15": {
+    "id": "Gốc-6-15",
+    "ma_hang": "B.NH.GG.219",
+    "ten_hang": "BÀN LUNAR",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 15",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "H: 1090"
+  },
+  "Gốc-6-16": {
+    "id": "Gốc-6-16",
+    "ma_hang": "B.NH.GG.220",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 16",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 750 · H: 910"
+  },
+  "Gốc-6-17": {
+    "id": "Gốc-6-17",
+    "ma_hang": "B.NH.GG.221",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 17",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 850 · H: 1020"
+  },
+  "Gốc-6-18": {
+    "id": "Gốc-6-18",
+    "ma_hang": "B.NH.GG.222",
+    "ten_hang": "BÀN M (SCORDEN) (TWIST)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 18",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 980 · H: 1120"
+  },
+  "Gốc-6-19": {
+    "id": "Gốc-6-19",
+    "ma_hang": "B.NH.GG.301",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 19",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 750 · H: 1100"
+  },
+  "Gốc-6-20": {
+    "id": "Gốc-6-20",
+    "ma_hang": "B.NH.GG.302",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 20",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 880 · H: 1300"
+  },
+  "Gốc-6-21": {
+    "id": "Gốc-6-21",
+    "ma_hang": "B.NH.GG.303",
+    "ten_hang": "BÀN LOUIS",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 21",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 980 · H: 1500"
+  },
+  "Gốc-6-22": {
+    "id": "Gốc-6-22",
+    "ma_hang": "B.NH.GG.304",
+    "ten_hang": "BÀN HIROSHIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 22",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "140*80*75cm",
+    "cells": ""
+  },
+  "Gốc-6-23": {
+    "id": "Gốc-6-23",
+    "ma_hang": "B.NH.GG.305",
+    "ten_hang": "BÀN HIROSHIMA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 23",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "180*80*75cm",
+    "cells": ""
+  },
+  "Gốc-6-24": {
+    "id": "Gốc-6-24",
+    "ma_hang": "B.NH.GG.401",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 24",
+    "chat_lieu": "ASH",
+    "quy_cach": "120*70*75cm",
+    "cells": "G: 1900 · H: 2200"
+  },
+  "Gốc-6-25": {
+    "id": "Gốc-6-25",
+    "ma_hang": "B.NH.GG.402",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 25",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 2200 · H: 2720"
+  },
+  "Gốc-6-26": {
+    "id": "Gốc-6-26",
+    "ma_hang": "B.NH.GG.403",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 26",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 2900 · H: 3100"
+  },
+  "Gốc-6-27": {
+    "id": "Gốc-6-27",
+    "ma_hang": "B.NH.GG.404",
+    "ten_hang": "BÀN NEVA",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 27",
+    "chat_lieu": null,
+    "quy_cach": "180*80*75cm",
+    "cells": "G: 3250 · H: 3500"
+  },
+  "Gốc-6-28": {
+    "id": "Gốc-6-28",
+    "ma_hang": "B.NH.GG.208",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 28",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650"
+  },
+  "Gốc-6-30": {
+    "id": "Gốc-6-30",
+    "ma_hang": "B.NH.GG.209",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 30",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 850"
+  },
+  "Gốc-6-31": {
+    "id": "Gốc-6-31",
+    "ma_hang": "B.NH.GG.225",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 31",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN V CAO SU",
+    "quy_cach": "120*75*75cm",
+    "cells": "G: 650"
+  },
+  "Gốc-6-32": {
+    "id": "Gốc-6-32",
+    "ma_hang": "B.NH.GG.307",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 32",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": "G: 750"
+  },
+  "Gốc-6-33": {
+    "id": "Gốc-6-33",
+    "ma_hang": "B.NH.GG.308",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 33",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": "G: 860"
+  },
+  "Gốc-6-34": {
+    "id": "Gốc-6-34",
+    "ma_hang": "B.NH.GG.309",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 34",
+    "chat_lieu": "MẶT GIẢ ĐÁ\nCHÂN CONCORD",
+    "quy_cach": "120*75*75cm",
+    "cells": ""
+  },
+  "Gốc-6-35": {
+    "id": "Gốc-6-35",
+    "ma_hang": "B.NH.GG.310",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 35",
+    "chat_lieu": null,
+    "quy_cach": "140*80*75cm",
+    "cells": ""
+  },
+  "Gốc-6-36": {
+    "id": "Gốc-6-36",
+    "ma_hang": "B.NH.GG.311",
+    "ten_hang": "BÀN GIÁ ĐÁ",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 36",
+    "chat_lieu": null,
+    "quy_cach": "160*80*75cm",
+    "cells": ""
+  },
+  "Gốc-6-37": {
+    "id": "Gốc-6-37",
+    "ma_hang": "CB.G.201",
+    "ten_hang": "CHÂN BÀN SOFA CONCORDE (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 37",
+    "chat_lieu": "ASH",
+    "quy_cach": "100*50*50cm",
+    "cells": ""
+  },
+  "Gốc-6-38": {
+    "id": "Gốc-6-38",
+    "ma_hang": "CB.G.202",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 38",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "120-140cm",
+    "cells": "H: 850"
+  },
+  "Gốc-6-39": {
+    "id": "Gốc-6-39",
+    "ma_hang": "CB.G.203",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 39",
+    "chat_lieu": "CAO SU",
+    "quy_cach": "160cm",
+    "cells": "H: 950"
+  },
+  "Gốc-6-40": {
+    "id": "Gốc-6-40",
+    "ma_hang": "CB.G.301",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 40",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "H: 1250"
+  },
+  "Gốc-6-41": {
+    "id": "Gốc-6-41",
+    "ma_hang": "CB.G.302",
+    "ten_hang": "CHÂN CONCORDE",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 41",
+    "chat_lieu": "ASH",
+    "quy_cach": "160-180cm",
+    "cells": "H: 1350"
+  },
+  "Gốc-6-42": {
+    "id": "Gốc-6-42",
+    "ma_hang": "CB.G.303",
+    "ten_hang": "CHÂN BÀN HOWARD (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 42",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "H: 1250"
+  },
+  "Gốc-6-43": {
+    "id": "Gốc-6-43",
+    "ma_hang": "CB.G.304",
+    "ten_hang": "CHÂN BÀN HOWARD (không bao gồm mặt đá)",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 43",
+    "chat_lieu": "ASH",
+    "quy_cach": "160cm",
+    "cells": "H: 1350"
+  },
+  "Gốc-6-44": {
+    "id": "Gốc-6-44",
+    "ma_hang": "CB.G.305",
+    "ten_hang": "CHÂN CHÉO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 44",
+    "chat_lieu": "ASH",
+    "quy_cach": "120-140cm",
+    "cells": "H: 1300"
+  },
+  "Gốc-6-45": {
+    "id": "Gốc-6-45",
+    "ma_hang": "CB.G.306",
+    "ten_hang": "CHÂN CHÉO",
+    "ten_ncc": "Chị Thơm · Gốc · 6-BÀN ĂN · dòng 45",
+    "chat_lieu": null,
+    "quy_cach": "160-180cm",
+    "cells": "H: 1400"
+  }
+}

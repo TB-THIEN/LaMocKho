@@ -110,6 +110,7 @@ class WarehouseService
             ->leftJoin('nha_cung_cap as ncc', 'l.nha_cung_cap_id', '=', 'ncc.id')
             ->where('l.deleted', 0)
             ->select('l.*', 'v.ma as vat_tu_ma', 'v.ten as vat_tu_ten', 'v.don_vi_tinh', 'q.ma as quy_cach_ma', 'q.ten as quy_cach_ten', 'ncc.ten as nha_cung_cap_ten')
+            ->addSelect('v.loai','v.deleted as vat_tu_deleted','v.trang_thai as vat_tu_status','q.dai_mm as q_dai','q.rong_mm as q_rong','q.day_mm as q_day')
             ->selectSub($held, 'dang_giu');
 
         if (! empty($filters['vat_tu_id'])) {
@@ -275,20 +276,32 @@ class WarehouseService
         });
     }
 
-    public function issue(array $data, object $user): array
+    private function guardWorkshopJob($job): void
+    {
+        if ($job && DB::table('xuong_dong')->where('lenh_id', $job)->exists()) {
+            throw ValidationException::withMessages(['lenh_id' => 'Xuất, bổ sung và trả vật tư của lệnh đặt làm tại chi tiết đơn xưởng.']);
+        }
+    }
+
+    public function issue(array $data, object $user, bool $workshop = false): array
     {
         $qty = (float) ($data['so_luong'] ?? 0);
         if ($qty <= 0) {
             throw ValidationException::withMessages(['so_luong' => 'Số lượng xuất phải lớn hơn 0.']);
         }
 
-        return DB::transaction(function () use ($data, $qty, $user) {
+        return DB::transaction(function () use ($data, $qty, $user, $workshop) {
             $lot = DB::table('lo_vat_tu')->where('id', (int) $data['lo_vat_tu_id'])->where('deleted', 0)->lockForUpdate()->first();
             if (! $lot) {
                 throw ValidationException::withMessages(['lo_vat_tu_id' => 'Lô vật tư không tồn tại.']);
             }
             $before = (float) $lot->so_luong_con;
             $hold = null;
+            if (! $workshop) {
+                $this->guardWorkshopJob($data['lenh_id'] ?? null);
+            } elseif ($lot->trang_thai !== 'KHADUNG' || $lot->don_gia != $data['expected_price']) {
+                throw ValidationException::withMessages(['lo_vat_tu_id' => 'Lô đã đổi giá hoặc không còn khả dụng. Kiểm tra lại với kho.']);
+            }
 
             if (! empty($data['giu_vat_tu_id'])) {
                 $hold = DB::table('giu_vat_tu')->where('id', (int) $data['giu_vat_tu_id'])->where('deleted', 0)->lockForUpdate()->first();
@@ -298,13 +311,16 @@ class WarehouseService
                 if ($hold->trang_thai !== 'DANG_GIU') {
                     throw ValidationException::withMessages(['giu_vat_tu_id' => 'Lượng giữ này đã được xuất hoặc giải phóng.']);
                 }
-                $holdRemaining = (float) $hold->so_luong_giu - (float) $hold->so_luong_da_xuat;
+                if (! $workshop) {
+                    $this->guardWorkshopJob($hold->lenh_id);
+                }
+                $holdRemaining = round((float) $hold->so_luong_giu - (float) $hold->so_luong_da_xuat, 4);
                 if ($qty > $holdRemaining) {
                     throw ValidationException::withMessages(['so_luong' => 'Số lượng xuất vượt quá lượng đang giữ (còn '.$holdRemaining.').']);
                 }
             } else {
                 $held = $this->activeHeld((int) $lot->id);
-                if ($qty > $before - $held) {
+                if ($qty > round($before - $held, 4)) {
                     throw ValidationException::withMessages([
                         'so_luong' => 'Không đủ tồn khả dụng. Tồn khả dụng còn '.max(0, $before - $held).'.',
                     ]);
@@ -353,8 +369,11 @@ class WarehouseService
         });
     }
 
-    public function returnStock(array $data, object $user): array
+    public function returnStock(array $data, object $user, bool $workshop = false): array
     {
+        if (! $workshop) {
+            $this->guardWorkshopJob($data['lenh_id'] ?? null);
+        }
         $qty = (float) ($data['so_luong'] ?? 0);
         if ($qty <= 0) {
             throw ValidationException::withMessages(['so_luong' => 'Số lượng trả phải lớn hơn 0.']);
@@ -448,6 +467,7 @@ class WarehouseService
 
     public function hold(array $data, object $user): array
     {
+        $this->guardWorkshopJob($data['lenh_id'] ?? null);
         $qty = (float) ($data['so_luong_giu'] ?? 0);
         if ($qty <= 0) {
             throw ValidationException::withMessages(['so_luong_giu' => 'Số lượng giữ phải lớn hơn 0.']);
@@ -461,7 +481,7 @@ class WarehouseService
             if ($lot->trang_thai !== 'KHADUNG') {
                 throw ValidationException::withMessages(['lo_vat_tu_id' => 'Lô này không ở trạng thái khả dụng để giữ.']);
             }
-            $available = (float) $lot->so_luong_con - $this->activeHeld((int) $lot->id);
+            $available = round((float) $lot->so_luong_con - $this->activeHeld((int) $lot->id), 4);
             if ($qty > $available) {
                 throw ValidationException::withMessages(['so_luong_giu' => 'Không đủ tồn khả dụng để giữ. Còn '.max(0, $available).'.']);
             }
@@ -494,6 +514,9 @@ class WarehouseService
         }
         if ($hold->trang_thai !== 'DANG_GIU') {
             throw ValidationException::withMessages(['id' => 'Lượng giữ này không còn ở trạng thái đang giữ.']);
+        }
+        if (DB::table('xuong_dong')->where('lenh_id', $hold->lenh_id)->exists()) {
+            throw ValidationException::withMessages(['id' => 'Vật tư đang giữ cho lệnh xưởng đã duyệt.']);
         }
         DB::table('giu_vat_tu')->where('id', $hold->id)->update([
             'trang_thai' => 'GIAI_PHONG',
@@ -669,7 +692,8 @@ class WarehouseService
             $query->where('id', '<>', $excludeHoldId);
         }
 
-        return (float) $query->sum(DB::raw('case when so_luong_giu > so_luong_da_xuat then so_luong_giu - so_luong_da_xuat else 0 end'));
+        return $query->lockForUpdate()->get(['so_luong_giu', 'so_luong_da_xuat'])
+            ->sum(fn ($row) => max(0, $row->so_luong_giu - $row->so_luong_da_xuat));
     }
 
     protected function nextCode(string $table, string $column, string $prefix): string

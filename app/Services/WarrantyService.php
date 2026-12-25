@@ -312,7 +312,7 @@ class WarrantyService
                 $caseId = $id;
                 $message = 'Đã cập nhật hồ sơ phát sinh.';
             } else {
-                $payload['ma'] = $data['ma'] ?? $this->nextCode('ho_so_phat_sinh', 'ma', 'HS');
+                $payload['ma'] = $this->nextCode('ho_so_phat_sinh', 'ma', 'HS');
                 $payload['trang_thai'] = 'MOI';
                 $payload['deleted'] = 0;
                 $payload['created_date'] = now();
@@ -645,7 +645,7 @@ class WarrantyService
             }
 
             $id = DB::table('lenh_lam_lai')->insertGetId([
-                'ma' => $data['ma'] ?? $this->nextCode('lenh_lam_lai', 'ma', 'LL'),
+                'ma' => $this->nextCode('lenh_lam_lai', 'ma', 'LL'),
                 'ho_so_id' => $caseId,
                 'lenh_goc_id' => ! empty($data['lenh_goc_id']) ? (int) $data['lenh_goc_id'] : $case->lenh_id,
                 'nguoi_phu_trach_id' => ! empty($data['nguoi_phu_trach_id']) ? (int) $data['nguoi_phu_trach_id'] : $user->id,

@@ -326,8 +326,16 @@ class OrderService
         ];
     }
 
+    public function guardWorkshop(int $id): void
+    {
+        if (DB::table('don_hang')->where('id', $id)->where('phien_ban_quy_trinh','XUONG')->exists()) {
+            throw ValidationException::withMessages(['id' => 'Đơn đặt làm được quản lý tại bảng tiến độ xưởng.']);
+        }
+    }
+
     public function recalcOrder(int $orderId): void
     {
+        $this->guardWorkshop($orderId);
         $lines = DB::table('don_hang_san_pham')->where('don_hang_id', $orderId)->where('deleted', 0)->get();
         $total = 0;
         foreach ($lines as $line) {
@@ -342,6 +350,7 @@ class OrderService
 
     public function setOrderStatus(int $id, string $status, object $user): array
     {
+        $this->guardWorkshop($id);
         $allowed = array_keys(Lamoc::config('option_sets.order', []));
         if (! in_array($status, $allowed, true)) {
             throw ValidationException::withMessages(['trang_thai' => 'Trạng thái đơn hàng không hợp lệ.']);
@@ -365,6 +374,7 @@ class OrderService
 
     public function convertOrder(int $id, array $data, object $user): array
     {
+        $this->guardWorkshop($id);
         return DB::transaction(function () use ($id, $data, $user) {
             $order = DB::table('don_hang')->where('id', $id)->where('deleted', 0)->lockForUpdate()->first();
             if (! $order) {
@@ -568,6 +578,7 @@ class OrderService
 
     public function generateRequirements(int $lenhId, object $user): array
     {
+        $this->guardWorkshop((int) DB::table('lenh')->where('id',$lenhId)->value('don_hang_id'));
         $work = DB::table('lenh')->where('id', $lenhId)->where('deleted', 0)->first();
         if (! $work) {
             throw ValidationException::withMessages(['id' => 'Lệnh sản xuất không tồn tại.']);
@@ -703,6 +714,7 @@ class OrderService
 
     public function setWorkStatus(int $id, string $status, object $user): array
     {
+        $this->guardWorkshop((int) DB::table('lenh')->where('id',$id)->value('don_hang_id'));
         $allowed = array_keys(Lamoc::config('option_sets.work', []));
         if (! in_array($status, $allowed, true)) {
             throw ValidationException::withMessages(['trang_thai' => 'Trạng thái lệnh không hợp lệ.']);
@@ -734,6 +746,7 @@ class OrderService
         if (! $allocation) {
             throw ValidationException::withMessages(['id' => 'Dòng phân bổ không tồn tại.']);
         }
+        $this->guardWorkshop((int) DB::table('lenh')->where('id',$allocation->lenh_id)->value('don_hang_id'));
         $received = (float) ($data['so_luong_da_nhan'] ?? $allocation->so_luong_da_nhan);
         $cancelled = (float) ($data['so_luong_huy'] ?? $allocation->so_luong_huy);
         if ($received < 0 || $cancelled < 0) {
@@ -771,6 +784,9 @@ class OrderService
     {
         $target = $data['doi_tuong'] ?? 'YEU_CAU';
         $targetId = (int) ($data['doi_tuong_id'] ?? 0);
+        if ($target === 'DON_HANG') {
+            $this->guardWorkshop($targetId);
+        }
         $price = (float) ($data['gia_de_xuat'] ?? 0);
         if ($price <= 0) {
             throw ValidationException::withMessages(['gia_de_xuat' => 'Giá đề xuất phải lớn hơn 0.']);
@@ -814,6 +830,9 @@ class OrderService
             $price = DB::table('lich_su_gia')->where('id', $id)->where('deleted', 0)->lockForUpdate()->first();
             if (! $price) {
                 throw ValidationException::withMessages(['id' => 'Bản ghi giá không tồn tại.']);
+            }
+            if ($price->doi_tuong === 'DON_HANG') {
+                $this->guardWorkshop((int) $price->doi_tuong_id);
             }
             if ($price->trang_thai === 'DA_DUYET') {
                 throw ValidationException::withMessages(['trang_thai' => 'Giá này đã được duyệt.']);

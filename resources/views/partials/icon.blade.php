@@ -105,6 +105,9 @@
         @case('insight')
             <path d="M4 19V9M9 19V5M14 19v-6M19 19v-9"/><path d="m4 13 5-4 5 3 5-6"/>
             @break
+        @case('sparkles')
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="M19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15Z"/>
+            @break
         @default
             <circle cx="12" cy="12" r="9"/>
     @endswitch

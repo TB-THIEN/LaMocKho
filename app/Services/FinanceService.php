@@ -202,7 +202,7 @@ class FinanceService
                 $costId = $id;
                 $message = 'Đã cập nhật khoản chi phí.';
             } else {
-                $payload['ma'] = $data['ma'] ?? $this->nextCode('chi_phi', 'ma', 'CP');
+                $payload['ma'] = $this->nextCode('chi_phi', 'ma', 'CP');
                 $payload['trang_thai'] = 'NHAP';
                 $payload['deleted'] = 0;
                 $payload['created_date'] = now();
@@ -455,8 +455,11 @@ class FinanceService
         $result = [];
         foreach ($rows as $row) {
             $row = (array) $row;
-            $value = $this->computeKpi((string) $row['ma']);
-            $direction = $this->kpiDirection((string) $row['ma']);
+            // Mã sinh mới chỉ định danh; các bản ghi cũ có thể dùng mã làm công thức.
+            $formula = array_key_exists($row['cong_thuc'] ?? '', config('lamoc.option_sets.kpi_formula'))
+                ? $row['cong_thuc'] : $row['ma'];
+            $value = $this->computeKpi($formula);
+            $direction = $this->kpiDirection($formula);
             $threshold = $row['nguong_canh_bao'] !== null ? (float) $row['nguong_canh_bao'] : null;
             $alert = false;
             if ($value !== null && $threshold !== null) {
@@ -545,6 +548,11 @@ class FinanceService
                 DB::table('kiem_tra')->where('deleted', 0)->sum('so_luong_kiem')
             ),
             'CHI_PHI_THANG' => (float) DB::table('chi_phi')->where('deleted', 0)->where('ky', now()->format('Y-m'))->sum('so_tien'),
+            'GIO_THUC_TE' => (float) DB::table('nhat_ky_cong')->where('deleted', 0)->sum('gio'),
+            'GIO_DINH_MUC' => (float) DB::table('lenh_cong')->where('deleted', 0)->sum('gio_dinh_muc'),
+            'CHI_PHI' => (float) DB::table('chi_phi')->where('deleted', 0)->where('trang_thai', 'DA_DUYET')->sum('so_tien'),
+            'CHI_PHI_BAO_HANH' => (float) DB::table('ho_so_phat_sinh')->where('deleted', 0)->sum('chi_phi_thuc_te'),
+            'DOANH_THU' => (float) DB::table('don_hang')->where('deleted', 0)->where('trang_thai', 'DA_GIAO')->sum('tong_tien'),
             'GIA_TRI_BAN_GIAO' => (float) (DB::table('ban_giao')->where('deleted', 0)->where('trang_thai', 'DA_NHAN')
                 ->selectRaw('coalesce(sum(so_luong * gia_noi_bo), 0) as v')->first()->v ?? 0),
             'TIEN_DO_LENH' => $this->ratio(
@@ -562,7 +570,7 @@ class FinanceService
 
     protected function kpiDirection(string $code): string
     {
-        return in_array(strtoupper(trim($code)), ['TY_LE_LOI', 'CHI_PHI_THANG', 'CHI_PHI_LENH'], true)
+        return in_array(strtoupper(trim($code)), ['TY_LE_LOI', 'CHI_PHI_THANG', 'CHI_PHI_LENH', 'CHI_PHI', 'CHI_PHI_BAO_HANH'], true)
             ? 'CAO_XAU'
             : 'CAO_TOT';
     }
