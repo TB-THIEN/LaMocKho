@@ -30,8 +30,8 @@ class LamocAccountsSeeder extends Seeder
         $accounts = [
             ['admin1', 'Quản trị viên 1', 'admin1@lamoc.local', 'ADMIN', 'Quản trị viên 1'],
             ['admin2', 'Quản trị viên 2', 'admin2@lamoc.local', 'ADMIN', 'Quản trị viên 2'],
-            ['quanly1', 'Trần Văn Quản Lý', 'quanly1@lamoc.local', 'QUAN_LY', 'Quản lý xưởng'],
-            ['quanly2', 'Lê Thị Điều Hành', 'quanly2@lamoc.local', 'QUAN_LY', 'Quản lý xưởng'],
+            ['quanly1', 'Trần Văn Quản Lý', 'quanly1@lamoc.local', 'ADMIN', 'Quản lý xưởng'],
+            ['quanly2', 'Lê Thị Điều Hành', 'quanly2@lamoc.local', 'ADMIN', 'Quản lý xưởng'],
             ['sale1', 'Nguyễn Thị Tâm', 'sale1@lamoc.local', 'SALE', 'Kinh doanh'],
             ['sale2', 'Nguyễn Thị Uyên', 'sale2@lamoc.local', 'SALE', 'Kinh doanh'],
             ['kho1', 'Mai Thị Trang', 'kho1@lamoc.local', 'KHO', 'Thủ kho'],
@@ -163,7 +163,6 @@ class LamocAccountsSeeder extends Seeder
         $all = array_keys($permissionIds);
         $matrix = [
             'ADMIN' => $all,
-            'QUAN_LY' => array_values(array_filter($all, fn ($p) => ! str_starts_with($p, 'quan-tri.'))),
             'SALE' => ['san-pham.xem', 'don-hang.xem', 'don-hang.them', 'don-hang.sua', 'dinh-gia.xem', 'dinh-gia.them', 'dinh-gia.sua', 'chat-luong.xem', 'bao-hanh.xem', 'bao-hanh.them', 'bao-cao.xem', 'tiep-nhan.xem', 'tiep-nhan.them', 'tiep-nhan.sua'],
             'KHO' => ['vat-tu.xem', 'vat-tu.them', 'vat-tu.sua', 'mua-hang.xem', 'mua-hang.sua', 'san-pham.xem', 'bao-cao.xem', 'dieu-do.xem'],
             'THU_MUA' => ['vat-tu.xem', 'mua-hang.xem', 'mua-hang.them', 'mua-hang.sua', 'san-pham.xem', 'bao-cao.xem'],

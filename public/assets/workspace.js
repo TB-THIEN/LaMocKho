@@ -211,7 +211,7 @@
         period_type: { THANG: 'Tháng', QUY: 'Quý', NAM: 'Năm' },
         period: { MO: 'Đang mở', DA_CHOT: 'Đã chốt' },
         cost_object: { LENH: 'Lệnh sản xuất', DON_HANG: 'Đơn hàng', SAN_PHAM: 'Sản phẩm', XUONG: 'Toàn xưởng', KHAC: 'Khác' },
-        role_assign: { ADMIN: 'Quản trị viên', QUAN_LY: 'Quản lý xưởng', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
+        role_assign: { ADMIN: 'Quản trị viên', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
         quote_state: {
             NHAP: 'Nháp', TINH_DU_TOAN: 'Đã tính dự toán', XUONG_DE_XUAT: 'Xưởng đề xuất',
             THUONG_LUONG: 'Đang thương lượng', THONG_NHAT: 'Đã thống nhất', CHO_DUYET: 'Chờ duyệt',
@@ -289,7 +289,7 @@
         after_sales_state: { MOI: 'Mới tiếp nhận', DANG_DANH_GIA: 'Đang đánh giá', CHO_DUYET: 'Chờ duyệt', DA_DUYET: 'Đã duyệt', DANG_THUC_HIEN: 'Đang thực hiện', CHO_NGHIEM_THU: 'Chờ nghiệm thu', DA_DONG: 'Đã đóng', TU_CHOI: 'Từ chối' },
         priority_scope: { MAC_DINH: 'Mặc định', LENH: 'Theo lệnh', GIAI_DOAN: 'Theo giai đoạn', THOI_KY: 'Theo thời kỳ' },
         work_group: { CHINH: 'Chính', PHU: 'Phụ', SON: 'Sơn' },
-        dashboard_role: { ALL: 'Tất cả vai trò', ADMIN: 'Quản trị viên', QUAN_LY: 'Quản lý xưởng', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
+        dashboard_role: { ALL: 'Tất cả vai trò', ADMIN: 'Quản trị viên', SALE: 'Kinh doanh', KHO: 'Thủ kho', THU_MUA: 'Thu mua', XUONG: 'Xưởng sản xuất', KE_TOAN: 'Kế toán' },
         currency: { VND: 'VND', USD: 'USD' },
         price_object: { YEU_CAU: 'Yêu cầu', DON_HANG: 'Đơn hàng' },
         quote_source: { BOM_NCC: 'BOM / báo giá NCC', DINH_MUC: 'Định mức nội bộ', BAO_GIA_NCC: 'Báo giá nhà cung cấp', NHAP_TAY: 'Nhập tay có xác nhận', KHAC: 'Khác' },
@@ -1758,7 +1758,9 @@
         });
         loadMrpVersions().then(() => {
             loadMrpPanel();
-            loadMrpRuns();
+            loadMrpRuns().then(() => {
+                if (mrpState.tab === 'run') renderMrpRunPanel();
+            });
         });
     }
 
