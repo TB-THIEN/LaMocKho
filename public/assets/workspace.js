@@ -1758,7 +1758,9 @@
         });
         loadMrpVersions().then(() => {
             loadMrpPanel();
-            loadMrpRuns();
+            loadMrpRuns().then(() => {
+                if (mrpState.tab === 'run') renderMrpRunPanel();
+            });
         });
     }
 
