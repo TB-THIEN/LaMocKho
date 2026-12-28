@@ -510,16 +510,25 @@
         if (!meta || !wrap) return;
 
         wrap.innerHTML = `
+            <button class="btn btn-sm btn-refresh" type="button" id="resource-refresh">${iconRefresh()} Làm mới</button>
             ${meta.can_create ? `<button class="btn btn-primary" type="button" id="resource-create">${iconPlus()} Thêm mới</button>` : ''}
             <button class="btn btn-outline" type="button" id="resource-export">${iconDownload()} Xuất CSV</button>
         `;
 
+        $('#resource-refresh')?.addEventListener('click', async () => {
+            resourceState.page = 1;
+            await loadResourceRows();
+        });
         $('#resource-create')?.addEventListener('click', () => openRecordForm('create', null));
         $('#resource-export')?.addEventListener('click', exportResourceCsv);
     }
 
     function iconPlus() {
         return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    }
+
+    function iconRefresh() {
+        return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>';
     }
 
     function iconDownload() {

@@ -1821,7 +1821,7 @@
                     </div>
                 </section>
                 <aside class="data-card ws-run-history">
-                    <div class="ws-section-head"><h3>Lần chạy gần đây</h3></div>
+                    <div class="ws-section-head"><h3>Lần chạy gần đây</h3>${refreshBtn('mrp')}</div>
                     ${runs.length ? `<div class="mini-list">${runs.map((run) => `<button type="button" class="mini-row as-button" data-mrp="view-run" data-id="${run.id}">
                         <div class="mini-row-main"><b>${esc(run.ma)}</b><small>${formatDateTime(run.thoi_diem)} · ${formatNumber(run.so_dong)} dòng · thiếu ${formatNumber(run.tong_thieu, 2)}</small></div>
                         <span class="badge tone-${Number(run.so_de_xuat) ? 'amber' : 'green'}">${formatNumber(run.so_de_xuat)} đề xuất</span>
@@ -1870,7 +1870,7 @@
                 const history = $('.ws-run-history');
                 if (history) {
                     const runs = mrpState.runs.slice(0, 8);
-                    history.innerHTML = `<div class="ws-section-head"><h3>Lần chạy gần đây</h3></div>${runs.length ? `<div class="mini-list">${runs.map((run) => `<button type="button" class="mini-row as-button" data-mrp="view-run" data-id="${run.id}">
+                    history.innerHTML = `<div class="ws-section-head"><h3>Lần chạy gần đây</h3>${refreshBtn('mrp')}</div>${runs.length ? `<div class="mini-list">${runs.map((run) => `<button type="button" class="mini-row as-button" data-mrp="view-run" data-id="${run.id}">
                         <div class="mini-row-main"><b>${esc(run.ma)}</b><small>${formatDateTime(run.thoi_diem)} · ${formatNumber(run.so_dong)} dòng · thiếu ${formatNumber(run.tong_thieu, 2)}</small></div>
                         <span class="badge tone-${Number(run.so_de_xuat) ? 'amber' : 'green'}">${formatNumber(run.so_de_xuat)} đề xuất</span>
                     </button>`).join('')}</div>` : '<div class="panel-empty">Chưa có lần chạy MRP nào.</div>'}`;
